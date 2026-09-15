@@ -2,7 +2,7 @@ import {
   DarkTheme as NavigationDarkTheme,
   DefaultTheme as NavigationDefaultTheme,
   ThemeProvider,
-} from 'expo-router';
+} from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
@@ -15,7 +15,9 @@ export default function TabLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider
-      value={colorScheme === 'dark' ? NavigationDarkTheme : NavigationDefaultTheme}
+      value={
+        colorScheme === 'dark' ? NavigationDarkTheme : NavigationDefaultTheme
+      }
     >
       <AnimatedSplashOverlay />
       <AppTabs />
