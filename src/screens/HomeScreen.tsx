@@ -23,6 +23,14 @@ export default function HomeScreen({ navigation }: Props) {
         title="Go to Settings"
         onPress={() => navigation.navigate('Settings')}
       />
+      <Button
+        title="Go to Virtual Fridge"
+        onPress={() => navigation.navigate('VirtualFridge')}
+      />
+      <Button
+        title="Go to Recipe Generator"
+        onPress={() => navigation.navigate('RecipeGenerator')}
+      />
     </View>
   );
 }
