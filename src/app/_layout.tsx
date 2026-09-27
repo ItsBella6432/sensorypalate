@@ -20,6 +20,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="ProfileScreen" />
+        <Stack.Screen name="PreferencesScreen" />
         <Stack.Screen name="VirtualFridge" />
         <Stack.Screen name="RecipeGenerator" />
       </Stack>

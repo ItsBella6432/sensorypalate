@@ -19,6 +19,10 @@ export default function HomeScreen() {
         onPress={() => router.push('/ProfileScreen')}
       />
       <Button
+        title="Go to Preferences"
+        onPress={() => router.push('/PreferencesScreen')}
+      />
+      <Button
         title="Go to Virtual Fridge"
         onPress={() => router.push('/VirtualFridge')}
       />
