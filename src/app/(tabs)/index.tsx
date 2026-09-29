@@ -33,7 +33,7 @@ export default function HomeScreen() {
       <View style={styles.navigationSection}>
         <TouchableOpacity
           style={styles.primaryButton}
-          onPress={() => router.push('/ProfileScreen')}
+          onPress={() => router.push('/PreferencesScreen')}
         >
           <View>
             <Text style={styles.primaryButtonTitle}>Get Started</Text>
