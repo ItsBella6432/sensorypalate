@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
 
 const ENERGY = ['Low', 'Medium', 'High'] as const;
 const DEXTERITY = ['Limited', 'Moderate', 'Full'] as const;
@@ -19,7 +15,6 @@ const ALLERGIES = ['Dairy', 'Gluten', 'Nuts', 'Shellfish', 'Eggs', 'Soy'] as con
 
 export default function PreferencesScreen() {
   const router = useRouter();
-  const theme = useTheme();
 
   const [energy, setEnergy] = useState<(typeof ENERGY)[number]>('Medium');
   const [dexterity, setDexterity] =
@@ -35,19 +30,20 @@ export default function PreferencesScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={[styles.safeArea, { backgroundColor: theme.background }]}
-    >
-      <ScrollView contentContainerStyle={styles.content}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Text style={[styles.backLabel, { color: theme.text }]}>Back</Text>
-        </Pressable>
+    <View style={styles.container}>
+      <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <Text style={styles.backLabel}>← Back</Text>
+      </TouchableOpacity>
 
-        <Text style={[styles.title, { color: theme.text }]}>Preferences</Text>
-        <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-          These options are for layout only and are not saved yet.
-        </Text>
+      <Text style={styles.title}>Preferences</Text>
+      <Text style={styles.subtitle}>
+        These options are for layout only and are not saved yet.
+      </Text>
 
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <OptionGroup
           title="Energy Level"
           options={ENERGY}
@@ -68,9 +64,7 @@ export default function PreferencesScreen() {
         />
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: theme.text }]}>
-            Allergies
-          </Text>
+          <Text style={styles.sectionTitle}>Allergies</Text>
           <View style={styles.chipRow}>
             {ALLERGIES.map((item) => (
               <ChoiceChip
@@ -83,19 +77,11 @@ export default function PreferencesScreen() {
           </View>
         </View>
 
-        <Pressable
-          onPress={() => {}}
-          style={[
-            styles.saveButton,
-            { backgroundColor: theme.backgroundSelected },
-          ]}
-        >
-          <Text style={[styles.saveLabel, { color: theme.text }]}>
-            Save (not wired yet)
-          </Text>
-        </Pressable>
+        <TouchableOpacity style={styles.saveButton} onPress={() => {}}>
+          <Text style={styles.saveLabel}>Save (not wired yet)</Text>
+        </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -110,11 +96,9 @@ function OptionGroup<T extends string>({
   selected: T;
   onSelect: (value: T) => void;
 }) {
-  const theme = useTheme();
-
   return (
     <View style={styles.section}>
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>{title}</Text>
+      <Text style={styles.sectionTitle}>{title}</Text>
       <View style={styles.chipRow}>
         {options.map((option) => (
           <ChoiceChip
@@ -138,79 +122,93 @@ function ChoiceChip({
   selected: boolean;
   onPress: () => void;
 }) {
-  const theme = useTheme();
-
   return (
-    <Pressable
+    <TouchableOpacity
       onPress={onPress}
-      style={[
-        styles.chip,
-        {
-          backgroundColor: selected
-            ? theme.backgroundSelected
-            : theme.backgroundElement,
-        },
-      ]}
+      style={[styles.chip, selected && styles.chipSelected]}
     >
-      <Text style={[styles.chipLabel, { color: theme.text }]}>
+      <Text style={[styles.chipLabel, selected && styles.chipLabelSelected]}>
         {selected ? `✓ ${label}` : label}
       </Text>
-    </Pressable>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  container: {
     flex: 1,
-  },
-  content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    backgroundColor: '#05070a',
+    paddingHorizontal: 24,
+    paddingTop: 50,
   },
   backButton: {
     alignSelf: 'flex-start',
-    paddingVertical: Spacing.two,
+    marginBottom: 16,
   },
   backLabel: {
+    color: '#4da3ff',
     fontSize: 16,
-  },
-  title: {
-    fontSize: 28,
     fontWeight: '600',
   },
+  title: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#ffffff',
+    marginBottom: 6,
+  },
   subtitle: {
-    fontSize: 14,
-    marginTop: -Spacing.two,
+    fontSize: 15,
+    color: '#8d9bb0',
+    marginBottom: 24,
+  },
+  content: {
+    gap: 22,
+    paddingBottom: 40,
   },
   section: {
-    gap: Spacing.two,
+    gap: 10,
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
+    color: '#ffffff',
   },
   chipRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: 10,
   },
   chip: {
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    borderRadius: 20,
+    backgroundColor: '#0f141b',
+    borderWidth: 1,
+    borderColor: '#1d2733',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 14,
+  },
+  chipSelected: {
+    backgroundColor: '#132b4f',
+    borderColor: '#1877f2',
   },
   chipLabel: {
+    color: '#ffffff',
     fontSize: 14,
     fontWeight: '500',
   },
+  chipLabelSelected: {
+    color: '#68adff',
+    fontWeight: '600',
+  },
   saveButton: {
-    marginTop: Spacing.two,
-    paddingVertical: Spacing.three,
+    backgroundColor: '#1877f2',
+    paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
+    marginTop: 8,
   },
   saveLabel: {
+    color: '#ffffff',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });
