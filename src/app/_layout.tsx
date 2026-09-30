@@ -23,6 +23,7 @@ export default function RootLayout() {
         <Stack.Screen name="PreferencesScreen" />
         <Stack.Screen name="VirtualFridge" />
         <Stack.Screen name="RecipeGenerator" />
+        <Stack.Screen name="Recipe" />
       </Stack>
     </ThemeProvider>
   );
