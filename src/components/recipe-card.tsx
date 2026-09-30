@@ -16,7 +16,7 @@ interface Recipe {
 }
 
 // temporary database placeholder
-const recipeDB: Recipe[] = {1:{title:"Recipe One",overview:"This is the first recipe stored",ingredients:["Carrots","Peas","Potatoes","Another Ingredient", "and this one too", "and some very long complex and precise ingredient name too", "and this", "another", "brown sugar", "whole milk", "oat milk", "almond milk", "cashews", "whole grain wheat bread", "80/20 ground beef"],steps:["Step 1","Step 2"]}, 2:{title:"Recipe Two"}, 3:{title:"Recipe Three",overview:"This is the third recipe"}};
+const recipeDB: Recipe[] = {1:{title:"Recipe One",overview:"This is the first recipe stored",ingredients:["Carrots","Peas","Potatoes","Another Ingredient", "and this one too", "and some very long complex and precise ingredient name too", "and this", "another", "brown sugar", "whole milk", "oat milk", "almond milk", "cashews", "whole grain wheat bread", "80/20 ground beef"],steps:["Step 1","Step 2","Step 3"]}, 2:{title:"Recipe Two",steps:["Step 1"]}, 3:{title:"Recipe Three",overview:"This is the third recipe"}};
 
 export function RecipeCard( recipeID : uuid ) {
   const router = useRouter();
@@ -33,16 +33,19 @@ export function RecipeCard( recipeID : uuid ) {
         <ThemedView>
             <ThemedText themeColor="textSecondary">Ingredients:</ThemedText>
             <ThemedView style={styles.grid}>
-              {recipe.ingredients.map(string => (
+              {recipe.ingredients.slice(0,4).map(string => (
                   <ThemedText key={string} themeColor={"textSecondary"} style={styles.gridEntry}>{string}</ThemedText>
               ))}
+              {recipe.ingredients.slice(4,8).map(string => (
+                  <ThemedText key={string} themeColor={"textInactive"} style={styles.cutOffGridEntry}>{string}</ThemedText>
+              ))}
             </ThemedView>
-            <ThemedText style={[{textAlign:'center'}]}> . . . </ThemedText>
+            {recipe.ingredients.length>8 && <ThemedText style={[{textAlign:'center'}]}> . . . </ThemedText>}
         </ThemedView>
         <ThemedView>
             <ThemedText themeColor="textSecondary">Directions:</ThemedText>
-            <ThemedText themeColor="textSecondary">    {recipe.steps[0]}</ThemedText>
-            {recipe.steps.length>1 && <ThemedText style={styles.cutOffWindow} themeColor="textInactive">    {recipe.steps[1]}</ThemedText>}
+            <ThemedText themeColor="textSecondary">  {recipe.steps.length>1 && '1.'}  {recipe.steps[0]}</ThemedText>
+            {recipe.steps.length>1 && <ThemedText style={styles.cutOffWindow} themeColor="textInactive">  2.  {recipe.steps[1]}</ThemedText>}
         </ThemedView>
       </ThemedView>
     </TouchableOpacity>
@@ -70,7 +73,7 @@ const styles = StyleSheet.create({
   },
   cutOffWindow: {
     paddingTop: Spacing.two,
-    lineHeight: Spacing.two,
+    height: Spacing.four,
     overflow: 'hidden',
   },
   grid: {
@@ -89,4 +92,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'inherit',
     paddingTop: Spacing.two,
   },
+  cutOffGridEntry: {
+    textAlign:'center',
+    backgroundColor: 'inherit',
+    paddingTop: Spacing.two,
+    height: Spacing.four,
+    overflow: 'hidden',
+  }
 });

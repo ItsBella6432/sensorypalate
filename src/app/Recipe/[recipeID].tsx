@@ -9,7 +9,7 @@ import { RecipeCard } from '@/components/recipe-card';
 import { Spacing, Styles } from '@/constants/theme';
 
 // temporary database placeholder
-const recipeDB: Recipe[] = {1:{title:"Recipe One",overview:"This is the first recipe stored",ingredients:["Carrots","Peas","Potatoes","Another Ingredient"],steps:["Step 1","Step 2"]}, 2:{title:"Recipe Two"}, 3:{title:"Recipe Three",overview:"This is the third recipe"}};
+const recipeDB: Recipe[] = {1:{title:"Recipe One",overview:"This is the first recipe stored",ingredients:["Carrots","Peas","Potatoes","Another Ingredient", "and this one too", "and some very long complex and precise ingredient name too", "and this", "another", "brown sugar", "whole milk", "oat milk", "almond milk", "cashews", "whole grain wheat bread", "80/20 ground beef"],steps:["Step 1","Step 2","Step 3"]}, 2:{title:"Recipe Two",steps:["Step 1"]}, 3:{title:"Recipe Three",overview:"This is the third recipe"}};
 
 export default function Recipe() {
   const router = useRouter();
@@ -31,18 +31,31 @@ export default function Recipe() {
       <ThemedText>{recipe.overview}</ThemedText>
       <div>
         <ThemedText>Ingredients:</ThemedText>
-        <ScrollView>
+        <ScrollView contentContainerStyle={styles.grid}>
             {recipe.ingredients.map(ingredient => (
-                <ThemedText themeColor="textSecondary" key={ingredient}>    {ingredient}</ThemedText>
+                <ThemedText key={ingredient} themeColor="textSecondary" style={[{textAlign:'center'}]}>{ingredient}</ThemedText>
             ))}
         </ScrollView>
         <ThemedText>Directions:</ThemedText>
-        <ScrollView>
+        <ScrollView><ThemedText themeColor="textSecondary">
+          <ol type="1">
             {recipe.steps.map(step => (
-                <ThemedText themeColor="textSecondary" key={step}>  1. {step}</ThemedText>
+                <li key={step}>{step}</li>
             ))}
-        </ScrollView>
+          </ol>
+        </ThemedText></ScrollView>
       </div>
     </ThemedView>
   );
 }
+
+const styles = StyleSheet.create({
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(14%,max-content))',
+    justifyContent: 'space-between',
+    alignItems: 'start',
+    paddingHorizontal: Spacing.four,
+    columnGap: Spacing.six,
+  },
+})
