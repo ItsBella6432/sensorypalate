@@ -7,8 +7,12 @@ import {
   View,
 } from 'react-native';
 
+import { useUserPreferences } from '@/preferences/preferences-context';
+import { formatPreferencesSummary } from '@/preferences/recipe-filter';
+
 export default function HomeScreen() {
   const router = useRouter();
+  const { preferences } = useUserPreferences();
 
   return (
     <View style={styles.container}>
@@ -35,10 +39,14 @@ export default function HomeScreen() {
           style={styles.primaryButton}
           onPress={() => router.push('/PreferencesScreen')}
         >
-          <View>
-            <Text style={styles.primaryButtonTitle}>Get Started</Text>
+          <View style={styles.primaryButtonCopy}>
+            <Text style={styles.primaryButtonTitle}>
+              {preferences ? 'Update Preferences' : 'Get Started'}
+            </Text>
             <Text style={styles.primaryButtonSubtitle}>
-              Set your preferences
+              {preferences
+                ? formatPreferencesSummary(preferences)
+                : 'Set your preferences'}
             </Text>
           </View>
 
@@ -131,6 +139,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+
+  primaryButtonCopy: {
+    flex: 1,
+    paddingRight: 12,
   },
 
   primaryButtonTitle: {

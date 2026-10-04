@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -8,25 +8,65 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-const ENERGY = ['Low', 'Medium', 'High'] as const;
-const DEXTERITY = ['Limited', 'Moderate', 'Full'] as const;
-const PRECISION = ['Low', 'Medium', 'High'] as const;
-const ALLERGIES = ['Dairy', 'Gluten', 'Nuts', 'Shellfish', 'Eggs', 'Soy'] as const;
+import {
+  DEFAULT_USER_PREFERENCES,
+  useUserPreferences,
+} from '@/preferences/preferences-context';
+import { formatPreferencesSummary } from '@/preferences/recipe-filter';
+import {
+  ALLERGY_OPTIONS,
+  DEXTERITY_LEVELS,
+  ENERGY_LEVELS,
+  PRECISION_LEVELS,
+  type Allergy,
+  type UserPreferences,
+} from '@/preferences/types';
 
 export default function PreferencesScreen() {
   const router = useRouter();
+  const { preferences, savePreferences, isReady } = useUserPreferences();
 
-  const [energy, setEnergy] = useState<(typeof ENERGY)[number]>('Medium');
-  const [dexterity, setDexterity] =
-    useState<(typeof DEXTERITY)[number]>('Moderate');
-  const [precision, setPrecision] =
-    useState<(typeof PRECISION)[number]>('Medium');
-  const [allergies, setAllergies] = useState<string[]>([]);
+  const [draft, setDraft] = useState<UserPreferences>(
+    DEFAULT_USER_PREFERENCES
+  );
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
-  const toggleAllergy = (item: string) => {
-    setAllergies((prev) =>
-      prev.includes(item) ? prev.filter((a) => a !== item) : [...prev, item]
-    );
+  useEffect(() => {
+    if (isReady && preferences) {
+      setDraft(preferences);
+    }
+  }, [isReady, preferences]);
+
+  const toggleAllergy = (item: Allergy) => {
+    setDraft((prev) => ({
+      ...prev,
+      allergies: prev.allergies.includes(item)
+        ? prev.allergies.filter((allergy) => allergy !== item)
+        : [...prev.allergies, item],
+    }));
+    setSaveMessage(null);
+  };
+
+  const updateDraft = <K extends keyof UserPreferences>(
+    key: K,
+    value: UserPreferences[K]
+  ) => {
+    setDraft((prev) => ({ ...prev, [key]: value }));
+    setSaveMessage(null);
+  };
+
+  const persistDraft = async () => {
+    await savePreferences(draft);
+    setSaveMessage('Preferences saved.');
+  };
+
+  const onSave = async () => {
+    await persistDraft();
+  };
+
+  const onContinue = async () => {
+    await persistDraft();
+    router.push('/RecipeGenerator');
   };
 
   return (
@@ -37,49 +77,72 @@ export default function PreferencesScreen() {
 
       <Text style={styles.title}>Preferences</Text>
       <Text style={styles.subtitle}>
-        These options are for layout only and are not saved yet.
+        Choose what cooking should feel like for you. These will be used to
+        filter recipes later.
       </Text>
 
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <View style={styles.summaryCard}>
+          <Text style={styles.summaryLabel}>Currently selected</Text>
+          <Text style={styles.summaryValue}>
+            {formatPreferencesSummary(draft)}
+          </Text>
+          {preferences ? (
+            <Text style={styles.savedNote}>
+              Last saved: {formatPreferencesSummary(preferences)}
+            </Text>
+          ) : (
+            <Text style={styles.savedNote}>Nothing saved yet.</Text>
+          )}
+          {saveMessage ? (
+            <Text style={styles.saveMessage}>{saveMessage}</Text>
+          ) : null}
+        </View>
+
         <OptionGroup
           title="Energy Level"
-          options={ENERGY}
-          selected={energy}
-          onSelect={setEnergy}
+          options={ENERGY_LEVELS}
+          selected={draft.energyLevel}
+          onSelect={(value) => updateDraft('energyLevel', value)}
         />
         <OptionGroup
           title="Dexterity"
-          options={DEXTERITY}
-          selected={dexterity}
-          onSelect={setDexterity}
+          options={DEXTERITY_LEVELS}
+          selected={draft.dexterity}
+          onSelect={(value) => updateDraft('dexterity', value)}
         />
         <OptionGroup
           title="Precision Tolerance"
-          options={PRECISION}
-          selected={precision}
-          onSelect={setPrecision}
+          options={PRECISION_LEVELS}
+          selected={draft.precisionTolerance}
+          onSelect={(value) => updateDraft('precisionTolerance', value)}
         />
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Allergies</Text>
           <View style={styles.chipRow}>
-            {ALLERGIES.map((item) => (
+            {ALLERGY_OPTIONS.map((item) => (
               <ChoiceChip
                 key={item}
                 label={item}
-                selected={allergies.includes(item)}
+                selected={draft.allergies.includes(item)}
                 onPress={() => toggleAllergy(item)}
               />
             ))}
           </View>
         </View>
 
-        <TouchableOpacity style={styles.saveButton} onPress={() => {}}>
-          <Text style={styles.saveLabel}>Save (not wired yet)</Text>
-        </TouchableOpacity>
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={styles.saveButton} onPress={onSave}>
+            <Text style={styles.saveLabel}>Save</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.continueButton} onPress={onContinue}>
+            <Text style={styles.continueLabel}>Continue</Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </View>
   );
@@ -165,6 +228,36 @@ const styles = StyleSheet.create({
     gap: 22,
     paddingBottom: 40,
   },
+  summaryCard: {
+    backgroundColor: '#0f141b',
+    borderWidth: 1,
+    borderColor: '#1d2733',
+    borderRadius: 16,
+    padding: 16,
+    gap: 8,
+  },
+  summaryLabel: {
+    color: '#4da3ff',
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  summaryValue: {
+    color: '#ffffff',
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  savedNote: {
+    color: '#8d9bb0',
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  saveMessage: {
+    color: '#68adff',
+    fontSize: 13,
+    fontWeight: '600',
+  },
   section: {
     gap: 10,
   },
@@ -199,14 +292,33 @@ const styles = StyleSheet.create({
     color: '#68adff',
     fontWeight: '600',
   },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 8,
+  },
   saveButton: {
+    flex: 1,
+    backgroundColor: '#0f141b',
+    borderWidth: 1,
+    borderColor: '#1877f2',
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  saveLabel: {
+    color: '#68adff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  continueButton: {
+    flex: 1,
     backgroundColor: '#1877f2',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
-    marginTop: 8,
   },
-  saveLabel: {
+  continueLabel: {
     color: '#ffffff',
     fontSize: 16,
     fontWeight: '700',
