@@ -20,6 +20,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
         type === 'small' && styles.small,
         type === 'smallBold' && styles.smallBold,
         type === 'subtitle' && styles.subtitle,
+        type === 'cardTitle' && styles.cardTitle,
         type === 'link' && styles.link,
         type === 'linkPrimary' && styles.linkPrimary,
         type === 'code' && styles.code,
@@ -31,6 +32,11 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
 }
 
 const styles = StyleSheet.create({
+  cardTitle: {
+    fontSize: 24,
+    fontWeight: 600,
+    lineHeight: 40,
+  },
   small: {
     fontSize: 14,
     lineHeight: 20,
