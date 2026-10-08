@@ -6,9 +6,11 @@ SensoryPalate will use Supabase as its backend platform. Supabase provides a
 hosted PostgreSQL database, authentication, and a generated Data API that can be
 used by the Expo application.
 
-This document is a draft data contract for the current Preferences, Virtual
-Fridge, and Recipe screens. It is not a deployed migration yet. The team should
-review the names and required fields before the first SQL migration is created.
+The first MVP migration is `supabase/migrations/202610070001_user_data.sql`.
+It implements preferences, allergies and fridge storage, using `auth.users`
+directly. It was applied to the shared project on October 7, 2026. See `docs/supabase-setup.md` for the
+implemented contract and setup steps. The full catalog/profile design below
+remains a proposal for later migrations, not the current database definition.
 
 ## Current UI contract
 
@@ -25,8 +27,10 @@ The current Preferences screen uses these values:
 
 ### Virtual fridge
 
-The current Virtual Fridge screen adds and removes ingredient names. Quantity
-and unit are optional so they can be added without breaking the initial UI.
+The current Virtual Fridge screen uses `name`, positive `quantity`, and
+`preparationState` (`whole`, `pre-cut`, `cooked`, or `frozen`). `unit` is optional.
+The first migration stores free-text names to match this UI. A later catalog
+migration can map these names to canonical ingredient IDs.
 
 ### Recipes
 

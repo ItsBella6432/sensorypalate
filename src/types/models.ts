@@ -6,37 +6,40 @@
  * PostgreSQL schema is implemented.
  */
 
-export const ENERGY_LEVELS = ['Low', 'Medium', 'High'] as const;
-export const DEXTERITY_LEVELS = ['Limited', 'Moderate', 'Full'] as const;
-export const PRECISION_LEVELS = ['Low', 'Medium', 'High'] as const;
+import type {
+  Allergy,
+  DexterityLevel,
+  EnergyLevel,
+  PrecisionTolerance,
+} from '@/preferences/types';
 
-export const ALLERGENS = [
-  'Dairy',
-  'Gluten',
-  'Nuts',
-  'Shellfish',
-  'Eggs',
-  'Soy',
+export {
+  ALLERGY_OPTIONS as ALLERGENS,
+  DEXTERITY_LEVELS,
+  ENERGY_LEVELS,
+  PRECISION_LEVELS,
+} from '@/preferences/types';
+export type {
+  DexterityLevel,
+  EnergyLevel,
+  UserPreferences,
+} from '@/preferences/types';
+export type PrecisionLevel = PrecisionTolerance;
+export type Allergen = Allergy;
+
+export const PREPARATION_STATES = [
+  'whole',
+  'pre-cut',
+  'cooked',
+  'frozen',
 ] as const;
-
-export type EnergyLevel = (typeof ENERGY_LEVELS)[number];
-export type DexterityLevel = (typeof DEXTERITY_LEVELS)[number];
-export type PrecisionLevel = (typeof PRECISION_LEVELS)[number];
-export type Allergen = (typeof ALLERGENS)[number];
-
-export interface UserPreferences {
-  userId: string;
-  energyLevel: EnergyLevel;
-  dexterityLevel: DexterityLevel;
-  precisionTolerance: PrecisionLevel;
-  allergies: Allergen[];
-}
+export type PreparationState = (typeof PREPARATION_STATES)[number];
 
 export interface FridgeItem {
   id: string;
-  userId: string;
-  ingredientName: string;
-  quantity?: number;
+  name: string;
+  quantity: number;
+  preparationState: PreparationState;
   unit?: string;
 }
 
