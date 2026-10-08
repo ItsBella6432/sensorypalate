@@ -1,4 +1,4 @@
-import { requireSupabase } from './supabase';
+import { requireSupabase } from '@/lib/supabase';
 
 export async function signIn(email: string, password: string) {
   const { data, error } = await requireSupabase().auth.signInWithPassword({

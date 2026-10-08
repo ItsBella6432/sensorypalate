@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { supabase, watchAuthRefresh } from './supabase';
+import { supabase, watchAuthRefresh } from '@/lib/supabase';
 
 type AuthState = {
   session: Session | null;

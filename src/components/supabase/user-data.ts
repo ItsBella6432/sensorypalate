@@ -1,6 +1,6 @@
 import type { UserPreferences } from '@/preferences/types';
 import type { FridgeItem } from '@/types/models';
-import { createUserDataClient, requireSupabase } from './supabase';
+import { createUserDataClient, requireSupabase } from '@/lib/supabase';
 
 async function authenticatedData(expectedUserId: string) {
   const {
