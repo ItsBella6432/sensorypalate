@@ -13,7 +13,10 @@ import {
   recipeMatchesPreferences,
 } from '@/preferences/recipe-filter';
 
-const recipeIDs: uuid[] = [1, 2, 3]; // to be gotten from backend
+import { requireSupabase, supabase } from '@/lib/supabase';
+
+// TODO: get from database based on preferences
+const recipeIDs: string[] = ['1d55cb03-d437-4570-9efc-7ba2d144c18f', '22c5f420-d50d-45b4-980e-be94599169d3', '54783d35-baeb-482b-b52c-af51a0db173d', 'ada54d0d-c5f0-4756-b919-5b7c2ef7e496','00000000-0000-0000-0000-000000000000'];
 
 export default function RecipeGenerator() {
   const router = useRouter();
