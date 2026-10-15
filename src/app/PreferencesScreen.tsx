@@ -15,10 +15,9 @@ import {
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
 import {
   ALLERGY_OPTIONS,
-  DEXTERITY_LEVELS,
-  ENERGY_LEVELS,
-  PRECISION_LEVELS,
+  PREFERENCE_SCALE,
   type Allergy,
+  type PreferenceScale,
   type UserPreferences,
 } from '@/preferences/types';
 
@@ -102,23 +101,20 @@ export default function PreferencesScreen() {
           ) : null}
         </View>
 
-        <OptionGroup
+        <ScaleGroup
           title="Energy Level"
-          options={ENERGY_LEVELS}
-          selected={draft.energyLevel}
-          onSelect={(value) => updateDraft('energyLevel', value)}
+          value={draft.energyLevel}
+          onChange={(value) => updateDraft('energyLevel', value)}
         />
-        <OptionGroup
+        <ScaleGroup
           title="Dexterity"
-          options={DEXTERITY_LEVELS}
-          selected={draft.dexterity}
-          onSelect={(value) => updateDraft('dexterity', value)}
+          value={draft.dexterity}
+          onChange={(value) => updateDraft('dexterity', value)}
         />
-        <OptionGroup
+        <ScaleGroup
           title="Precision Tolerance"
-          options={PRECISION_LEVELS}
-          selected={draft.precisionTolerance}
-          onSelect={(value) => updateDraft('precisionTolerance', value)}
+          value={draft.precisionTolerance}
+          onChange={(value) => updateDraft('precisionTolerance', value)}
         />
 
         <View style={styles.section}>
@@ -148,27 +144,26 @@ export default function PreferencesScreen() {
   );
 }
 
-function OptionGroup<T extends string>({
+function ScaleGroup({
   title,
-  options,
-  selected,
-  onSelect,
+  value,
+  onChange,
 }: {
   title: string;
-  options: readonly T[];
-  selected: T;
-  onSelect: (value: T) => void;
+  value: PreferenceScale;
+  onChange: (value: PreferenceScale) => void;
 }) {
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
+      <Text style={styles.scaleHint}>1 is lowest · 10 is highest</Text>
       <View style={styles.chipRow}>
-        {options.map((option) => (
+        {PREFERENCE_SCALE.map((level) => (
           <ChoiceChip
-            key={option}
-            label={option}
-            selected={selected === option}
-            onPress={() => onSelect(option)}
+            key={level}
+            label={String(level)}
+            selected={value === level}
+            onPress={() => onChange(level)}
           />
         ))}
       </View>
@@ -265,6 +260,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#ffffff',
+  },
+  scaleHint: {
+    fontSize: 13,
+    color: '#8d9bb0',
   },
   chipRow: {
     flexDirection: 'row',

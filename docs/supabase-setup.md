@@ -12,8 +12,9 @@ Authenticated hosted persistence still needs testing with confirmed user account
 
 1. In Supabase, create or select the team's project. Choose an organization and
    plan with the team; do not create duplicate projects for each developer.
-2. Run `supabase/migrations/202610070001_user_data.sql` once in SQL Editor on a
-   new project, or apply it through the Supabase CLI migration workflow.
+2. Apply every file in `supabase/migrations/` in name order (SQL Editor or CLI).
+   A new project needs both the original user-data migration and
+   `202610150001_preference_scale.sql`.
 3. Copy `.env.example` to `.env.local`. Fill in the project URL and publishable
    key from the project's Connect dialog. Never put a secret/service-role key
    in an `EXPO_PUBLIC_` variable. Restart Expo after changing environment values.
@@ -37,6 +38,7 @@ Authenticated hosted persistence still needs testing with confirmed user account
 ## Field contract
 
 - `UserPreferences` comes from `src/preferences/types.ts`; the field is `dexterity`.
+  Energy, dexterity, and precision are stored and shown as 1-10.
 - `FridgeItem` comes from `src/types/models.ts`; fields are `id`, `name`, `quantity`,
   `preparationState`, and optional `unit`. User IDs are attached by the data layer.
 - UI preparation values map to the SQL `preparation_state` column unchanged.
