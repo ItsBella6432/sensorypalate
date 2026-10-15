@@ -1,5 +1,9 @@
-import { useState } from 'react';
+
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+
 import {
+  Alert,
   FlatList,
   StyleSheet,
   Text,
@@ -7,6 +11,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+
+import { requireSupabase } from '../lib/supabase';
 
 // Represents one ingredient stored in the Virtual Fridge
 type FridgeItem = {
@@ -17,6 +23,8 @@ type FridgeItem = {
 };
 
 export default function VirtualFridge() {
+  const router = useRouter();
+
   // Stores what the user is currently typing
   const [ingredient, setIngredient] = useState('');
 
@@ -30,6 +38,13 @@ export default function VirtualFridge() {
   // Stores all ingredients added to the fridge
   const [ingredients, setIngredients] = useState<FridgeItem[]>([]);
 
+  // Stores the current user's ID
+  const [userId, setUserId] = useState<string | null>(null);
+
+  // Tracks whether the database is loading or saving
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
   // Preparation states that the user can choose from
   const preparationOptions: FridgeItem['preparationState'][] = [
     'whole',
@@ -38,8 +53,122 @@ export default function VirtualFridge() {
     'frozen',
   ];
 
+  // Returns to the previous screen
+  const goBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
+  };
+
+  // Loads saved ingredients when the Virtual Fridge opens
+  useEffect(() => {
+    let active = true;
+
+    const initializeFridge = async () => {
+      try {
+        const supabase = requireSupabase();
+
+        // Check if a user is already signed in
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError) {
+          throw sessionError;
+        }
+
+        let currentUser = sessionData.session?.user;
+
+        // Automatically create an anonymous user if needed
+        if (!currentUser) {
+          const { data, error } =
+            await supabase.auth.signInAnonymously();
+
+          if (error) {
+            throw error;
+          }
+
+          currentUser = data.user;
+        }
+
+        if (!currentUser) {
+          throw new Error('Unable to create a user session.');
+        }
+
+        const currentUserId = currentUser.id;
+
+        // Retrieve ingredients belonging to this user
+        const { data: fridgeData, error: fridgeError } =
+          await supabase
+            .from('fridge_items')
+            .select('id, name, quantity, preparation_state')
+            .eq('user_id', currentUserId)
+            .order('created_at', { ascending: true });
+
+        if (fridgeError) {
+          throw fridgeError;
+        }
+
+        // Convert database rows into Fridge Item objects
+        const savedIngredients: FridgeItem[] = (fridgeData ?? []).map(
+          item => ({
+            id: item.id,
+            name: item.name,
+            quantity: Number(item.quantity),
+            preparationState:
+              item.preparation_state as FridgeItem['preparationState'],
+          })
+        );
+
+        if (active) {
+          setUserId(currentUserId);
+          setIngredients(savedIngredients);
+        }
+
+      } catch (error) {
+        if (active) {
+          Alert.alert(
+            'Error Loading Fridge',
+            error instanceof Error ? error.message : String(error)
+          );
+        }
+
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    initializeFridge();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Checks that the same user is still signed in
+  const getCurrentClient = async () => {
+    const supabase = requireSupabase();
+
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data.user || data.user.id !== userId) {
+      throw new Error(
+        'Your session has changed. Reopen the Virtual Fridge.'
+      );
+    }
+
+    return supabase;
+  };
+
   // Adds a new ingredient to the fridge
-  const addIngredient = () => {
+  const addIngredient = async () => {
     const trimmedIngredient = ingredient.trim();
 
     // Do not add an empty ingredient
@@ -52,9 +181,17 @@ export default function VirtualFridge() {
 
     // Do not add an invalid quantity
     if (
-      Number.isNaN(ingredientQuantity) ||
+      !Number.isFinite(ingredientQuantity) ||
       ingredientQuantity <= 0
     ) {
+      Alert.alert(
+        'Invalid Quantity',
+        'Enter a quantity greater than zero.'
+      );
+      return;
+    }
+
+    if (!userId || loading || saving) {
       return;
     }
 
@@ -69,40 +206,146 @@ export default function VirtualFridge() {
       return;
     }
 
-    // Creates the Fridge Item object that can later be used by Recipe Browser
-    const newIngredient: FridgeItem = {
-      id: Date.now().toString(),
-      name: trimmedIngredient,
-      quantity: ingredientQuantity,
-      preparationState: preparationState,
-    };
+    setSaving(true);
 
-    setIngredients([...ingredients, newIngredient]);
+    try {
+      const supabase = await getCurrentClient();
 
-    // Clear the input after adding
-    setIngredient('');
+      // Save the new ingredient to Supabase
+      const { data, error } = await supabase
+        .from('fridge_items')
+        .insert({
+          user_id: userId,
+          name: trimmedIngredient,
+          quantity: ingredientQuantity,
+          preparation_state: preparationState,
+        })
+        .select('id, name, quantity, preparation_state')
+        .single();
 
-    // Reset quantity after adding
-    setQuantity('1');
+      if (error) {
+        throw error;
+      }
 
-    // Reset preparation state after adding
-    setPreparationState('whole');
+      // Creates the Fridge Item object that can later be used by Recipe Browser
+      const newIngredient: FridgeItem = {
+        id: data.id,
+        name: data.name,
+        quantity: Number(data.quantity),
+        preparationState:
+          data.preparation_state as FridgeItem['preparationState'],
+      };
+
+      setIngredients(current => [...current, newIngredient]);
+
+      // Clear the input after adding
+      setIngredient('');
+
+      // Reset quantity after adding
+      setQuantity('1');
+
+      // Reset preparation state after adding
+      setPreparationState('whole');
+
+    } catch (error) {
+      Alert.alert(
+        'Error Adding Ingredient',
+        error instanceof Error ? error.message : String(error)
+      );
+
+    } finally {
+      setSaving(false);
+    }
   };
 
   // Removes one ingredient from the fridge
-  const removeIngredient = (idToRemove: string) => {
-    setIngredients(
-      ingredients.filter(item => item.id !== idToRemove)
-    );
+  const removeIngredient = async (idToRemove: string) => {
+    if (!userId || loading || saving) {
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      const supabase = await getCurrentClient();
+
+      // Remove the ingredient from Supabase
+      const { data, error } = await supabase
+        .from('fridge_items')
+        .delete()
+        .eq('id', idToRemove)
+        .eq('user_id', userId)
+        .select('id');
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || data.length === 0) {
+        throw new Error('Ingredient was not deleted.');
+      }
+
+      // Update the ingredient list
+      setIngredients(current =>
+        current.filter(item => item.id !== idToRemove)
+      );
+
+    } catch (error) {
+      Alert.alert(
+        'Error Removing Ingredient',
+        error instanceof Error ? error.message : String(error)
+      );
+
+    } finally {
+      setSaving(false);
+    }
   };
 
   // Removes all ingredients from the fridge
-  const clearAllIngredients = () => {
-    setIngredients([]);
+  const clearAllIngredients = async () => {
+    if (!userId || loading || saving) {
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      const supabase = await getCurrentClient();
+
+      // Delete all ingredients belonging to this user
+      const { error } = await supabase
+        .from('fridge_items')
+        .delete()
+        .eq('user_id', userId);
+
+      if (error) {
+        throw error;
+      }
+
+      setIngredients([]);
+
+    } catch (error) {
+      Alert.alert(
+        'Error Clearing Fridge',
+        error instanceof Error ? error.message : String(error)
+      );
+
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
     <View style={styles.container}>
+
+      {/* Back button returns to the previous screen */}
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={goBack}
+      >
+        <Text style={styles.backButtonText}>← Back</Text>
+      </TouchableOpacity>
+
       <Text style={styles.title}>Virtual Fridge</Text>
 
       <Text style={styles.subtitle}>
@@ -124,8 +367,11 @@ export default function VirtualFridge() {
         <TouchableOpacity
           style={styles.addButton}
           onPress={addIngredient}
+          disabled={loading || saving || !userId}
         >
-          <Text style={styles.addButtonText}>Add</Text>
+          <Text style={styles.addButtonText}>
+            {saving ? 'Saving...' : 'Add'}
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -173,6 +419,7 @@ export default function VirtualFridge() {
         <TouchableOpacity
           style={styles.clearButton}
           onPress={clearAllIngredients}
+          disabled={loading || saving}
         >
           <Text style={styles.clearButtonText}>Clear All</Text>
         </TouchableOpacity>
@@ -189,7 +436,11 @@ export default function VirtualFridge() {
         }
         ListEmptyComponent={
           <Text style={styles.emptyText}>
-            Your fridge is empty. Add an ingredient above.
+            {loading
+              ? 'Loading your fridge...'
+              : !userId
+                ? 'Unable to connect. Check Supabase authentication.'
+                : 'Your fridge is empty. Add an ingredient above.'}
           </Text>
         }
         renderItem={({ item }) => (
@@ -211,6 +462,7 @@ export default function VirtualFridge() {
             <TouchableOpacity
               style={styles.removeButton}
               onPress={() => removeIngredient(item.id)}
+              disabled={loading || saving}
             >
               <Text style={styles.removeButtonText}>Remove</Text>
             </TouchableOpacity>
@@ -227,6 +479,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#05070a',
     paddingHorizontal: 24,
     paddingTop: 50,
+  },
+
+  backButton: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#132b4f',
+    borderWidth: 1,
+    borderColor: '#1877f2',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+
+  backButtonText: {
+    color: '#68adff',
+    fontWeight: '600',
+    fontSize: 16,
   },
 
   title: {
