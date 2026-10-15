@@ -45,6 +45,10 @@ export default function VirtualFridge() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
+  // Stores any database connection errors
+  const [connectionError, setConnectionError] =
+    useState<string | null>(null);
+
   // Preparation states that the user can choose from
   const preparationOptions: FridgeItem['preparationState'][] = [
     'whole',
@@ -70,6 +74,8 @@ export default function VirtualFridge() {
       try {
         const supabase = requireSupabase();
 
+        console.log('Connecting Virtual Fridge to Supabase...');
+
         // Check if a user is already signed in
         const { data: sessionData, error: sessionError } =
           await supabase.auth.getSession();
@@ -78,10 +84,12 @@ export default function VirtualFridge() {
           throw sessionError;
         }
 
-        let currentUser = sessionData.session?.user;
+        let currentUser = sessionData.session?.user ?? null;
 
         // Automatically create an anonymous user if needed
         if (!currentUser) {
+          console.log('Creating anonymous user...');
+
           const { data, error } =
             await supabase.auth.signInAnonymously();
 
@@ -97,6 +105,13 @@ export default function VirtualFridge() {
         }
 
         const currentUserId = currentUser.id;
+
+        console.log('Authentication successful:', currentUserId);
+
+        // Store the authenticated user before loading ingredients
+        if (active) {
+          setUserId(currentUserId);
+        }
 
         // Retrieve ingredients belonging to this user
         const { data: fridgeData, error: fridgeError } =
@@ -122,15 +137,25 @@ export default function VirtualFridge() {
         );
 
         if (active) {
-          setUserId(currentUserId);
           setIngredients(savedIngredients);
+          setConnectionError(null);
         }
 
+        console.log('Fridge loaded successfully.');
+        console.log('Ingredients loaded:', savedIngredients.length);
+
       } catch (error) {
+        console.error('Virtual Fridge Error:', error);
+
         if (active) {
+          const errorMessage =
+            error instanceof Error ? error.message : String(error);
+
+          setConnectionError(errorMessage);
+
           Alert.alert(
             'Error Loading Fridge',
-            error instanceof Error ? error.message : String(error)
+            errorMessage
           );
         }
 
@@ -191,7 +216,8 @@ export default function VirtualFridge() {
       return;
     }
 
-    if (!userId || loading || saving) {
+    // Do not add ingredients if the database is unavailable
+    if (!userId || loading || saving || connectionError) {
       return;
     }
 
@@ -210,6 +236,8 @@ export default function VirtualFridge() {
 
     try {
       const supabase = await getCurrentClient();
+
+      console.log('Adding ingredient:', trimmedIngredient);
 
       // Save the new ingredient to Supabase
       const { data, error } = await supabase
@@ -238,6 +266,8 @@ export default function VirtualFridge() {
 
       setIngredients(current => [...current, newIngredient]);
 
+      console.log('Ingredient saved successfully:', newIngredient.name);
+
       // Clear the input after adding
       setIngredient('');
 
@@ -248,6 +278,8 @@ export default function VirtualFridge() {
       setPreparationState('whole');
 
     } catch (error) {
+      console.error('Error Adding Ingredient:', error);
+
       Alert.alert(
         'Error Adding Ingredient',
         error instanceof Error ? error.message : String(error)
@@ -260,7 +292,7 @@ export default function VirtualFridge() {
 
   // Removes one ingredient from the fridge
   const removeIngredient = async (idToRemove: string) => {
-    if (!userId || loading || saving) {
+    if (!userId || loading || saving || connectionError) {
       return;
     }
 
@@ -290,7 +322,11 @@ export default function VirtualFridge() {
         current.filter(item => item.id !== idToRemove)
       );
 
+      console.log('Ingredient removed successfully.');
+
     } catch (error) {
+      console.error('Error Removing Ingredient:', error);
+
       Alert.alert(
         'Error Removing Ingredient',
         error instanceof Error ? error.message : String(error)
@@ -303,7 +339,7 @@ export default function VirtualFridge() {
 
   // Removes all ingredients from the fridge
   const clearAllIngredients = async () => {
-    if (!userId || loading || saving) {
+    if (!userId || loading || saving || connectionError) {
       return;
     }
 
@@ -313,18 +349,30 @@ export default function VirtualFridge() {
       const supabase = await getCurrentClient();
 
       // Delete all ingredients belonging to this user
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('fridge_items')
         .delete()
-        .eq('user_id', userId);
+        .eq('user_id', userId)
+        .select('id');
 
       if (error) {
         throw error;
       }
 
+      // Confirm all displayed ingredients were deleted
+      if ((data?.length ?? 0) !== ingredients.length) {
+        throw new Error(
+          'Not all ingredients were deleted. Reopen the fridge to refresh.'
+        );
+      }
+
       setIngredients([]);
 
+      console.log('All ingredients cleared successfully.');
+
     } catch (error) {
+      console.error('Error Clearing Fridge:', error);
+
       Alert.alert(
         'Error Clearing Fridge',
         error instanceof Error ? error.message : String(error)
@@ -367,7 +415,7 @@ export default function VirtualFridge() {
         <TouchableOpacity
           style={styles.addButton}
           onPress={addIngredient}
-          disabled={loading || saving || !userId}
+          disabled={loading || saving || !userId || !!connectionError}
         >
           <Text style={styles.addButtonText}>
             {saving ? 'Saving...' : 'Add'}
@@ -414,12 +462,25 @@ export default function VirtualFridge() {
         ))}
       </View>
 
+      {/* Connection error message */}
+      {connectionError && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorTitle}>
+            Supabase Connection Error
+          </Text>
+
+          <Text style={styles.errorText}>
+            {connectionError}
+          </Text>
+        </View>
+      )}
+
       {/* Clear All button only appears when there are ingredients */}
       {ingredients.length > 0 && (
         <TouchableOpacity
           style={styles.clearButton}
           onPress={clearAllIngredients}
-          disabled={loading || saving}
+          disabled={loading || saving || !!connectionError}
         >
           <Text style={styles.clearButtonText}>Clear All</Text>
         </TouchableOpacity>
@@ -438,9 +499,11 @@ export default function VirtualFridge() {
           <Text style={styles.emptyText}>
             {loading
               ? 'Loading your fridge...'
-              : !userId
-                ? 'Unable to connect. Check Supabase authentication.'
-                : 'Your fridge is empty. Add an ingredient above.'}
+              : connectionError
+                ? 'Unable to load ingredients. See the connection error above.'
+                : !userId
+                  ? 'Unable to authenticate with Supabase.'
+                  : 'Your fridge is empty. Add an ingredient above.'}
           </Text>
         }
         renderItem={({ item }) => (
@@ -462,7 +525,7 @@ export default function VirtualFridge() {
             <TouchableOpacity
               style={styles.removeButton}
               onPress={() => removeIngredient(item.id)}
-              disabled={loading || saving}
+              disabled={loading || saving || !!connectionError}
             >
               <Text style={styles.removeButtonText}>Remove</Text>
             </TouchableOpacity>
@@ -662,5 +725,27 @@ const styles = StyleSheet.create({
     color: '#6f7d90',
     textAlign: 'center',
     fontSize: 16,
+  },
+
+  // Displays database connection errors
+  errorContainer: {
+    backgroundColor: '#2b1519',
+    borderWidth: 1,
+    borderColor: '#ff5555',
+    borderRadius: 10,
+    padding: 14,
+    marginBottom: 20,
+  },
+
+  errorTitle: {
+    color: '#ff7777',
+    fontWeight: '700',
+    fontSize: 16,
+    marginBottom: 6,
+  },
+
+  errorText: {
+    color: '#ffb0b0',
+    fontSize: 14,
   },
 });
