@@ -70,7 +70,7 @@ export async function fetchRecipes(
   const pageSize = 100;
   for (let offset = 0; ; offset += pageSize) {
     const query = client
-      .from('recipes')
+      .rpc('get_recipes')
       .select(columns)
       .order('title')
       .order('id')

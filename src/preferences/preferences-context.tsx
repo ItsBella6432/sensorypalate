@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { requireSupabase } from '@/lib/supabase';
 import {
   createContext,
   useCallback,
@@ -131,6 +132,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
     setPreferences(normalized);
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    await requireSupabase().from('user_preferences').upsert({ energy_level:next.energyLevel, dexterity:next.dexterity, precision_tolerance:next.precisionTolerance});
   }, []);
 
   const value = useMemo<PreferencesContextValue>(
