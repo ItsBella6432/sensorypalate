@@ -1,61 +1,110 @@
-import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useCallback } from 'react';
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useRecipeQuery } from '@/hooks/use-recipe-query';
+import { fetchRecipe } from '@/lib/recipes';
+import { requireSupabase } from '@/lib/supabase';
 
-import { RecipeCard } from '@/components/recipe-card';
-
-import { Spacing, Styles } from '@/constants/theme';
-
-// temporary database placeholder
-const recipeDB: Recipe[] = {1:{title:"Recipe One",overview:"This is the first recipe stored",ingredients:["Carrots","Peas","Potatoes","Another Ingredient", "and this one too", "and some very long complex and precise ingredient name too", "and this", "another", "brown sugar", "whole milk", "oat milk", "almond milk", "cashews", "whole grain wheat bread", "80/20 ground beef"],steps:["Step 1","Step 2","Step 3"]}, 2:{title:"Recipe Two",steps:["Step 1"]}, 3:{title:"Recipe Three",overview:"This is the third recipe"}};
-
-export default function Recipe() {
+export default function RecipeDetails() {
   const router = useRouter();
-
-  const id = useLocalSearchParams().recipeID;
-
-  // TODO: get recipe from actual database
-  const recipe = {};
-  Object.assign(recipe,{ title: "Missing Recipe Title", overview: "Missing Recipe Description", ingredients: ["Missing Recipe Ingredients"], steps: ["Missing Recipe Steps"]},recipeDB[id]);
+  const { recipeID } = useLocalSearchParams<{ recipeID?: string | string[] }>();
+  const id = typeof recipeID === 'string' ? recipeID : '';
+  const load = useCallback(
+    (signal: AbortSignal) => fetchRecipe(requireSupabase(), id, signal),
+    [id]
+  );
+  const { data: recipe, loading, error, retry } = useRecipeQuery(load);
 
   return (
-    <ThemedView style={[Styles.container, {justifyContent: 'flex-start'}]}>
-      <title>{recipe.title.concat(' (Sensory Palate)')}</title>
-      <TouchableOpacity onPress={() => router.push('/RecipeGenerator')} style={Styles.backButton}>
-        <ThemedText style={Styles.backLabel}>← More Recipes</ThemedText>
-      </TouchableOpacity>
-
-      <ThemedText type='title' style={Styles.header}>{recipe.title}</ThemedText>
-      <ThemedText>{recipe.overview}</ThemedText>
-      <div>
-        <ThemedText>Ingredients:</ThemedText>
-        <ScrollView contentContainerStyle={styles.grid}>
-            {recipe.ingredients.map(ingredient => (
-                <ThemedText key={ingredient} themeColor="textSecondary" style={[{textAlign:'center'}]}>{ingredient}</ThemedText>
-            ))}
-        </ScrollView>
-        <ThemedText>Directions:</ThemedText>
-        <ScrollView><ThemedText themeColor="textSecondary">
-          <ol type="1">
-            {recipe.steps.map(step => (
-                <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </ThemedText></ScrollView>
-      </div>
+    <ThemedView style={styles.container}>
+      <Stack.Screen options={{ title: recipe?.title ?? 'Recipe' }} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={() => router.push('/RecipeGenerator')}
+        >
+          <ThemedText type="linkPrimary">← More Recipes</ThemedText>
+        </TouchableOpacity>
+        {loading ? (
+          <ThemedView accessibilityLiveRegion="polite" style={styles.section}>
+            <ActivityIndicator accessibilityLabel="Loading recipe" />
+            <ThemedText>Loading recipe…</ThemedText>
+          </ThemedView>
+        ) : error ? (
+          <ThemedView accessibilityLiveRegion="polite" style={styles.section}>
+            <ThemedText>{error}</ThemedText>
+            <TouchableOpacity accessibilityRole="button" onPress={retry}>
+              <ThemedText type="linkPrimary">Try again</ThemedText>
+            </TouchableOpacity>
+          </ThemedView>
+        ) : !recipe ? (
+          <ThemedText>Recipe not found.</ThemedText>
+        ) : (
+          <>
+            <ThemedText type="title">{recipe.title}</ThemedText>
+            <ThemedView type="backgroundElement" style={styles.notice}>
+              <ThemedText>
+                Allergy and accessibility suitability has not been verified.
+                Unknown ratings do not mean allergy-safe or low effort.
+              </ThemedText>
+            </ThemedView>
+            {!!recipe.overview && <ThemedText>{recipe.overview}</ThemedText>}
+            <ThemedText themeColor="textSecondary">
+              Reported prep:{' '}
+              {recipe.prepMinutes === null
+                ? 'Unknown'
+                : `${recipe.prepMinutes} min`}
+              {' · '}Cook:{' '}
+              {recipe.cookMinutes === null
+                ? 'Unknown'
+                : `${recipe.cookMinutes} min`}
+            </ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              Extra chilling, marinating or resting may apply. Read all steps.
+            </ThemedText>
+            <ThemedText type="subtitle">Ingredients</ThemedText>
+            {recipe.ingredients.length ? (
+              recipe.ingredients.map((ingredient, index) => (
+                <ThemedText key={`ingredient-${index}`}>
+                  • {ingredient}
+                </ThemedText>
+              ))
+            ) : (
+              <ThemedText>No ingredients available.</ThemedText>
+            )}
+            <ThemedText type="subtitle">Directions</ThemedText>
+            {recipe.steps.length ? (
+              recipe.steps.map((step, index) => (
+                <ThemedText key={`step-${index}`}>
+                  {index + 1}. {step}
+                </ThemedText>
+              ))
+            ) : (
+              <ThemedText>No directions available.</ThemedText>
+            )}
+          </>
+        )}
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(14%,max-content))',
-    justifyContent: 'space-between',
-    alignItems: 'start',
-    paddingHorizontal: Spacing.four,
-    columnGap: Spacing.six,
+  container: { flex: 1 },
+  content: {
+    paddingHorizontal: 26,
+    paddingTop: 70,
+    paddingBottom: 30,
+    gap: 16,
   },
-})
+  section: { gap: 12, paddingVertical: 24 },
+  notice: { padding: 16, borderRadius: 12 },
+});
