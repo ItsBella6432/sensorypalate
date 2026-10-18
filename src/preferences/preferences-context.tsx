@@ -13,9 +13,7 @@ import { toRecipeFilter } from './recipe-filter';
 import {
   ALLERGY_OPTIONS,
   DEFAULT_USER_PREFERENCES,
-  DEXTERITY_LEVELS,
-  ENERGY_LEVELS,
-  PRECISION_LEVELS,
+  parsePreferenceScale,
   type Allergy,
   type RecipeFilter,
   type UserPreferences,
@@ -31,31 +29,6 @@ type PreferencesContextValue = {
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
-
-function isEnergyLevel(value: unknown): value is UserPreferences['energyLevel'] {
-  return (
-    typeof value === 'string' &&
-    (ENERGY_LEVELS as readonly string[]).includes(value)
-  );
-}
-
-function isDexterityLevel(
-  value: unknown
-): value is UserPreferences['dexterity'] {
-  return (
-    typeof value === 'string' &&
-    (DEXTERITY_LEVELS as readonly string[]).includes(value)
-  );
-}
-
-function isPrecisionLevel(
-  value: unknown
-): value is UserPreferences['precisionTolerance'] {
-  return (
-    typeof value === 'string' &&
-    (PRECISION_LEVELS as readonly string[]).includes(value)
-  );
-}
 
 function parseAllergies(value: unknown): Allergy[] {
   if (!Array.isArray(value)) {
@@ -74,19 +47,24 @@ function parseUserPreferences(raw: string | null): UserPreferences | null {
 
   try {
     const parsed = JSON.parse(raw) as Partial<UserPreferences>;
+    const energyLevel = parsePreferenceScale(parsed.energyLevel);
+    const dexterity = parsePreferenceScale(parsed.dexterity);
+    const precisionTolerance = parsePreferenceScale(
+      parsed.precisionTolerance
+    );
 
     if (
-      !isEnergyLevel(parsed.energyLevel) ||
-      !isDexterityLevel(parsed.dexterity) ||
-      !isPrecisionLevel(parsed.precisionTolerance)
+      energyLevel == null ||
+      dexterity == null ||
+      precisionTolerance == null
     ) {
       return null;
     }
 
     return {
-      energyLevel: parsed.energyLevel,
-      dexterity: parsed.dexterity,
-      precisionTolerance: parsed.precisionTolerance,
+      energyLevel,
+      dexterity,
+      precisionTolerance,
       allergies: parseAllergies(parsed.allergies),
     };
   } catch {

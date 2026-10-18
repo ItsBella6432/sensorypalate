@@ -1,4 +1,7 @@
-import type { UserPreferences } from '@/preferences/types';
+import {
+  parsePreferenceScale,
+  type UserPreferences,
+} from '@/preferences/types';
 import type { FridgeItem } from '@/types/models';
 import { createUserDataClient, requireSupabase } from '@/lib/supabase';
 
@@ -39,11 +42,17 @@ export async function loadPreferences(
     .select('allergen_name')
     .eq('user_id', userId);
   if (allergyError) throw allergyError;
-  // These values are constrained by the migration, including the allergen FK.
+  const energyLevel = parsePreferenceScale(row.energy_level);
+  const dexterity = parsePreferenceScale(row.dexterity);
+  const precisionTolerance = parsePreferenceScale(row.precision_tolerance);
+  if (energyLevel == null || dexterity == null || precisionTolerance == null) {
+    throw new Error('Saved preferences used an unsupported scale.');
+  }
+  // Allergies are constrained by the allergen FK in the migration.
   return {
-    energyLevel: row.energy_level,
-    dexterity: row.dexterity,
-    precisionTolerance: row.precision_tolerance,
+    energyLevel,
+    dexterity,
+    precisionTolerance,
     allergies: (allergies ?? []).map((item) => item.allergen_name),
   };
 }

@@ -18,15 +18,17 @@ try {
     grant execute on function auth.uid() to authenticated, anon;
     insert into auth.users values ('${alice}'), ('${bob}');
   `);
-  await db.exec(
-    await readFile(
-      new URL(
-        '../supabase/migrations/202610070001_user_data.sql',
-        import.meta.url
-      ),
-      'utf8'
-    )
-  );
+  for (const file of [
+    '202610070001_user_data.sql',
+    '202610150001_preference_scale.sql',
+  ]) {
+    await db.exec(
+      await readFile(
+        new URL(`../supabase/migrations/${file}`, import.meta.url),
+        'utf8'
+      )
+    );
+  }
   async function asUser(id, callback) {
     await db.exec('set role authenticated');
     await db.query("select set_config('request.jwt.claim.sub', $1, false)", [
@@ -39,12 +41,10 @@ try {
     }
   }
   async function save(energy, allergies) {
-    await db.query('select public.save_user_preferences($1,$2,$3,$4::text[])', [
-      energy,
-      'Moderate',
-      'Medium',
-      allergies,
-    ]);
+    await db.query(
+      'select public.save_user_preferences($1::smallint,$2::smallint,$3::smallint,$4::text[])',
+      [energy, 5, 5, allergies]
+    );
   }
   async function ownAllergies() {
     return (
@@ -54,17 +54,18 @@ try {
     ).rows.map((row) => row.allergen_name);
   }
   await asUser(alice, async () => {
-    await save('Low', ['Dairy', 'Dairy', 'Soy']);
+    await save(1, ['Dairy', 'Dairy', 'Soy']);
     assert.deepEqual(await ownAllergies(), ['Dairy', 'Soy']);
-    await assert.rejects(save('High', ['Unknown']), /foreign key/i);
+    await assert.rejects(save(10, ['Unknown']), /foreign key/i);
     assert.equal(
       (await db.query('select energy_level from public.user_preferences'))
         .rows[0].energy_level,
-      'Low'
+      1
     );
     assert.deepEqual(await ownAllergies(), ['Dairy', 'Soy']);
-    await assert.rejects(save('Invalid', []), /check constraint/i);
-    await assert.rejects(save('Low', null), /array/i);
+    await assert.rejects(save(11, []), /check constraint/i);
+    await assert.rejects(save(0, []), /check constraint/i);
+    await assert.rejects(save(1, null), /array/i);
     await db.query(
       'insert into public.fridge_items (user_id,name,quantity,preparation_state) values ($1,$2,2,$3)',
       [alice, 'Carrot', 'pre-cut']
@@ -136,7 +137,7 @@ try {
     );
     await assert.rejects(
       db.query(
-        "insert into public.user_preferences values ($1,'Low','Limited','Low')",
+        'insert into public.user_preferences values ($1,1,1,1)',
         [alice]
       ),
       /row-level security/i
@@ -145,11 +146,11 @@ try {
       db.query("insert into public.user_allergies values ($1,'Eggs')", [alice]),
       /row-level security/i
     );
-    await save('High', []);
+    await save(10, []);
     assert.equal(
       (await db.query('select energy_level from public.user_preferences'))
         .rows[0].energy_level,
-      'High'
+      10
     );
     assert.equal(
       (await db.query('select * from public.allergens')).rows.length,
@@ -162,7 +163,7 @@ try {
         .preparation_state,
       'pre-cut'
     );
-    await save('Medium', []);
+    await save(5, []);
     assert.deepEqual(await ownAllergies(), []);
     await db.exec('delete from public.fridge_items');
     assert.equal(
@@ -180,7 +181,7 @@ try {
       db.exec('select * from public.fridge_items'),
       /permission denied/i
     );
-    await assert.rejects(save('Low', []), /permission denied/i);
+    await assert.rejects(save(0, []), /permission denied/i);
   } finally {
     await db.exec('reset role');
   }
