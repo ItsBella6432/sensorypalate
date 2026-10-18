@@ -12,6 +12,12 @@ alter table public.user_preferences
   drop constraint if exists user_preferences_dexterity_check,
   drop constraint if exists user_preferences_precision_tolerance_check;
 
+-- USING converts existing rows, but not the column default expression.
+alter table public.user_preferences
+  alter column energy_level drop default,
+  alter column dexterity drop default,
+  alter column precision_tolerance drop default;
+
 alter table public.user_preferences
   alter column energy_level type smallint using (
     case energy_level::text
@@ -46,6 +52,11 @@ alter table public.user_preferences
       else precision_tolerance::smallint
     end
   );
+
+alter table public.user_preferences
+  alter column energy_level set default 5,
+  alter column dexterity set default 5,
+  alter column precision_tolerance set default 5;
 
 alter table public.user_preferences
   add constraint user_preferences_energy_level_check
