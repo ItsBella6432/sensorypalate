@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "review_version": "1.0.0",
+  "reviewed_on": "2026-10-21",
+  "reviewer": "Codex AI-assisted source and semantic review",
+  "independent_human_review": false,
+  "eligible_for_app": false,
+  "scope": "Recipe-by-recipe interpretation of the stored source, selected demo path, and lexical-score limitations. No clinical or user-capacity calibration.",
+  "items": [
+    {
+      "recipe_id": "91381131-8329-5fcd-a079-122aa64440a4",
+      "title": "20-Minute Chicken Creole",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/20-minute-chicken-creole",
+      "source_fingerprint": "a5fd63114db7a63757586c3b956e987f9a6298c342e79cf2f0c00dc6c619def5",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "细切鸡胸、切蔬菜和香草构成主要准备工作；鲜罗勒、欧芹各1 tbsp，不混入干香草路径。",
+      "control_and_limitations": "同时含高温翻炒与短时搅拌；原食谱标题的20分钟不能当作体力评分。",
+      "issues": [
+        "active_prep_not_measured"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "ea6912f6-6c5d-519a-a9a0-92d936603a4b",
+      "title": "Alaska Salmon Salad",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/alaska-salmon-salad",
+      "source_fingerprint": "8022f022a9bc47e4a5c4076938c75bdd3d10f9ae796c1fdc97f2a18666c921ba",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "烤熟、拆碎、冷藏后混合；切葱和芹菜发生在原料准备中。",
+      "control_and_limitations": "冷藏时间不计体力；烤制的温度与时长原文未量化，不能把缺失当作低精度要求。",
+      "issues": [
+        "unquantified_baking_and_chilling"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "6f1bff7f-b764-5cf3-af57-bf3d701a5fba",
+      "title": "Apple Coffee Cake",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/apple-coffee-cake",
+      "source_fingerprint": "b44c19b2bf8d60257a41c589ddd1e59efbe661dc3be49e697ddc21d9aaa0bb17",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "去核去皮切苹果、打蛋、过筛、分次混合后烘烤；不因静置30分钟提高体力分。",
+      "control_and_limitations": "牙签检测、烤箱温度和分批拌入需要关注；算法可能未完整识别过筛、打蛋等劳动。",
+      "issues": [
+        "sifting_and_beating_may_be_undercounted"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76",
+      "title": "Asian-Style Steamed Salmon",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asian-style-steamed-salmon",
+      "source_fingerprint": "86bfb4166ebd2762191bf996a16758f1df63c5866b29cb69b3ff9123498cd293",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用菌盖和鲜姜末，不假设干香菇用量及泡发过程。",
+      "control_and_limitations": "薄切/分份鱼肉与短时间炖煮影响操作控制；覆盖锅盖不是无监管烹饪。",
+      "issues": [
+        "selected_primary_ingredients_only"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "93c77923-eac6-5856-a024-f794f0336f15",
+      "title": "Asparagus With Lemon Sauce",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asparagus-lemon-sauce",
+      "source_fingerprint": "1591085d5a2e40c7d64a63da4be0de99d6635a21a193ca894a2f8552ef5aaf82",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "柠檬皮刨丝、切半榨汁与蒸芦笋同时进行。",
+      "control_and_limitations": "两任务并行和热蒸汽需单独评审；步骤中的不要煮过头不应抹掉此前的正向动作。",
+      "issues": [
+        "parallel_work_and_hot_steam"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "7bbebba5-440f-5526-a06f-44f9d621ade6",
+      "title": "Autumn Salad",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/autumn-salad",
+      "source_fingerprint": "8f0b096d1704379862001f8b07e4a1148b31c35f1c04ea1241386fbac45b0b3f",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用混合生菜；苹果薄片和碎核桃的准备不能因凉拌步骤短而漏计。",
+      "control_and_limitations": "约5 cups不是所有包装的通用换算；凉拌缺少精度关键词不能证明低需求。",
+      "issues": [
+        "unknown_is_not_low_demand"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "d924f661-18b6-5e04-afdc-5a51484fe4af",
+      "title": "Baby Spinach With Golden Raisins and Pine Nuts",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baby-spinach-golden-raisins-and",
+      "source_fingerprint": "b8a97bf7d848a144e030857859d6aa91a202f57c88a76d099e663a322d17f7e0",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "反复少量加入菠菜、翻炒并挤出水分；并非只需一次搅拌。",
+      "control_and_limitations": "少量多次和热水挤压可能被词法规则低估；需要真人确认操作难度。",
+      "issues": [
+        "handful_batches_and_pressing_undercounted"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "62a4a807-5289-509c-a005-016346355a54",
+      "title": "Baked Fish",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-fish",
+      "source_fingerprint": "8c18edbd9cf5a69d1f7db9146ac6843e25605e4ee3ab494505747525427f80da",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用脱脂buttermilk与碎玉米片，保留逐片双面裹料路线。",
+      "control_and_limitations": "裹料、重复处理、热烤箱影响操作；碎玉米片的碾碎劳动可能未被充分计入。",
+      "issues": [
+        "crumb_crushing_and_coating_undercounted"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "4291585f-5844-53c4-af71-6697dc1e39d0",
+      "title": "Baked French Fries",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-french-fries",
+      "source_fingerprint": "d94d05afa106b5b3f33048c4d3baad15593525c6d9b3bafca002bdaddd3120c0",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "切半英寸长条、彻底擦干、涂油、烘烤、翻面；冷藏1小时不增加体力分。",
+      "control_and_limitations": "475°F和热盘操作、厚度控制需审阅；总时间不能替代主动劳动量。",
+      "issues": [
+        "passive_chilling_excluded"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "d8df7fe9-98d2-52f5-a057-0a9f67fdff04",
+      "title": "Baked Salmon Dijon",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-salmon-dijon",
+      "source_fingerprint": "b3b507a88e120630ab8d1ae0198c2c4486e3e897520eb720088a3fa52348266a",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "细切葱、分份鱼肉、手动搅打酱汁、涂抹后烤制。",
+      "control_and_limitations": "不可因为名称包含干香草就省掉手动搅打；高温及鱼肉熟度控制仍需人工校准。",
+      "issues": [
+        "whisking_and_spreading_not_measured"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "67c98f10-e4ff-5efe-a684-4159b1986bb2",
+      "title": "Baked Tilapia With Tomatoes",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-tilapia-tomatoes",
+      "source_fingerprint": "94bf219e7cfaf8b0003014760444ce333c73dc2b73b7b21a79db0aa62229403b",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "西红柿去皮切碎、蒜末、洋葱丁、鱼肉摆盘后烤制；欧芹和柠檬同时保留且量未知。",
+      "control_and_limitations": "未知装饰用量仍是阻断项，不补数字；不能按缺少用量推断零准备负担。",
+      "issues": [
+        "garnish_quantities_unknown"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "720c2c78-aa6c-5af5-aa38-3c42eb885f0b",
+      "title": "Braised Cod With Leeks",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/braised-cod-leeks",
+      "source_fingerprint": "2d46e23a9d38342b6bbb38e0aad8b2f72b4d2e3d6846f52bddf146182cad7a47",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用鲜欧芹；韭葱薄片、胡萝卜细条、土豆片及鱼肉分份形成刀工负担。",
+      "control_and_limitations": "锅上炖煮、加鱼与熟度判断需关注；刀工与精度不是同一维度。",
+      "issues": [
+        "multiple_cutting_shapes"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "52110b38-3a5c-589a-a6c3-e82b975f9172",
+      "title": "Caribbean Pink Beans",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/caribbean-pink-beans",
+      "source_fingerprint": "46acceb2f03f19514da573befedc3a956e09a9ba70da424fde433fc9413c8ae2",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "挑豆、浸泡、沥水、长时煮豆后加入细切食材。",
+      "control_and_limitations": "过夜浸泡不加体力分，但约1小时煮豆仍要检查水位；不能把等待误认为完全无人监管。",
+      "issues": [
+        "water_level_monitoring_not_measured"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "c7abb57c-8aa9-599a-a728-825aa88e67e2",
+      "title": "Chicken and Mushroom Fricassee",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee",
+      "source_fingerprint": "4d8d63642d800ca59c210ce87e9e4162bb318b24423b396271c0714519bce1c0",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用生珍珠洋葱、去皮鸡腿、鲜欧芹和细香葱各2 tbsp；保持分组与份量。",
+      "control_and_limitations": "先炉灶后烤箱再返回炉灶，切碎及热锅搬动是主要负担；腿支数与1 lb不是通用换算。",
+      "issues": [
+        "hot_pan_transfer_and_count_weight_inconsistency"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "096132d4-35ec-50fd-ad73-83a8f04cecb4",
+      "title": "Chicken Chile Stew",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-chile-stew",
+      "source_fingerprint": "f46e821ca64ad165276a57842d056d87a7721495f8d5a5a0fb5fb18261df5ed0",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用去骨去皮鸡胸切块；辣椒烤制去皮去籽和蒜压碎也在准备范围。",
+      "control_and_limitations": "分批煎、热锅去釉和刮汁需要控制；1.5小时慢煮不能直接映射为高体力。",
+      "issues": [
+        "deglazing_and_roasted_chile_prep_undercounted"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "49e0c168-eab3-51b5-a841-1269ed6faf16",
+      "title": "Chicken Picadillo",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-picadillo",
+      "source_fingerprint": "94cae61e8b7b8299d5ac2b00452a101a179a4863b227eb790bbbecb3e5d0e0cb",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用1 tbsp鲜香菜装饰；洋葱椒细切、蒜压碎、鸡肉细条、橄榄切碎均保留。",
+      "control_and_limitations": "不采用含义未明的dried coriander；翻炒熟度描述未量化，不能由候选精度值担保安全。",
+      "issues": [
+        "dried_coriander_disabled"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "40580193-5966-5e93-a928-cda7947620b6",
+      "title": "Chicken Salad",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-salad",
+      "source_fingerprint": "c3e2743226654e49ecf6f99a9ca7582bd9f15ce96eb51c37966ed9f7054499fe",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "先烤鸡、切块、冷藏后混合；不是只读取拌沙拉两步。",
+      "control_and_limitations": "源文未给烤鸡时间/温度，保留未知；不可把未知精度填成1。",
+      "issues": [
+        "unquantified_baking_and_chilling"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "f9ed60a2-b56f-5b84-aac4-8952e371961b",
+      "title": "Cold Fusilli Pasta with Summer Vegetables",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/cold-fusilli-pasta-summer",
+      "source_fingerprint": "43d67ed2600683602c33cf9c0004b3c1d0c087ff749a314ed93478723201aa22",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "鹰嘴豆别名合并；西葫芦采用细丝，罗勒采用鲜版本。",
+      "control_and_limitations": "蔬菜切形、煮面与沥水均需计入；整罐15.5 oz不是沥干质量。",
+      "issues": [
+        "selected_shredding_route_and_drained_weight_unknown"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "e99b76a4-880b-5e14-af7a-ad65bfbedc88",
+      "title": "Couscous With Carrots, Walnuts, and Raisins",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/couscous-carrots-walnuts-and",
+      "source_fingerprint": "f0a215cbf36bac47bb370e86685c3141f7d51593f738c8d608f0777fa10be8d7",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用pumpkin pie spice和胡萝卜丝；核桃粗切、炉灶翻炒后静置。",
+      "control_and_limitations": "胡萝卜cut in half修饰范围仍未清楚，未猜测；这份评分需带着未决准备细节使用。",
+      "issues": [
+        "carrot_preparation_scope_unresolved"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "40e0a4bb-cf4f-59b1-abc8-68994d099847",
+      "title": "Creamy Squash Soup With Shredded Apples",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/creamy-squash-soup-shredded-apples",
+      "source_fingerprint": "e3db2c98659f4ef634407472e4c3c7dcd9e6631bd5914aac217206b2e974543f",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "苹果采用手工刨丝路线，不混入食物处理机或细切路线。",
+      "control_and_limitations": "需要微波解冻、并行备苹果、分次加奶和搅拌；候选精度降低不代表已证明更容易。",
+      "issues": [
+        "manual_grater_route_not_validated"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "ef41270e-72f8-5796-aa82-b5ffe0bd1bf3",
+      "title": "Flavorful Green Beans",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/flavorful-green-beans",
+      "source_fingerprint": "9291820f516b083e45c16399c0bf2a6ce2ed1021ab658b9d392ce47b7c0c7416",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "摘豆尖、切葱蒜、煮豆与另锅炒香后合并。",
+      "control_and_limitations": "摘尖和多锅处理可能被词法评分漏计；较长煮制与间歇搅拌需分开讨论。",
+      "issues": [
+        "snapping_and_multi_pan_handling_undercounted"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca",
+      "title": "Fresh Lumpia (Lumpiang Sariwa)",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/fresh-lumpia-lumpiang-sariwa",
+      "source_fingerprint": "bee26d2c23b580d7b9bc7d10307508862bd4ded67ff00375629543500a2ca9cd",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用鸡胸绞肉及第一种春卷皮；保留切丝、过滤馅料、制酱、浸皮、折卷和重复装配。",
+      "control_and_limitations": "1 cup汤汁来自第4步并用于第5步，不重复采购；春卷皮商品成分未知，不作过敏安全结论。",
+      "issues": [
+        "wrapper_composition_unknown",
+        "complex_assembly_and_hot_straining"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "5657bb06-5106-546a-ae73-14902396d686",
+      "title": "Garden Potato Salad",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/garden-potato-salad",
+      "source_fingerprint": "0117a47ce7071f4f568c41466a01c955f998a27d4c38ca50f93b8b558a66b27e",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "土豆在原料里要求煮熟去皮切块；酱汁采用blender路径后两阶段冷藏。",
+      "control_and_limitations": "煮土豆发生在正式步骤之外，词法动作数可能低估体力；冷藏不加体力分。",
+      "issues": [
+        "potato_pre_cooking_outside_steps"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "4adcf311-05cb-5554-a24c-e8bb3618add4",
+      "title": "Grapesicles",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grapesicles",
+      "source_fingerprint": "e26c91a7f36d291f741026964c14371e61461cce6693e42fcb56feb94f26a7cf",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "洗葡萄、交替颜色穿签、冷冻；木签属于工具不是食材。",
+      "control_and_limitations": "穿签需要抓握和对位，即便未检出精度关键词也不能给最低精度分。",
+      "issues": [
+        "fine_alignment_not_captured",
+        "sharp_skewer_handling"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    },
+    {
+      "recipe_id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "title": "Grilled Tuna With Chickpea and Spinach Salad",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grilled-tuna-chickpea-and-spinach",
+      "source_fingerprint": "eb87f93b5d05e78182a62d4de18c3372628ab6fe25deb0b8d2ed7e94a272cd03",
+      "assessment": "candidate_only_pending_independent_human_review",
+      "workload_review": "采用橄榄油和原文第一种oregano；用grill pan而非broiler；鹰嘴豆为半罐。",
+      "control_and_limitations": "保留每面3–4分钟及鱼肉熟度文本；高温翻面和夹取需要实际评审，不能由词法分值保证。",
+      "issues": [
+        "oregano_freshness_inferred",
+        "half_can_not_drained_mass"
+      ],
+      "validated_scores": {
+        "energy": null,
+        "dexterity": null,
+        "precision": null,
+        "difficulty": null
+      }
+    }
+  ]
+}

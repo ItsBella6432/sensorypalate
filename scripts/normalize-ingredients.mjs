@@ -1,6 +1,29 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+
+export const NORMALIZATION_VERSION = '2.2.0';
+
+// Decisions are occurrence-specific and separate from the source parser.
+const projectSelections = JSON.parse(
+  await readFile(
+    new URL(
+      '../data/recipes/nhlbi-ingredient-selections.json',
+      import.meta.url
+    ),
+    'utf8'
+  )
+);
+const interpretations = JSON.parse(
+  await readFile(
+    new URL(
+      '../data/recipes/nhlbi-ingredient-interpretations.json',
+      import.meta.url
+    ),
+    'utf8'
+  )
+);
 
 const fractions = {
   '¼': 1 / 4,
@@ -195,6 +218,16 @@ function numberFrom(text) {
   return Number(text);
 }
 
+const unitAliases = new Map(
+  Object.entries(units).map(([key, value]) => [key.toLowerCase(), value])
+);
+const scalarPattern =
+  '(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:\\.\\d+)?[¼½¾⅛⅓⅔⅜⅝⅞⅙⅚]?|[¼½¾⅛⅓⅔⅜⅝⅞⅙⅚])';
+const rangePattern = new RegExp(
+  `^(${scalarPattern})\\s*(?:[–—-]|to)\\s*(${scalarPattern})(?=\\s|$)`,
+  'i'
+);
+
 export function normalizeIngredient(original_text) {
   assert.equal(typeof original_text, 'string');
   let text = original_text.trim();
@@ -204,12 +237,43 @@ export function normalizeIngredient(original_text) {
   const kind = /\b(skewers?|toothpicks?)\b/i.test(text)
     ? 'equipment'
     : 'ingredient';
-  const amount = kind === 'ingredient' ? text.match(quantityPattern) : null;
-  const quantity = amount ? numberFrom(amount[1]) : null;
-  if (amount) text = text.slice(amount[0].length).trim();
+  const range = kind === 'ingredient' ? text.match(rangePattern) : null;
+  const amount =
+    kind === 'ingredient' && !range ? text.match(quantityPattern) : null;
+  const rawQuantity = amount ? numberFrom(amount[1]) : null;
+  const invalidQuantity =
+    rawQuantity !== null && (!Number.isFinite(rawQuantity) || rawQuantity <= 0);
+  const quantity = invalidQuantity ? null : rawQuantity;
+  const rangeValues = range
+    ? { min: numberFrom(range[1]), max: numberFrom(range[2]) }
+    : null;
+  const validRange =
+    rangeValues &&
+    Number.isFinite(rangeValues.min) &&
+    Number.isFinite(rangeValues.max) &&
+    rangeValues.min > 0 &&
+    rangeValues.max >= rangeValues.min;
+  const quantity_range = validRange ? rangeValues : null;
+  if (range || amount) text = text.slice((range ?? amount)[0].length).trim();
   const token = text.match(/^(\S+)\s+/)?.[1];
-  const unit = amount && token in units ? units[token] : null;
+  const unit =
+    amount || range ? (unitAliases.get(token?.toLowerCase()) ?? null) : null;
   if (unit) text = text.slice(token.length).trim();
+  const packageMatch = ['bag', 'box', 'can', 'carton'].includes(unit)
+    ? text.match(/^\(([^)]+)\)/)
+    : null;
+  const sizeMatch = packageMatch?.[1].match(
+    new RegExp(`^(${scalarPattern})\\s+(oz|lb|lbs|g|kg|ml|l)(\\s+each)?$`, 'i')
+  );
+  const size = sizeMatch ? numberFrom(sizeMatch[1]) : null;
+  const package_size =
+    size !== null && Number.isFinite(size) && size > 0
+      ? {
+          quantity: size,
+          unit: sizeMatch[2].toLowerCase().replace(/^lbs$/, 'lb'),
+          per_package: !!sizeMatch[3],
+        }
+      : null;
   const outsideNotes = text
     .replace(/\([^)]*\)/g, '')
     .replace(/\s+/g, ' ')
@@ -230,7 +294,8 @@ export function normalizeIngredient(original_text) {
     .replace(/\s+to taste$/i, '')
     .trim();
   const alternative =
-    /\bor\b|\beach\b|\bsuch as\b/i.test(text) ||
+    /\bor\b|\bsuch as\b/i.test(text) ||
+    /\beach\b/i.test(outsideNotes) ||
     /\band\b/i.test(name_as_written);
   const lookup = name_as_written
     .replace(/^(medium|large|small)\s+/i, '')
@@ -243,7 +308,7 @@ export function normalizeIngredient(original_text) {
     ...new Set(
       (
         outsideNotes.match(
-          /\b(minced|chopped|mashed|crushed|peeled|sliced|rinsed|dried|shredded|julienned|diced|drained|halved|quartered|beaten|boiled|frozen|roasted|ground|trimmed|seeded|cubed)\b/gi
+          /\b(cut|minced|chopped|mashed|crushed|peeled|sliced|rinsed|dried|shredded|julienned|diced|drained|halved|quartered|beaten|boiled|frozen|roasted|ground|trimmed|seeded|cubed|cooked|pureed)\b/gi
         ) ?? []
       ).map((s) => s.toLowerCase())
     ),
@@ -252,18 +317,37 @@ export function normalizeIngredient(original_text) {
   if (alternative) warnings.push('alternative_or_compound');
   if (kind === 'ingredient' && !canonical_id)
     warnings.push('canonical_name_needs_review');
-  if (quantity === null && kind === 'ingredient')
+  if (quantity === null && !range && kind === 'ingredient')
     warnings.push('quantity_unspecified');
-  if (quantity !== null && unit === null) warnings.push('unit_unspecified');
+  if ((amount || range) && unit === null) warnings.push('unit_unspecified');
+  if (invalidQuantity || (range && !validRange))
+    warnings.push('invalid_quantity');
+  if (range) warnings.push('quantity_range');
+  if (package_size) warnings.push('package_size_not_converted');
+  const ingredient_forms = [
+    ...new Set(
+      (
+        name_as_written.match(
+          /\b(fresh|frozen|cooked|raw|dried|canned|ground|powder|pureed)\b/gi
+        ) ?? []
+      ).map((s) => s.toLowerCase())
+    ),
+  ];
+  const alternative_texts = alternative ? [text] : [];
   return {
+    normalization_version: NORMALIZATION_VERSION,
     original_text,
     kind,
     section,
     canonical_id,
     name_as_written,
     quantity,
-    quantity_text: amount?.[1] ?? null,
+    quantity_range,
+    quantity_text: range?.[0].trim() ?? amount?.[1] ?? null,
     unit,
+    package_size,
+    ingredient_forms,
+    alternative_texts,
     preparation,
     notes: text,
     warnings,
@@ -273,13 +357,60 @@ export function normalizeIngredient(original_text) {
 
 export function normalizeRecipes(recipes) {
   return recipes.flatMap((recipe) =>
-    recipe.ingredients.map((text, index) => ({
-      id: `${recipe.id}:${index + 1}`,
-      recipe_id: recipe.id,
-      line_index: index,
-      source_url: recipe.source_url,
-      ...normalizeIngredient(text),
-    }))
+    recipe.ingredients.map((text, index) => {
+      const item = {
+        id: `${recipe.id}:${index + 1}`,
+        recipe_id: recipe.id,
+        line_index: index,
+        source_url: recipe.source_url,
+        ...normalizeIngredient(text),
+      };
+      const decision = projectSelections.items.find((i) => i.id === item.id);
+      if (decision) {
+        if (
+          decision.original_text !== text ||
+          decision.source_url !== recipe.source_url
+        ) {
+          item.warnings.push('project_selection_source_mismatch');
+        } else {
+          item.project_selection = {
+            ...structuredClone(decision),
+            selection_version: projectSelections.selection_version,
+            components: decision.components.map(
+              (component, componentIndex) => ({
+                ...structuredClone(component),
+                id: `${item.id}:selected:${componentIndex + 1}`,
+                parent_id: item.id,
+              })
+            ),
+          };
+          item.warnings.push('project_variant_selected_not_source_correction');
+        }
+      }
+      const interpretation = interpretations.items.find(
+        (i) => i.id === item.id
+      );
+      if (interpretation) {
+        if (
+          interpretation.original_text !== text ||
+          interpretation.source_url !== recipe.source_url
+        ) {
+          item.warnings.push('interpretation_source_mismatch');
+        } else {
+          item.interpretation = {
+            ...structuredClone(interpretation),
+            interpretation_version: interpretations.interpretation_version,
+          };
+          if (interpretation.type === 'identity') {
+            item.canonical_id = interpretation.component.canonical_id;
+            item.warnings = item.warnings.filter(
+              (w) => w !== 'canonical_name_needs_review'
+            );
+          }
+        }
+      }
+      return item;
+    })
   );
 }
 
@@ -295,7 +426,11 @@ if (
   );
   const items = normalizeRecipes(recipes);
   const output = {
-    schema_version: 1,
+    schema_version: 2,
+    normalization_version: NORMALIZATION_VERSION,
+    source_sha256: createHash('sha256')
+      .update(JSON.stringify(recipes))
+      .digest('hex'),
     review_status: 'unreviewed',
     purpose:
       'Local review draft only. No substitutions, quantity conversions, allergy claims, or cloud import.',
@@ -315,6 +450,15 @@ if (
       ruleMapped: items.filter((i) => i.canonical_id).length,
       unresolved: items.filter(
         (i) => i.kind === 'ingredient' && !i.canonical_id
+      ).length,
+      projectSelected: items.filter((i) => i.project_selection).length,
+      interpreted: items.filter((i) => i.interpretation).length,
+      withoutResolution: items.filter(
+        (i) =>
+          i.kind === 'ingredient' &&
+          !i.canonical_id &&
+          !i.project_selection &&
+          !i.interpretation
       ).length,
       equipment: items.filter((i) => i.kind === 'equipment').length,
     })
