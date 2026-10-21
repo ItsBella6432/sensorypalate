@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -9,19 +10,55 @@ import { Stack, useRouter } from 'expo-router';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { RecipeCard } from '@/components/recipe-card';
+import { useAuth } from '@/components/supabase/auth-context';
 import { useRecipeQuery } from '@/hooks/use-recipe-query';
 import { fetchRecipes } from '@/lib/recipes';
 import { requireSupabase } from '@/lib/supabase';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
 
-const loadRecipes = (signal: AbortSignal) =>
-  fetchRecipes(requireSupabase(), signal);
-
 export default function RecipeGenerator() {
   const router = useRouter();
-  const { preferences } = useUserPreferences();
+  const auth = useAuth();
+  const {
+    preferences,
+    isReady,
+    error: preferenceError,
+    reload,
+  } = useUserPreferences();
+  const [browseAll, setBrowseAll] = useState(false);
+  const userId = auth.session?.user.id;
+  const loadRecipes = useCallback(
+    (signal: AbortSignal) => {
+      if (!browseAll && (auth.isLoading || !isReady))
+        return Promise.resolve([]);
+      if (!browseAll && (auth.error || preferenceError || !userId))
+        return Promise.reject(
+          new Error(
+            auth.error ||
+              preferenceError ||
+              'Connect your session, or browse all recipes without filtering.'
+          )
+        );
+      return fetchRecipes(
+        requireSupabase(),
+        signal,
+        browseAll || !preferences ? 'all' : 'filtered'
+      );
+    },
+    [
+      browseAll,
+      auth.isLoading,
+      auth.error,
+      isReady,
+      preferenceError,
+      userId,
+      preferences,
+    ]
+  );
   const { data, loading, error, retry } = useRecipeQuery(loadRecipes);
+  const pending = loading || (!browseAll && (auth.isLoading || !isReady));
+  const effortFiltered = !!preferences && !browseAll;
 
   return (
     <ThemedView style={styles.container}>
@@ -46,16 +83,29 @@ export default function RecipeGenerator() {
                 : 'Browse recipes from our database.'}
             </ThemedText>
             <ThemedText themeColor="textSecondary">
-              Browse only: allergy and accessibility suitability has not been
-              verified. Saved preferences are not applied to this list.
+              {effortFiltered
+                ? 'Effort-filtered results: only recipes with known ratings within your saved limits. This is NOT an allergy-safe recommendation.'
+                : 'Browsing all recipes without suitability filtering. Unknown ratings do not mean low effort or allergy-safe.'}{' '}
+              Allergen safety has not been verified; saved allergies are not
+              screened by this query.
             </ThemedText>
-            {!loading && !error && (
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => setBrowseAll((value) => !value)}
+            >
+              <ThemedText type="linkPrimary">
+                {browseAll
+                  ? 'Use saved effort preferences'
+                  : 'Browse all recipes (unverified)'}
+              </ThemedText>
+            </TouchableOpacity>
+            {!pending && !error && (
               <ThemedText>{data?.length ?? 0} recipes</ThemedText>
             )}
           </ThemedView>
         }
         ListEmptyComponent={
-          loading ? (
+          pending ? (
             <ThemedView accessibilityLiveRegion="polite" style={styles.status}>
               <ActivityIndicator accessibilityLabel="Loading recipes" />
               <ThemedText>Loading recipes…</ThemedText>
@@ -63,12 +113,23 @@ export default function RecipeGenerator() {
           ) : error ? (
             <ThemedView accessibilityLiveRegion="polite" style={styles.status}>
               <ThemedText>{error}</ThemedText>
-              <TouchableOpacity accessibilityRole="button" onPress={retry}>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => {
+                  if (auth.error) auth.retry();
+                  if (preferenceError) reload();
+                  retry();
+                }}
+              >
                 <ThemedText type="linkPrimary">Try again</ThemedText>
               </TouchableOpacity>
             </ThemedView>
           ) : (
-            <ThemedText>No recipes available yet.</ThemedText>
+            <ThemedText>
+              {effortFiltered
+                ? 'No recipes with known effort ratings match your preferences. You can browse all recipes without suitability filtering.'
+                : 'No recipes available yet.'}
+            </ThemedText>
           )
         }
       />

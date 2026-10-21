@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useAuth } from '@/components/supabase/auth-context';
 
 import {
   DEFAULT_USER_PREFERENCES,
@@ -22,19 +23,51 @@ import {
 } from '@/preferences/types';
 
 export default function PreferencesScreen() {
+  const auth = useAuth();
+  const { isReady, error, reload } = useUserPreferences();
   const router = useRouter();
-  const { preferences, savePreferences, isReady } = useUserPreferences();
+  if (auth.isLoading || !isReady || error || !auth.session)
+    return (
+      <View style={styles.container}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={() => router.replace('/')}
+        >
+          <Text style={styles.backLabel}>← Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.title}>Preferences</Text>
+        <Text style={styles.subtitle}>
+          {auth.isLoading || !isReady
+            ? 'Connecting and loading your saved preferences…'
+            : error || 'Supabase session is unavailable.'}
+        </Text>
+        {!auth.isLoading && isReady && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => {
+              auth.retry();
+              reload();
+            }}
+          >
+            <Text style={styles.backLabel}>Retry connection</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    );
+  return <PreferencesForm key={auth.session.user.id} />;
+}
+
+function PreferencesForm() {
+  const router = useRouter();
+  const { preferences, savePreferences } = useUserPreferences();
 
   const [draft, setDraft] = useState<UserPreferences>(
-    DEFAULT_USER_PREFERENCES
+    preferences ?? DEFAULT_USER_PREFERENCES
   );
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (isReady && preferences) {
-      setDraft(preferences);
-    }
-  }, [isReady, preferences]);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const toggleAllergy = (item: Allergy) => {
     setDraft((prev) => ({
@@ -55,8 +88,25 @@ export default function PreferencesScreen() {
   };
 
   const persistDraft = async () => {
-    await savePreferences(draft);
-    setSaveMessage('Preferences saved.');
+    if (saving) return false;
+    setSaving(true);
+    setSaveFailed(false);
+    setSaveMessage(null);
+    try {
+      await savePreferences(draft);
+      setSaveMessage('Preferences saved to Supabase.');
+      return true;
+    } catch (error) {
+      setSaveFailed(true);
+      setSaveMessage(
+        error instanceof Error
+          ? error.message
+          : 'Could not save preferences. Please retry.'
+      );
+      return false;
+    } finally {
+      setSaving(false);
+    }
   };
 
   const onSave = async () => {
@@ -64,8 +114,7 @@ export default function PreferencesScreen() {
   };
 
   const onContinue = async () => {
-    await persistDraft();
-    router.push('/RecipeGenerator');
+    if (await persistDraft()) router.push('/RecipeGenerator');
   };
 
   return (
@@ -76,8 +125,8 @@ export default function PreferencesScreen() {
 
       <Text style={styles.title}>Preferences</Text>
       <Text style={styles.subtitle}>
-        Choose what cooking should feel like for you. These will be used to
-        filter recipes later.
+        Save your 1–10 preferences to filter recipes by known effort ratings.
+        Allergies are saved, but recipe allergen safety is not yet verified.
       </Text>
 
       <ScrollView
@@ -97,7 +146,15 @@ export default function PreferencesScreen() {
             <Text style={styles.savedNote}>Nothing saved yet.</Text>
           )}
           {saveMessage ? (
-            <Text style={styles.saveMessage}>{saveMessage}</Text>
+            <Text
+              accessibilityLiveRegion="polite"
+              style={[
+                styles.saveMessage,
+                saveFailed ? { color: '#ef4444' } : undefined,
+              ]}
+            >
+              {saveMessage}
+            </Text>
           ) : null}
         </View>
 
@@ -132,10 +189,20 @@ export default function PreferencesScreen() {
         </View>
 
         <View style={styles.buttonRow}>
-          <TouchableOpacity style={styles.saveButton} onPress={onSave}>
-            <Text style={styles.saveLabel}>Save</Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={saving}
+            style={styles.saveButton}
+            onPress={onSave}
+          >
+            <Text style={styles.saveLabel}>{saving ? 'Saving…' : 'Save'}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.continueButton} onPress={onContinue}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={saving}
+            style={styles.continueButton}
+            onPress={onContinue}
+          >
             <Text style={styles.continueLabel}>Continue</Text>
           </TouchableOpacity>
         </View>

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-type RecipeClient = Pick<SupabaseClient, 'from'>;
+type RecipeClient = Pick<SupabaseClient, 'from' | 'rpc'>;
 
 export type RecipeRow = {
   id: string;
@@ -64,13 +64,17 @@ export function toRecipe(row: RecipeRow): StoredRecipe {
 
 export async function fetchRecipes(
   client: RecipeClient,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  mode: 'filtered' | 'all' = 'filtered'
 ): Promise<StoredRecipe[]> {
   const recipes: StoredRecipe[] = [];
   const pageSize = 100;
   for (let offset = 0; ; offset += pageSize) {
-    const query = client
-      .from('recipes')
+    const source =
+      mode === 'all'
+        ? client.from('recipes')
+        : client.rpc('get_recipes', {}, { get: true });
+    const query = source
       .select(columns)
       .order('title')
       .order('id')

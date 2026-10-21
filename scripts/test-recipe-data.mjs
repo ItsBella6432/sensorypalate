@@ -34,7 +34,18 @@ async function api() {
 
 // Real Supabase client and HTTP transport; only the external database is replaced.
 async function withServer(handler, run) {
-  const server = createServer(handler);
+  let handlerError;
+  const server = createServer((req, res) => {
+    try {
+      handler(req, res);
+    } catch (error) {
+      handlerError = error;
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({ message: 'Fixture rejected unexpected request' })
+      );
+    }
+  });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const client = createClient(
@@ -52,6 +63,7 @@ async function withServer(handler, run) {
     await run(client);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+    assert.ifError(handlerError);
   }
 }
 
@@ -90,7 +102,7 @@ test('list queries recipes in stable title order and returns UUID records', asyn
     (req, res) => {
       const url = new URL(req.url, 'http://local');
       assert.equal(req.method, 'GET');
-      assert.equal(url.pathname, '/rest/v1/recipes');
+      assert.equal(url.pathname, '/rest/v1/rpc/get_recipes');
       assert.equal(url.searchParams.get('order'), 'title.asc,id.asc');
       assert(url.searchParams.get('select').includes('chopping'));
       res.setHeader('Content-Type', 'application/json');
@@ -101,6 +113,23 @@ test('list queries recipes in stable title order and returns UUID records', asyn
       assert.equal(recipes.length, 1);
       assert.equal(recipes[0].id, id);
       assert.equal(recipes[0].title, '20-Minute Chicken Creole');
+    }
+  );
+});
+
+test('explicit unverified browse uses the catalog instead of preference filtering', async () => {
+  const { fetchRecipes } = await api();
+  await withServer(
+    (req, res) => {
+      const url = new URL(req.url, 'http://local');
+      assert.equal(url.pathname, '/rest/v1/recipes');
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify([row]));
+    },
+    async (client) => {
+      const recipes = await fetchRecipes(client, undefined, 'all');
+      assert.equal(recipes[0].energy, null);
+      assert.equal(recipes[0].id, id);
     }
   );
 });
