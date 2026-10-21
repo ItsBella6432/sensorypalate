@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/backend/**/*.ts",
+    "src/backend/**/*.tsx",
+    "src/types/models.ts",
+    "src/preferences/types.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}
