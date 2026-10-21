@@ -52,17 +52,34 @@ export default function RecipeDetails() {
             <ThemedText type="title">{recipe.title}</ThemedText>
             <ThemedView type="backgroundElement" style={styles.notice}>
               <ThemedText>
-                Allergy and accessibility suitability has not been verified.
-                Unknown ratings do not mean allergy-safe or low effort.
+                Allergy suitability has not been verified.
+                Unknown ratings do not mean allergy-safe.
               </ThemedText>
             </ThemedView>
+            {(
+              !!recipe.difficulty && !!recipe.energy && !!recipe.dexterity && !!recipe.precision && (recipe.chopping!==null) &&
+              <ThemedText themeColor="textSecondary" type="small">
+                  Difficulty Rating: {recipe.difficulty === null ? 'Unknown' : `${recipe.difficulty}`}{'\t\t\t'}
+                  Energy Required: {recipe.energy === null ? 'Unknown' : `${recipe.energy}`}{'\t\t\t'}
+                  Dexterity Required: {recipe.dexterity === null ? 'Unknown' : `${recipe.dexterity}`}{'\t\t\t'}
+                  Precision Required: {recipe.precision === null ? 'Unknown' : `${recipe.precision}`}{'\t\t\t'}
+                  Chopping Required: {recipe.chopping === null ? 'Unknown' : (recipe.chopping ? 'Yes' : 'No')}
+              </ThemedText> ) 
+              ||
+              <ThemedView type="backgroundElement" style={styles.notice}>
+                <ThemedText>
+                  Performance requirements have not been verified.
+                  Unknown ratings do not mean low-effort.
+                </ThemedText>
+              </ThemedView>
+            }
             {!!recipe.overview && <ThemedText>{recipe.overview}</ThemedText>}
             <ThemedText themeColor="textSecondary">
-              Reported prep:{' '}
+              Reported Time:{' '} Prep{' '}
               {recipe.prepMinutes === null
                 ? 'Unknown'
                 : `${recipe.prepMinutes} min`}
-              {' · '}Cook:{' '}
+              {' · '}Cook{' '}
               {recipe.cookMinutes === null
                 ? 'Unknown'
                 : `${recipe.cookMinutes} min`}

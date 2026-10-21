@@ -27,7 +27,7 @@ export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
         )}
         <ThemedText type="small">Suitability not verified</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          {recipe.ingredients.length} ingredients · {recipe.steps.length} steps
+          {recipe.ingredients.length} ingredients · {recipe.steps.length} steps {(!!recipe.prepMinutes || !!recipe.cookMinutes) && `· ${recipe.prepMinutes+recipe.cookMinutes} minutes`}
         </ThemedText>
         {recipe.ingredients.slice(0, 4).map((ingredient, index) => (
           <ThemedText key={`${recipe.id}-${index}`} themeColor="textSecondary">

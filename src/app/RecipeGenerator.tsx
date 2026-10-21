@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import { Picker } from '@expo/ui/community/picker'
 import { Stack, useRouter } from 'expo-router';
 
 import { ThemedText } from '@/components/themed-text';
@@ -27,6 +28,7 @@ export default function RecipeGenerator() {
     reload,
   } = useUserPreferences();
   const [browseAll, setBrowseAll] = useState(false);
+  const [sortBy, setSortBy] = useState('n');
   const userId = auth.session?.user.id;
   const loadRecipes = useCallback(
     (signal: AbortSignal) => {
@@ -48,6 +50,7 @@ export default function RecipeGenerator() {
     },
     [
       browseAll,
+      sortBy,
       auth.isLoading,
       auth.error,
       isReady,
@@ -60,11 +63,30 @@ export default function RecipeGenerator() {
   const pending = loading || (!browseAll && (auth.isLoading || !isReady));
   const effortFiltered = !!preferences && !browseAll;
 
+  const sortedRecipes = data?.sort((a, b) => {
+      switch (sortBy) {
+        case 'n':
+          return a.title?.localeCompare(b.title);
+        case 'd':
+          return a.dexterity!==null ? a.dexterity-b.dexterity : 1;
+        case 'e':
+          return a.energy!==null ? a.energy-b.energy : 1;
+        case 'p':
+          return a.precision!==null ? a.precision-b.precision : 1;
+        case 'pt':
+          return a.prepMinutes!==null ? a.prepMinutes-b.prepMinutes : 1;
+        case 'ct':
+          return a.cookMinutes!==null ? a.cookMinutes-b.cookMinutes : 1;
+        case 'tt':
+          return (a.prepMinutes!==null && a.cookMinutes!==null) ? (a.prepMinutes+a.cookMinutes)-(b.prepMinutes+b.cookMinutes) : 1;
+      }
+    });
+
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen options={{ title: 'Recipes' }} />
       <FlatList
-        data={data ?? []}
+        data={sortedRecipes ?? []}
         keyExtractor={(recipe) => recipe.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
         contentContainerStyle={styles.content}
@@ -99,6 +121,18 @@ export default function RecipeGenerator() {
                   : 'Browse all recipes (unverified)'}
               </ThemedText>
             </TouchableOpacity>
+            <ThemedText themeColor="textSecondary">
+              Sort By:{' '}
+              <Picker style={ styles.dropdownInheritor } accessibilityRole="spinbutton" selectedValue={sortBy} onValueChange={value => setSortBy(value)}>
+                <Picker.Item label="Name" value="n" />
+                <Picker.Item label="Difficulty" value="d" />
+                <Picker.Item label="Energy" value="e" />
+                <Picker.Item label="Precision" value="p" />
+                <Picker.Item label="Prep Time" value="pt" />
+                <Picker.Item label="Cook Time" value="ct" />
+                <Picker.Item label="Total Time" value="tt" />
+              </Picker>
+            </ThemedText>
             {!pending && !error && (
               <ThemedText>{data?.length ?? 0} recipes</ThemedText>
             )}
@@ -142,4 +176,5 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 26, paddingTop: 70, paddingBottom: 30 },
   header: { gap: 12, marginBottom: 20 },
   status: { gap: 12, paddingVertical: 24 },
+  dropdownInheritor: { backgroundColor: 'inherit', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit' }
 });
