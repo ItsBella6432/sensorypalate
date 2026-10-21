@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { requireSupabase } from '../lib/supabase';
+import { ensureAnonymousSession } from '@/lib/anonymous-session';
 
 // Represents one ingredient stored in the Virtual Fridge
 type FridgeItem = {
@@ -76,33 +77,8 @@ export default function VirtualFridge() {
 
         console.log('Connecting Virtual Fridge to Supabase...');
 
-        // Check if a user is already signed in
-        const { data: sessionData, error: sessionError } =
-          await supabase.auth.getSession();
-
-        if (sessionError) {
-          throw sessionError;
-        }
-
-        let currentUser = sessionData.session?.user ?? null;
-
-        // Automatically create an anonymous user if needed
-        if (!currentUser) {
-          console.log('Creating anonymous user...');
-
-          const { data, error } =
-            await supabase.auth.signInAnonymously();
-
-          if (error) {
-            throw error;
-          }
-
-          currentUser = data.user;
-        }
-
-        if (!currentUser) {
-          throw new Error('Unable to create a user session.');
-        }
+        // Reuse the app's guest initialization instead of creating a racing guest.
+        const {user:currentUser} = await ensureAnonymousSession(supabase);
 
         const currentUserId = currentUser.id;
 

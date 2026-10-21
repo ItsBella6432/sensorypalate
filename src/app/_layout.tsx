@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { AuthProvider } from '@/components/supabase/auth-context';
 import { PreferencesProvider } from '@/preferences/preferences-context';
 
 SplashScreen.preventAutoHideAsync();
@@ -17,17 +18,19 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <PreferencesProvider>
-        <AnimatedSplashOverlay />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="ProfileScreen" />
-          <Stack.Screen name="PreferencesScreen" />
-          <Stack.Screen name="VirtualFridge" />
-          <Stack.Screen name="RecipeGenerator" />
-          <Stack.Screen name="Recipe" />
-        </Stack>
-      </PreferencesProvider>
+      <AuthProvider>
+        <PreferencesProvider>
+          <AnimatedSplashOverlay />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="ProfileScreen" />
+            <Stack.Screen name="PreferencesScreen" />
+            <Stack.Screen name="VirtualFridge" />
+            <Stack.Screen name="RecipeGenerator" />
+            <Stack.Screen name="Recipe/[recipeID]" />
+          </Stack>
+        </PreferencesProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

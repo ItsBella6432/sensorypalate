@@ -69,7 +69,7 @@ export const MaxContentWidth = 800;
 export const Styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.light.background,
     paddingHorizontal: 26,
     paddingTop: 70,
     paddingBottom: 30,
