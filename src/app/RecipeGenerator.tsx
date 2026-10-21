@@ -5,7 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Picker } from '@expo/ui/community/picker'
+import { Picker } from '@expo/ui/community/picker';
 import { Stack, useRouter } from 'expo-router';
 
 import { ThemedText } from '@/components/themed-text';
@@ -17,6 +17,26 @@ import { fetchRecipes } from '@/lib/recipes';
 import { requireSupabase } from '@/lib/supabase';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
+
+// resolving null checks
+type Nullable = number | null | undefined;
+
+// Compares two optional numbers; missing values sort to the end.
+function compareNullable(x: Nullable, y: Nullable): number {
+  if (x == null && y == null) return 0;
+  if (x == null) return 1;
+  if (y == null) return -1;
+  return x - y;
+}
+
+function totalMinutes(r: {
+  prepMinutes?: Nullable;
+  cookMinutes?: Nullable;
+}): Nullable {
+  return r.prepMinutes != null && r.cookMinutes != null
+    ? r.prepMinutes + r.cookMinutes
+    : null;
+}
 
 export default function RecipeGenerator() {
   const router = useRouter();
@@ -63,24 +83,26 @@ export default function RecipeGenerator() {
   const pending = loading || (!browseAll && (auth.isLoading || !isReady));
   const effortFiltered = !!preferences && !browseAll;
 
-  const sortedRecipes = data?.sort((a, b) => {
-      switch (sortBy) {
-        case 'n':
-          return a.title?.localeCompare(b.title);
-        case 'd':
-          return a.dexterity!==null ? a.dexterity-b.dexterity : 1;
-        case 'e':
-          return a.energy!==null ? a.energy-b.energy : 1;
-        case 'p':
-          return a.precision!==null ? a.precision-b.precision : 1;
-        case 'pt':
-          return a.prepMinutes!==null ? a.prepMinutes-b.prepMinutes : 1;
-        case 'ct':
-          return a.cookMinutes!==null ? a.cookMinutes-b.cookMinutes : 1;
-        case 'tt':
-          return (a.prepMinutes!==null && a.cookMinutes!==null) ? (a.prepMinutes+a.cookMinutes)-(b.prepMinutes+b.cookMinutes) : 1;
-      }
-    });
+  const sortedRecipes = [...(data ?? [])].sort((a, b) => {
+    switch (sortBy) {
+      case 'n':
+        return (a.title ?? '').localeCompare(b.title ?? '');
+      case 'd':
+        return compareNullable(a.dexterity, b.dexterity);
+      case 'e':
+        return compareNullable(a.energy, b.energy);
+      case 'p':
+        return compareNullable(a.precision, b.precision);
+      case 'pt':
+        return compareNullable(a.prepMinutes, b.prepMinutes);
+      case 'ct':
+        return compareNullable(a.cookMinutes, b.cookMinutes);
+      case 'tt':
+        return compareNullable(totalMinutes(a), totalMinutes(b));
+      default:
+        return 0;
+    }
+  });
 
   return (
     <ThemedView style={styles.container}>
@@ -121,18 +143,19 @@ export default function RecipeGenerator() {
                   : 'Browse all recipes (unverified)'}
               </ThemedText>
             </TouchableOpacity>
-            <ThemedText themeColor="textSecondary">
-              Sort By:{' '}
-              <Picker style={ styles.dropdownInheritor } accessibilityRole="spinbutton" selectedValue={sortBy} onValueChange={value => setSortBy(value)}>
-                <Picker.Item label="Name" value="n" />
-                <Picker.Item label="Difficulty" value="d" />
-                <Picker.Item label="Energy" value="e" />
-                <Picker.Item label="Precision" value="p" />
-                <Picker.Item label="Prep Time" value="pt" />
-                <Picker.Item label="Cook Time" value="ct" />
-                <Picker.Item label="Total Time" value="tt" />
-              </Picker>
-            </ThemedText>
+            <ThemedText themeColor="textSecondary">Sort by:</ThemedText>
+            <Picker
+              selectedValue={sortBy}
+              onValueChange={(value) => setSortBy(value)}
+            >
+              <Picker.Item label="Name" value="n" />
+              <Picker.Item label="Difficulty" value="d" />
+              <Picker.Item label="Energy" value="e" />
+              <Picker.Item label="Precision" value="p" />
+              <Picker.Item label="Prep Time" value="pt" />
+              <Picker.Item label="Cook Time" value="ct" />
+              <Picker.Item label="Total Time" value="tt" />
+            </Picker>
             {!pending && !error && (
               <ThemedText>{data?.length ?? 0} recipes</ThemedText>
             )}
@@ -176,5 +199,4 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 26, paddingTop: 70, paddingBottom: 30 },
   header: { gap: 12, marginBottom: 20 },
   status: { gap: 12, paddingVertical: 24 },
-  dropdownInheritor: { backgroundColor: 'inherit', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit' }
 });

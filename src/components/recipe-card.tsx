@@ -7,6 +7,8 @@ import type { StoredRecipe } from '@/lib/recipes';
 
 export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
   const router = useRouter();
+  const totalMinutes = (recipe.prepMinutes ?? 0) + (recipe.cookMinutes ?? 0); // resolving null check
+
   return (
     <TouchableOpacity
       accessibilityRole="button"
@@ -27,7 +29,8 @@ export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
         )}
         <ThemedText type="small">Suitability not verified</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          {recipe.ingredients.length} ingredients · {recipe.steps.length} steps {(!!recipe.prepMinutes || !!recipe.cookMinutes) && `· ${recipe.prepMinutes+recipe.cookMinutes} minutes`}
+          {recipe.ingredients.length} ingredients · {recipe.steps.length} steps
+          {totalMinutes > 0 ? ` · ${totalMinutes} minutes` : ''}
         </ThemedText>
         {recipe.ingredients.slice(0, 4).map((ingredient, index) => (
           <ThemedText key={`${recipe.id}-${index}`} themeColor="textSecondary">
