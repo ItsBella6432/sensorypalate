@@ -17,6 +17,7 @@ export type RecipeRow = {
   dexterity: number | null;
   precision: number | null;
   chopping: boolean | null;
+  allergy_free: boolean | null;
 };
 
 // Database-facing display model, not the future reviewed recommendation model.
@@ -33,8 +34,11 @@ export type StoredRecipe = {
   dexterity: number | null;
   precision: number | null;
   chopping: boolean | null;
+  allergy_free: boolean | null;
 };
 
+const func_columns =
+  'id,title,overview,ingredients,steps,prep_hours,prep_minutes,cook_hours,cook_minutes,difficulty,energy,dexterity,precision,chopping,allergy_free';
 const columns =
   'id,title,overview,ingredients,steps,prep_hours,prep_minutes,cook_hours,cook_minutes,difficulty,energy,dexterity,precision,chopping';
 const uuid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
@@ -59,6 +63,7 @@ export function toRecipe(row: RecipeRow): StoredRecipe {
     dexterity: row.dexterity,
     precision: row.precision,
     chopping: row.chopping,
+    allergy_free: row.allergy_free,
   };
 }
 
@@ -74,8 +79,12 @@ export async function fetchRecipes(
       mode === 'all'
         ? client.from('recipes')
         : client.rpc('get_recipes', {}, { get: true });
+    const cols = 
+      mode === 'all'
+        ? columns
+        : func_columns
     const query = source
-      .select(columns)
+      .select(cols)
       .order('title')
       .order('id')
       .range(offset, offset + pageSize - 1);

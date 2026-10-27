@@ -50,12 +50,15 @@ export default function RecipeDetails() {
         ) : (
           <>
             <ThemedText type="title">{recipe.title}</ThemedText>
-            <ThemedView type="backgroundElement" style={styles.notice}>
-              <ThemedText>
-                Allergy suitability has not been verified.
-                Unknown ratings do not mean allergy-safe.
-              </ThemedText>
-            </ThemedView>
+            {
+              !!recipe.allergy_free ||
+              <ThemedView type="backgroundElement" style={styles.notice}>
+                <ThemedText>
+                  Allergy suitability has not been verified.
+                  Unknown ratings do not mean allergy-safe.
+                </ThemedText>
+              </ThemedView>
+            }
             {(
               !!recipe.difficulty && !!recipe.energy && !!recipe.dexterity && !!recipe.precision && (recipe.chopping!==null) &&
               <ThemedText themeColor="textSecondary" type="small">

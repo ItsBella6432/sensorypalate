@@ -22,9 +22,12 @@ alter table public.allergens -- add id to allergens to allow renaming/specifying
 alter table public.user_allergies -- reinstitute foreign key for user_allergies
   add constraint user_allergies_allergen_name_fkey foreign KEY (allergen_name) references allergens (name) on update CASCADE; -- may want a flag to pass to the user on frontend that something has changed, but should never actually change the meaning of an allergen
 
+-- add base value for no allergens, uuid as 0s for convenience if desired
+insert into allergens (name,id) values ('NONE','00000000-0000-0000-0000-000000000000');
+
 create table public.ingredient_allergens ( -- matches each ingredient to its allergens
   ingredient text not null,
-  allergen text, -- a null entry indicates no allergies
+  allergen text not null, -- 'NONE' indicates evaluated and no allergens found
   constraint ingredient_allergens_pkey primary key (ingredient, allergen),
   constraint ingredient_allergens_ingredient_fkey foreign KEY (ingredient) references public.ingredients (name) on delete CASCADE,
   constraint ingredient_allergens_allergen_fkey foreign KEY (allergen) references public.allergens (name) on update CASCADE on delete CASCADE
@@ -93,10 +96,11 @@ alter table public.fridge_items
     on delete SET NULL -- don't CASCADE deletion, just note that this fridge_item no longer connects to an ingredient, can trigger function to check if there is another valid ingredient match after
     on update CASCADE; -- if ingredient name is updated, CASCADE, but may still want to trigger a check in case this means there is a different ingredient better matching
 
+drop function get_recipes(max_prep_h smallint, max_hours smallint, max_diff smallint, chopping_allowed boolean, extra_energy smallint, extra_dex smallint, extra_prec smallint);
 create or replace function get_recipes(max_prep_h smallint default 1000, max_hours smallint default 10000, max_diff smallint default 10000, chopping_allowed boolean default true,
                                         extra_energy smallint default 0, extra_dex smallint default 0, extra_prec smallint default 0)
 returns table(id uuid, title text, overview text, ingredients text[], steps text[], prep_hours smallint, prep_minutes smallint, cook_hours smallint, cook_minutes smallint,
-                difficulty smallint, energy smallint, dexterity smallint, "precision" smallint, chopping boolean) 
+                difficulty smallint, energy smallint, dexterity smallint, "precision" smallint, chopping boolean, allergy_free boolean) 
 security invoker
 set search_path = public
 as $$
@@ -119,16 +123,21 @@ as $$
     return query
       with ua as ( -- user allergies
         select allergen_name from user_allergies where auth.uid() is not null and auth.uid() = user_id
-      ), allergy_recipes as ( -- recipe entries with user allergens
+      ), allergy_recipes as ( -- recipe entries with known user allergens
         select distinct r.id from recipes r 
         left join recipe_ingredients ri on (ri.recipe_id = r.id)
         left join ingredient_allergens ra on (ra.ingredient = ri.ingredient_name)
         where exists (select 1 from ua where ua.allergen_name = ra.allergen) -- true if recipe has user allergen
+      ), unknown_recipes as ( -- recipes with unknown allergens
+        select distinct r.id from recipes r 
+        left join recipe_ingredients ri on (ri.recipe_id = r.id)
+        -- where there is no listing in ingredient_allergens for an ingredient in the recipe
+        where not exists (select 1 from ingredient_allergens ra where ra.ingredient = ri.ingredient_name)
       )
       select r.id,r.title,r.overview,
         array_agg (concat_ws(' ',ri.ingredient_quantity, ri.ingredient_unit, ri.ingredient_name)) filter (where ri.ingredient_name is not null) as ingredients,
         r.steps, r.prep_hours,r.prep_minutes,r.cook_hours,r.cook_minutes,
-        r.difficulty,r.energy,r.dexterity,r."precision",r.chopping
+        r.difficulty,r.energy,r.dexterity,r."precision",r.chopping, not exists (select 1 from unknown_recipes where unknown_recipes.id = r.id) as allergy_free
       from recipes r left join recipe_ingredients ri on (ri.recipe_id = r.id)
       where not exists (select 1 from allergy_recipes where allergy_recipes.id = r.id) -- recipe does not have allergen
         and (r.prep_hours::integer * 60 + r.prep_minutes) <= max_prep_h::integer * 60

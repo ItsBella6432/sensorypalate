@@ -27,7 +27,10 @@ export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
             {recipe.overview}
           </ThemedText>
         )}
-        <ThemedText type="small">Suitability not verified</ThemedText>
+        {
+          !(recipe.allergy_free && !!recipe.difficulty && !!recipe.energy && !!recipe.dexterity && !!recipe.precision && (recipe.chopping!==null)) &&
+          <ThemedText type="small">Suitability not verified</ThemedText>
+        }
         <ThemedText type="small" themeColor="textSecondary">
           {recipe.ingredients.length} ingredients · {recipe.steps.length} steps
           {totalMinutes > 0 ? ` · ${totalMinutes} minutes` : ''}
