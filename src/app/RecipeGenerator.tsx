@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import { Picker } from '@expo/ui/community/picker';
 import { Stack, useRouter } from 'expo-router';
 
 import { ThemedText } from '@/components/themed-text';
@@ -17,6 +18,26 @@ import { requireSupabase } from '@/lib/supabase';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
 
+// resolving null checks
+type Nullable = number | null | undefined;
+
+// Compares two optional numbers; missing values sort to the end.
+function compareNullable(x: Nullable, y: Nullable): number {
+  if (x == null && y == null) return 0;
+  if (x == null) return 1;
+  if (y == null) return -1;
+  return x - y;
+}
+
+function totalMinutes(r: {
+  prepMinutes?: Nullable;
+  cookMinutes?: Nullable;
+}): Nullable {
+  return r.prepMinutes != null && r.cookMinutes != null
+    ? r.prepMinutes + r.cookMinutes
+    : null;
+}
+
 export default function RecipeGenerator() {
   const router = useRouter();
   const auth = useAuth();
@@ -27,6 +48,7 @@ export default function RecipeGenerator() {
     reload,
   } = useUserPreferences();
   const [browseAll, setBrowseAll] = useState(false);
+  const [sortBy, setSortBy] = useState('n');
   const userId = auth.session?.user.id;
   const loadRecipes = useCallback(
     (signal: AbortSignal) => {
@@ -48,6 +70,7 @@ export default function RecipeGenerator() {
     },
     [
       browseAll,
+      sortBy,
       auth.isLoading,
       auth.error,
       isReady,
@@ -60,11 +83,32 @@ export default function RecipeGenerator() {
   const pending = loading || (!browseAll && (auth.isLoading || !isReady));
   const effortFiltered = !!preferences && !browseAll;
 
+  const sortedRecipes = [...(data ?? [])].sort((a, b) => {
+    switch (sortBy) {
+      case 'n':
+        return (a.title ?? '').localeCompare(b.title ?? '');
+      case 'd':
+        return compareNullable(a.dexterity, b.dexterity);
+      case 'e':
+        return compareNullable(a.energy, b.energy);
+      case 'p':
+        return compareNullable(a.precision, b.precision);
+      case 'pt':
+        return compareNullable(a.prepMinutes, b.prepMinutes);
+      case 'ct':
+        return compareNullable(a.cookMinutes, b.cookMinutes);
+      case 'tt':
+        return compareNullable(totalMinutes(a), totalMinutes(b));
+      default:
+        return 0;
+    }
+  });
+
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen options={{ title: 'Recipes' }} />
       <FlatList
-        data={data ?? []}
+        data={sortedRecipes ?? []}
         keyExtractor={(recipe) => recipe.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
         contentContainerStyle={styles.content}
@@ -99,6 +143,19 @@ export default function RecipeGenerator() {
                   : 'Browse all recipes (unverified)'}
               </ThemedText>
             </TouchableOpacity>
+            <ThemedText themeColor="textSecondary">Sort by:</ThemedText>
+            <Picker
+              selectedValue={sortBy}
+              onValueChange={(value) => setSortBy(value)}
+            >
+              <Picker.Item label="Name" value="n" />
+              <Picker.Item label="Difficulty" value="d" />
+              <Picker.Item label="Energy" value="e" />
+              <Picker.Item label="Precision" value="p" />
+              <Picker.Item label="Prep Time" value="pt" />
+              <Picker.Item label="Cook Time" value="ct" />
+              <Picker.Item label="Total Time" value="tt" />
+            </Picker>
             {!pending && !error && (
               <ThemedText>{data?.length ?? 0} recipes</ThemedText>
             )}
