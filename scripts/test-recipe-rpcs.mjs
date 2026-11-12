@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { rankRecipes } from '../src/lib/recipe-ranking.ts';
 
 const db = new PGlite();
 const alice = '00000000-0000-0000-0000-000000000001';
@@ -131,6 +132,68 @@ try {
       (f) =>
         !f.prosecdef && f.proconfig.some((v) => v.startsWith('search_path='))
     )
+  );
+  // Exercise the teammate's latest ingredient/allergen RPC together with ranking.
+  await db.exec("update public.recipes set steps=array['Cook.']");
+  await db.query(
+    "update public.recipes set ingredients=array['1 cup milk'] where id=$1",
+    [low]
+  );
+  await db.query(
+    "update public.recipes set ingredients=array['1 cup water'] where id<>$1",
+    [low]
+  );
+  for (const migration of [
+    '202610260001_ingredients.sql',
+    '20261112191828_ingredient_amounts_v1.sql',
+  ]) {
+    await db.exec(
+      await readFile(
+        new URL(`../supabase/migrations/${migration}`, import.meta.url),
+        'utf8'
+      )
+    );
+  }
+  await db.exec(
+    "insert into ingredient_allergens values('milk','Dairy'),('water','NONE')"
+  );
+  const capacity = {
+    energyLevel: 5,
+    dexterity: 5,
+    precisionTolerance: 5,
+    allergies: ['Dairy'],
+  };
+  await asUser(alice, async () => {
+    await db.query(
+      "select public.save_user_preferences(5::smallint,5::smallint,5::smallint,array['Dairy'])"
+    );
+    const rows = (await db.query('select * from public.get_recipes()')).rows;
+    assert.deepEqual(
+      rows.map((r) => r.id),
+      [slow],
+      'A known allergen must be excluded before ranking'
+    );
+    assert.deepEqual(
+      rankRecipes(rows, capacity).map((r) => r.id),
+      [slow]
+    );
+  });
+  await db.query(
+    "update recipe_ingredients set ingredient_name='Unknown ingredient' where recipe_id=$1",
+    [slow]
+  );
+  await asUser(alice, async () => {
+    const rows = (await db.query('select * from public.get_recipes()')).rows;
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].allergy_free, false);
+    assert.deepEqual(
+      rankRecipes(rows, capacity),
+      [],
+      'Incomplete allergen coverage cannot be ranked for an allergic user'
+    );
+  });
+  console.log(
+    'PASS: latest ingredient RPC plus numeric migration, known-allergen exclusion, and unknown-allergen ranking gate.'
   );
   console.log(
     'PASS: numeric 1–10 filters, both RPCs equivalent, NULL ratings excluded for saved preferences, no-preference browsing, limits, chopping, RLS, and safe function context.'

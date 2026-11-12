@@ -17,6 +17,7 @@ import { fetchRecipes } from '@/lib/recipes';
 import { requireSupabase } from '@/lib/supabase';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
+import { rankRecipes } from '@/lib/recipe-ranking';
 
 // resolving null checks
 type Nullable = number | null | undefined;
@@ -48,7 +49,7 @@ export default function RecipeGenerator() {
     reload,
   } = useUserPreferences();
   const [browseAll, setBrowseAll] = useState(false);
-  const [sortBy, setSortBy] = useState('n');
+  const [sortBy, setSortBy] = useState('recommended');
   const userId = auth.session?.user.id;
   const loadRecipes = useCallback(
     (signal: AbortSignal) => {
@@ -70,7 +71,6 @@ export default function RecipeGenerator() {
     },
     [
       browseAll,
-      sortBy,
       auth.isLoading,
       auth.error,
       isReady,
@@ -83,12 +83,13 @@ export default function RecipeGenerator() {
   const pending = loading || (!browseAll && (auth.isLoading || !isReady));
   const effortFiltered = !!preferences && !browseAll;
 
-  const sortedRecipes = [...(data ?? [])].sort((a, b) => {
+  const candidates = effortFiltered && preferences ? rankRecipes(data ?? [], preferences) : [...(data ?? [])];
+  const sortedRecipes = candidates.sort((a, b) => {
     switch (sortBy) {
       case 'n':
         return (a.title ?? '').localeCompare(b.title ?? '');
       case 'd':
-        return compareNullable(a.dexterity, b.dexterity);
+        return compareNullable(a.difficulty, b.difficulty);
       case 'e':
         return compareNullable(a.energy, b.energy);
       case 'p':
@@ -128,10 +129,9 @@ export default function RecipeGenerator() {
             </ThemedText>
             <ThemedText themeColor="textSecondary">
               {effortFiltered
-                ? 'Effort-filtered results: only recipes with known ratings within your saved limits. This is NOT an allergy-safe recommendation.'
+                ? 'Recipes with known ratings within your saved limits. When allergies are selected, recipes with incomplete allergen annotations are excluded.'
                 : 'Browsing all recipes without suitability filtering. Unknown ratings do not mean low effort or allergy-safe.'}{' '}
-              Allergen safety has not been verified; saved allergies are not
-              screened by this query.
+              Check ingredient labels and substitutions; these results do not guarantee allergy safety.
             </ThemedText>
             <TouchableOpacity
               accessibilityRole="button"
@@ -144,10 +144,16 @@ export default function RecipeGenerator() {
               </ThemedText>
             </TouchableOpacity>
             <ThemedText themeColor="textSecondary">Sort by:</ThemedText>
+            {sortBy === 'recommended' && (
+              <ThemedText themeColor="textSecondary">
+                {effortFiltered ? 'Lower energy, dexterity and precision demands relative to your limits appear first. Ratings are project estimates based on recipe instructions; individual effort may differ.' : 'Use saved preferences to enable personalized ranking.'}
+              </ThemedText>
+            )}
             <Picker
               selectedValue={sortBy}
               onValueChange={(value) => setSortBy(value)}
             >
+              <Picker.Item label="Lower relative effort" value="recommended" />
               <Picker.Item label="Name" value="n" />
               <Picker.Item label="Difficulty" value="d" />
               <Picker.Item label="Energy" value="e" />
@@ -157,7 +163,7 @@ export default function RecipeGenerator() {
               <Picker.Item label="Total Time" value="tt" />
             </Picker>
             {!pending && !error && (
-              <ThemedText>{data?.length ?? 0} recipes</ThemedText>
+              <ThemedText>{sortedRecipes.length} recipes</ThemedText>
             )}
           </ThemedView>
         }
@@ -184,7 +190,7 @@ export default function RecipeGenerator() {
           ) : (
             <ThemedText>
               {effortFiltered
-                ? 'No recipes with known effort ratings match your preferences. You can browse all recipes without suitability filtering.'
+                ? 'No recipes have enough rating and allergen information to match your saved preferences. You can browse all recipes without suitability filtering.'
                 : 'No recipes available yet.'}
             </ThemedText>
           )

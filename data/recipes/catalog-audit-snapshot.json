@@ -1,0 +1,1857 @@
+{
+  "captured_at": "2026-11-12",
+  "project": "nlfajqptyfwuimbpqhim",
+  "rows": [
+    {
+      "id": "096132d4-35ec-50fd-ad73-83a8f04cecb4",
+      "title": "Chicken Chile Stew",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "Nonstick cooking spray",
+        "3 lb boneless, skinless chicken (breast or leg), cubed",
+        "3 stalks celery, chopped",
+        "1 medium tomato, diced",
+        "7 green chilies, roasted, peeled, seeded, and chopped",
+        "4 cloves garlic, peeled and crushed",
+        "Ground black pepper to taste"
+      ],
+      "structured": [
+        {
+          "name": "boneless, skinless chicken (breast or leg), cubed",
+          "unit": "lb",
+          "quantity": "3"
+        },
+        {
+          "name": "celery, chopped",
+          "unit": "stalks",
+          "quantity": "3"
+        },
+        {
+          "name": "garlic, peeled and crushed",
+          "unit": "cloves",
+          "quantity": "4"
+        },
+        {
+          "name": "green chilies, roasted, peeled, seeded, and chopped",
+          "unit": null,
+          "quantity": "7"
+        },
+        {
+          "name": "Ground black pepper to taste",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Nonstick cooking spray",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "tomato, diced",
+          "unit": "medium",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "title": "Grilled Tuna With Chickpea and Spinach Salad",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 Tbsp olive or canola oil",
+        "1 Tbsp garlic, minced (about 2–3 cloves)",
+        "2 Tbsp lemon juice",
+        "1 Tbsp oregano, minced (or 1 tsp dried)",
+        "12 oz tuna steak, cut into 4 portions (3 oz each)",
+        "For salad: ½ can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+        "½ bag (10 oz) leaf spinach, rinsed and dried",
+        "1 medium tomato, rinsed and cut into wedges",
+        "⅛ tsp salt",
+        "⅛ tsp ground black pepper"
+      ],
+      "structured": [
+        {
+          "name": "garlic, minced",
+          "unit": "Tbsp (2-3 cloves)",
+          "quantity": "1"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "leaf spinach, rinsed and dried",
+          "unit": "oz (½ bag)",
+          "quantity": "10"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "unit": "can (15½ oz)",
+          "quantity": "½"
+        },
+        {
+          "name": "olive or canola oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "oregano, minced",
+          "unit": "Tbsp (or 1 tsp dried)",
+          "quantity": "1"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "tomato, rinsed and cut into wedges",
+          "unit": "medium",
+          "quantity": "1"
+        },
+        {
+          "name": "tuna steak, cut into 4 portions (3 oz each)",
+          "unit": "oz",
+          "quantity": "12"
+        }
+      ]
+    },
+    {
+      "id": "1d55cb03-d437-4570-9efc-7ba2d144c18f",
+      "title": "Arroz Con Leche",
+      "energy": 3,
+      "dexterity": 1,
+      "precision": 1,
+      "ingredients": [
+        "1/2 Cup (White) Rice",
+        "3 Cups Half & Half (Can Substitute Any % Milk)",
+        "1/4 Cup (Any) Sugar",
+        "2/3 Cup Water",
+        "2-4 Cinnamon Sticks (to taste)",
+        "1 Tsp Vanilla Extract",
+        "1/2 Tsp Salt (to taste)"
+      ],
+      "structured": [
+        {
+          "name": "(Any) Sugar",
+          "unit": "Cup",
+          "quantity": "1/4"
+        },
+        {
+          "name": "(White) Rice",
+          "unit": "Cup",
+          "quantity": "1/2"
+        },
+        {
+          "name": "Cinnamon Sticks (to taste)",
+          "unit": null,
+          "quantity": "2-4"
+        },
+        {
+          "name": "Half & Half (Can Substitute Any % Milk)",
+          "unit": "Cups",
+          "quantity": "3"
+        },
+        {
+          "name": "Salt (to taste)",
+          "unit": "Tsp",
+          "quantity": "1/2"
+        },
+        {
+          "name": "Vanilla Extract",
+          "unit": "Tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "Water",
+          "unit": "Cup",
+          "quantity": "2/3"
+        }
+      ]
+    },
+    {
+      "id": "22c5f420-d50d-45b4-980e-be94599169d3",
+      "title": "Recipe Two",
+      "energy": 5,
+      "dexterity": 2,
+      "precision": 1,
+      "ingredients": [
+        "Carrots",
+        "Peas",
+        "Potatoes",
+        "Another Ingredient",
+        "and this one too",
+        "and some very long complex and precise ingredient name too",
+        "and this",
+        "another",
+        "brown sugar",
+        "whole milk",
+        "oat milk",
+        "almond milk",
+        "cashews",
+        "whole grain wheat bread",
+        "80/20 ground beef"
+      ],
+      "structured": [
+        {
+          "name": "80/20 ground beef",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "almond milk",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "and some very long complex and precise ingredient name too",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "and this",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "and this one too",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "another",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Another Ingredient",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "brown sugar",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Carrots",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "cashews",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "oat milk",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Peas",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Potatoes",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "whole grain wheat bread",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "whole milk",
+          "unit": null,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "id": "40580193-5966-5e93-a928-cda7947620b6",
+      "title": "Chicken Salad",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "3¼ C boneless, skinless chicken breast",
+        "¼ C chopped celery",
+        "1 Tbsp lemon juice",
+        "½ tsp onion powder",
+        "⅛ tsp salt",
+        "3 Tbsp reduced-fat mayonnaise"
+      ],
+      "structured": [
+        {
+          "name": "boneless, skinless chicken breast",
+          "unit": "C",
+          "quantity": "3¼"
+        },
+        {
+          "name": "chopped celery",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "onion powder",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "reduced-fat mayonnaise",
+          "unit": "Tbsp",
+          "quantity": "3"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "⅛"
+        }
+      ]
+    },
+    {
+      "id": "40e0a4bb-cf4f-59b1-abc8-68994d099847",
+      "title": "Creamy Squash Soup With Shredded Apples",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "2 boxes (16 oz each) frozen pureed winter (butternut) squash",
+        "2 medium apples (try Golden Delicious or Gala)",
+        "1 Tbsp olive oil",
+        "½ tsp pumpkin pie spice",
+        "2 cans (12 oz each) fat-free evaporated milk",
+        "¼ tsp salt",
+        "⅛ tsp ground black pepper"
+      ],
+      "structured": [
+        {
+          "name": "apples (try Golden Delicious or Gala)",
+          "unit": "medium",
+          "quantity": "2"
+        },
+        {
+          "name": "fat-free evaporated milk",
+          "unit": "cans (12 oz each)",
+          "quantity": "2"
+        },
+        {
+          "name": "frozen pureed winter (butternut) squash",
+          "unit": "boxes (16 oz each)",
+          "quantity": "2"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "olive oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "pumpkin pie spice",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        }
+      ]
+    },
+    {
+      "id": "4291585f-5844-53c4-af71-6697dc1e39d0",
+      "title": "Baked French Fries",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "4 large potatoes (2 lbs)",
+        "8 C ice water",
+        "1 tsp garlic powder",
+        "1 tsp onion powder",
+        "¼ tsp salt",
+        "1 tsp white pepper",
+        "¼ tsp allspice",
+        "1 tsp hot pepper flakes",
+        "1 Tbsp vegetable oil"
+      ],
+      "structured": [
+        {
+          "name": "allspice",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "garlic powder",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "hot pepper flakes",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "ice water",
+          "unit": "C",
+          "quantity": "8"
+        },
+        {
+          "name": "onion powder",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "potatoes",
+          "unit": "large (2 lbs)",
+          "quantity": "4"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "vegetable oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "white pepper",
+          "unit": "tsp",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "49e0c168-eab3-51b5-a841-1269ed6faf16",
+      "title": "Chicken Picadillo",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "2 tsp olive oil",
+        "1 large yellow onion, finely chopped",
+        "1 medium green bell pepper, rinsed and finely chopped",
+        "1 medium red bell pepper, rinsed and finely chopped",
+        "1½ Tbsp garlic, mashed (about 3 cloves)",
+        "12 oz boneless, skinless chicken breast, cut into thin strips",
+        "⅓ C no-salt-added tomato sauce",
+        "⅓ C low-sodium chicken broth",
+        "⅓ C lemon juice",
+        "¼ tsp ground cumin",
+        "2 bay leaves",
+        "⅓ C water",
+        "¼ C golden seedless raisins",
+        "For garnish: 1 Tbsp fresh cilantro, rinsed, dried, and chopped (or substitute 1 tsp dried coriander)",
+        "1 Tbsp capers, drained",
+        "2 Tbsp green olives, chopped"
+      ],
+      "structured": [
+        {
+          "name": "bay leaves",
+          "unit": null,
+          "quantity": "2"
+        },
+        {
+          "name": "boneless, skinless chicken breast, cut into thin strips",
+          "unit": "oz",
+          "quantity": "12"
+        },
+        {
+          "name": "capers, drained",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "fresh cilantro, rinsed, dried, and chopped",
+          "unit": "Tbsp (or 1 tsp dried)",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic, mashed",
+          "unit": "Tbsp (about 3 cloves)",
+          "quantity": "1½"
+        },
+        {
+          "name": "golden seedless raisins",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "green bell pepper, rinsed and finely chopped",
+          "unit": "medium",
+          "quantity": "1"
+        },
+        {
+          "name": "green olives, chopped",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "ground cumin",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "no-salt-added tomato sauce",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "olive oil",
+          "unit": "tsp",
+          "quantity": "2"
+        },
+        {
+          "name": "red bell pepper, rinsed and finely chopped",
+          "unit": "medium",
+          "quantity": "1"
+        },
+        {
+          "name": "water",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "yellow onion, finely chopped",
+          "unit": "large",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "4adcf311-05cb-5554-a24c-e8bb3618add4",
+      "title": "Grapesicles",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "48 individual green seedless grapes, rinsed",
+        "48 individual red seedless grapes, rinsed",
+        "6-inch wooden skewers"
+      ],
+      "structured": [
+        {
+          "name": "6-inch wooden skewers",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "green seedless grapes, rinsed",
+          "unit": null,
+          "quantity": "48"
+        },
+        {
+          "name": "red seedless grapes, rinsed",
+          "unit": null,
+          "quantity": "48"
+        }
+      ]
+    },
+    {
+      "id": "52110b38-3a5c-589a-a6c3-e82b975f9172",
+      "title": "Caribbean Pink Beans",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 lb dried pink beans",
+        "2 medium plantains, finely chopped",
+        "1 large tomato, rinsed and finely chopped",
+        "1 small red bell pepper, rinsed and finely chopped",
+        "1 medium white onion, finely chopped",
+        "1½ Tbsp garlic, minced (about 3 cloves)",
+        "1½ tsp salt"
+      ],
+      "structured": [
+        {
+          "name": "dried pink beans",
+          "unit": "lb",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic, minced",
+          "unit": "Tbsp (about 3 cloves)",
+          "quantity": "1½"
+        },
+        {
+          "name": "plantains, finely chopped",
+          "unit": "medium",
+          "quantity": "2"
+        },
+        {
+          "name": "red bell pepper, rinsed and finely chopped",
+          "unit": "small",
+          "quantity": "1"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "1½"
+        },
+        {
+          "name": "tomato, rinsed and finely chopped",
+          "unit": "large",
+          "quantity": "1"
+        },
+        {
+          "name": "white onion, finely chopped",
+          "unit": "medium",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "54783d35-baeb-482b-b52c-af51a0db173d",
+      "title": "Recipe Three",
+      "energy": 1,
+      "dexterity": 1,
+      "precision": 1,
+      "ingredients": null,
+      "structured": null
+    },
+    {
+      "id": "5657bb06-5106-546a-ae73-14902396d686",
+      "title": "Garden Potato Salad",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "3 lb potatoes (about 6 large), boiled in jackets, peeled and cut into ½-inch cubes",
+        "1 C chopped celery",
+        "½ C sliced green onion",
+        "2 Tbsp chopped parsley",
+        "1 C low-fat (1 percent) cottage cheese",
+        "¾ C low-fat (1 percent) milk",
+        "3 Tbsp lemon juice",
+        "2 Tbsp cider vinegar",
+        "½ tsp celery seed",
+        "½ tsp dill weed",
+        "½ tsp dry mustard",
+        "½ tsp white pepper"
+      ],
+      "structured": [
+        {
+          "name": "celery seed",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "chopped celery",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "chopped parsley",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "cider vinegar",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "dill weed",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "dry mustard",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "3"
+        },
+        {
+          "name": "low-fat (1 percent) cottage cheese",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "low-fat (1 percent) milk",
+          "unit": "C",
+          "quantity": "¾"
+        },
+        {
+          "name": "potatoes, boiled in jackets, peeled and cut into ½-inch cubes",
+          "unit": "lb (about 6 large)",
+          "quantity": "3"
+        },
+        {
+          "name": "sliced green onion",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "white pepper",
+          "unit": "tsp",
+          "quantity": "½"
+        }
+      ]
+    },
+    {
+      "id": "62a4a807-5289-509c-a005-016346355a54",
+      "title": "Baked Fish",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "2 lb fish fillets",
+        "1 Tbsp lemon juice",
+        "¼ C fat-free or 1 percent buttermilk",
+        "2 drops hot sauce",
+        "1 tsp fresh garlic, minced",
+        "¼ tsp ground white pepper",
+        "¼ tsp salt",
+        "¼ tsp onion powder",
+        "½ C cornflakes, crumbled, or regular bread crumbs",
+        "1 Tbsp vegetable oil",
+        "1 fresh lemon, cut in wedges"
+      ],
+      "structured": [
+        {
+          "name": "cornflakes, crumbled, or regular bread crumbs",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "fat-free or 1 percent buttermilk",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "fish fillets",
+          "unit": "lb",
+          "quantity": "2"
+        },
+        {
+          "name": "fresh garlic, minced",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "fresh lemon, cut in wedges",
+          "unit": null,
+          "quantity": "1"
+        },
+        {
+          "name": "ground white pepper",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "hot sauce",
+          "unit": "drops",
+          "quantity": "2"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "onion powder",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "vegetable oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "67c98f10-e4ff-5efe-a684-4159b1986bb2",
+      "title": "Baked Tilapia With Tomatoes",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "Cooking spray",
+        "4 tilapia fillets",
+        "4 medium tomatoes, peeled and chopped",
+        "2 Tbsp olive oil",
+        "1½ tsp thyme",
+        "¼ C pitted black olives, diced",
+        "¼ tsp red pepper flakes",
+        "2 cloves garlic, minced",
+        "½ C red onion, diced",
+        "1 Tbsp lime juice",
+        "Parsley and lemon wedges for garnish"
+      ],
+      "structured": [
+        {
+          "name": "Cooking spray",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "garlic, minced",
+          "unit": "cloves",
+          "quantity": "2"
+        },
+        {
+          "name": "lime juice",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "olive oil",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "Parsley and lemon wedges for garnish",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "pitted black olives, diced",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "red onion, diced",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "red pepper flakes",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "thyme",
+          "unit": "tsp",
+          "quantity": "1½"
+        },
+        {
+          "name": "tilapia fillets",
+          "unit": null,
+          "quantity": "4"
+        },
+        {
+          "name": "tomatoes, peeled and chopped",
+          "unit": "medium",
+          "quantity": "4"
+        }
+      ]
+    },
+    {
+      "id": "6f1bff7f-b764-5cf3-af57-bf3d701a5fba",
+      "title": "Apple Coffee Cake",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "5 C tart apples, cored, peeled, and chopped",
+        "1 C sugar",
+        "1 C dark raisins",
+        "½ C pecans, chopped",
+        "¼ C vegetable oil",
+        "2 tsp vanilla",
+        "1 egg, beaten",
+        "2½ C sifted all-purpose flour",
+        "1½ tsp baking soda",
+        "2 tsp ground cinnamon"
+      ],
+      "structured": [
+        {
+          "name": "baking soda",
+          "unit": "tsp",
+          "quantity": "1½"
+        },
+        {
+          "name": "dark raisins",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "egg, beaten",
+          "unit": null,
+          "quantity": "1"
+        },
+        {
+          "name": "ground cinnamon",
+          "unit": "tsp",
+          "quantity": "2"
+        },
+        {
+          "name": "pecans, chopped",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "sifted all-purpose flour",
+          "unit": "C",
+          "quantity": "2½"
+        },
+        {
+          "name": "sugar",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "tart apples, cored, peeled, and chopped",
+          "unit": "C",
+          "quantity": "5"
+        },
+        {
+          "name": "vanilla",
+          "unit": "tsp",
+          "quantity": "2"
+        },
+        {
+          "name": "vegetable oil",
+          "unit": "C",
+          "quantity": "¼"
+        }
+      ]
+    },
+    {
+      "id": "720c2c78-aa6c-5af5-aa38-3c42eb885f0b",
+      "title": "Braised Cod With Leeks",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 Tbsp butter",
+        "2 C leeks, split lengthwise, sliced thin, and rinsed well",
+        "3 medium carrots, rinsed, peeled, and cut into thin sticks",
+        "4 new (red) potatoes, rinsed and sliced into ½-inch thick circles",
+        "2 C low-sodium chicken broth",
+        "2 Tbsp fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+        "12 oz cod fillets, cut into 4 portions (3 oz each)",
+        "½ tsp salt",
+        "¼ tsp ground black pepper"
+      ],
+      "structured": [
+        {
+          "name": "(red) potatoes, rinsed and sliced into ½-inch thick circles",
+          "unit": null,
+          "quantity": "4"
+        },
+        {
+          "name": "butter",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "carrots, rinsed, peeled, and cut into thin sticks",
+          "unit": "medium",
+          "quantity": "3"
+        },
+        {
+          "name": "cod fillets, cut into 4 portions (3 oz each)",
+          "unit": "oz",
+          "quantity": "12"
+        },
+        {
+          "name": "fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+          "unit": "Tbsp (or 2 tsp dried)",
+          "quantity": "2"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "leeks, split lengthwise, sliced thin, and rinsed well",
+          "unit": "C",
+          "quantity": "2"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "unit": "C",
+          "quantity": "2"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "½"
+        }
+      ]
+    },
+    {
+      "id": "7bbebba5-440f-5526-a06f-44f9d621ade6",
+      "title": "Autumn Salad",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 Granny Smith apple, rinsed and sliced thinly (with skin)",
+        "2 Tbsp lemon juice",
+        "1 bag mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+        "½ C dried cranberries",
+        "¼ C walnuts, chopped",
+        "¼ C unsalted sunflower seeds",
+        "⅓ C low-fat raspberry vinaigrette dressing"
+      ],
+      "structured": [
+        {
+          "name": "dried cranberries",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "Granny Smith apple, rinsed and sliced thinly (with skin)",
+          "unit": null,
+          "quantity": "1"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "low-fat raspberry vinaigrette dressing",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+          "unit": "bag (about 5 C)",
+          "quantity": "1"
+        },
+        {
+          "name": "unsalted sunflower seeds",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "walnuts, chopped",
+          "unit": "C",
+          "quantity": "¼"
+        }
+      ]
+    },
+    {
+      "id": "91381131-8329-5fcd-a079-122aa64440a4",
+      "title": "20-Minute Chicken Creole",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "12 oz boneless, skinless chicken breast, cut into thin strips",
+        "1 C canned whole peeled tomatoes, chopped",
+        "1 C chili sauce (look for lowest sodium version)",
+        "1½ C green bell pepper, rinsed and chopped",
+        "1½ C celery, rinsed and chopped",
+        "¼ C onion, chopped",
+        "1 Tbsp garlic, minced (about 2–3 cloves)",
+        "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+        "1 Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+        "¼ tsp crushed red pepper",
+        "¼ tsp salt",
+        "Cooking spray"
+      ],
+      "structured": [
+        {
+          "name": "boneless, skinless chicken breast, cut into thin strips",
+          "unit": "oz",
+          "quantity": "12"
+        },
+        {
+          "name": "canned whole peeled tomatoes, chopped",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "celery, rinsed and chopped",
+          "unit": "C",
+          "quantity": "1½"
+        },
+        {
+          "name": "chili sauce (look for lowest sodium version)",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "Cooking spray",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "crushed red pepper",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "fresh basil, rinsed, dried, and chopped",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic, minced",
+          "unit": "Tbsp (about 2-3 cloves)",
+          "quantity": "1"
+        },
+        {
+          "name": "green bell pepper, rinsed and chopped",
+          "unit": "C",
+          "quantity": "1½"
+        },
+        {
+          "name": "onion, chopped",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        }
+      ]
+    },
+    {
+      "id": "93c77923-eac6-5856-a024-f794f0336f15",
+      "title": "Asparagus With Lemon Sauce",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "20 medium asparagus spears, rinsed and trimmed",
+        "1 fresh lemon, rinsed (for peel and juice)",
+        "2 Tbsp reduced-fat mayonnaise",
+        "1 Tbsp dried parsley",
+        "⅛ tsp ground black pepper",
+        "1/16 tsp salt"
+      ],
+      "structured": [
+        {
+          "name": "asparagus spears, rinsed and trimmed",
+          "unit": "medium",
+          "quantity": "20"
+        },
+        {
+          "name": "dried parsley",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "fresh lemon, rinsed (for peel and juice)",
+          "unit": null,
+          "quantity": "1"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "reduced-fat mayonnaise",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "1/16"
+        }
+      ]
+    },
+    {
+      "id": "ada54d0d-c5f0-4756-b919-5b7c2ef7e496",
+      "title": "Recipe Four",
+      "energy": 1,
+      "dexterity": 1,
+      "precision": 5,
+      "ingredients": null,
+      "structured": null
+    },
+    {
+      "id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76",
+      "title": "Asian-Style Steamed Salmon",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 C low-sodium chicken broth",
+        "½ C shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+        "2 Tbsp fresh ginger, minced (or 2 tsp ground)",
+        "¼ C scallions (green onions), rinsed and chopped",
+        "1 Tbsp lite soy sauce",
+        "1 Tbsp sesame oil (optional)",
+        "12 oz salmon fillet, cut into 4 portions (3 oz each)"
+      ],
+      "structured": [
+        {
+          "name": "fresh ginger, minced",
+          "unit": "Tbsp (or 2 tsp ground)",
+          "quantity": "2"
+        },
+        {
+          "name": "lite soy sauce",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "salmon fillet, cut into 4 portions (3 oz each)",
+          "unit": "oz",
+          "quantity": "12"
+        },
+        {
+          "name": "scallions (green onions), rinsed and chopped",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "sesame oil (optional)",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+          "unit": "C",
+          "quantity": "½"
+        }
+      ]
+    },
+    {
+      "id": "c7abb57c-8aa9-599a-a728-825aa88e67e2",
+      "title": "Chicken and Mushroom Fricassee",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 Tbsp olive oil",
+        "1 carton (10 oz) white button mushrooms, rinsed and quartered",
+        "1 C leeks, split into quarters, then sliced into small squares and rinsed well",
+        "1 C potatoes, peeled and diced",
+        "1 C celery, rinsed and diced",
+        "1 C pearl onions, raw or frozen",
+        "3 C low-sodium chicken broth",
+        "1 lb skinless chicken legs or thighs (4 whole legs, split, or 8 thighs)",
+        "2 Tbsp each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+        "1 Tbsp lemon juice",
+        "1 Tbsp cornstarch",
+        "2 Tbsp fat-free sour cream",
+        "½ tsp salt",
+        "¼ tsp ground black pepper"
+      ],
+      "structured": [
+        {
+          "name": "celery, rinsed and diced",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "cornstarch",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+          "unit": "Tbsp (or 2 tsp dried)",
+          "quantity": "2"
+        },
+        {
+          "name": "fat-free sour cream",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "leeks, split into quarters, then sliced into small squares and rinsed well",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "unit": "C",
+          "quantity": "3"
+        },
+        {
+          "name": "olive oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "pearl onions, raw or frozen",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "potatoes, peeled and diced",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "skinless chicken legs or thighs",
+          "unit": "lb (4 whole legs, split, or 8 thighs)",
+          "quantity": "1"
+        },
+        {
+          "name": "white button mushrooms, rinsed and quartered",
+          "unit": "carton (10 oz)",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca",
+      "title": "Fresh Lumpia (Lumpiang Sariwa)",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 Tbsp olive oil",
+        "½ C ground chicken breast or lean pork",
+        "½ C shrimp, peeled and deveined",
+        "2 cloves garlic, chopped",
+        "½ C cabbage, julienned",
+        "½ C green beans, julienned",
+        "½ C carrots, julienned",
+        "¼ C celery, julienned",
+        "¼ C jicama, julienned",
+        "½ C low-sodium chicken broth",
+        "¼ tsp salt",
+        "¼ tsp black pepper",
+        "1 C broth from preparing the filling",
+        "1 Tbsp lite soy sauce",
+        "1 Tbsp brown sugar",
+        "3 cloves garlic, minced",
+        "1 tsp cornstarch",
+        "2 Tbsp cold water",
+        "8 Vietnamese spring-roll wrappers or lumpia wrappers",
+        "8 pieces red leaf lettuce",
+        "⅓ C dry roasted peanuts, chopped"
+      ],
+      "structured": [
+        {
+          "name": "black pepper",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "broth from preparing the filling",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "brown sugar",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "cabbage, julienned",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "carrots, julienned",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "celery, julienned",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "cold water",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "cornstarch",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "dry roasted peanuts, chopped",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "garlic, chopped",
+          "unit": "cloves",
+          "quantity": "2"
+        },
+        {
+          "name": "garlic, minced",
+          "unit": "cloves",
+          "quantity": "3"
+        },
+        {
+          "name": "green beans, julienned",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "ground chicken breast or lean pork",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "jicama, julienned",
+          "unit": "C",
+          "quantity": "¼"
+        },
+        {
+          "name": "lite soy sauce",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "low-sodium chicken broth",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "olive oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "red leaf lettuce",
+          "unit": "pieces",
+          "quantity": "8"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "shrimp, peeled and deveined",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "Vietnamese spring-roll wrappers or lumpia wrappers",
+          "unit": null,
+          "quantity": "8"
+        }
+      ]
+    },
+    {
+      "id": "d8df7fe9-98d2-52f5-a057-0a9f67fdff04",
+      "title": "Baked Salmon Dijon",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 C fat-free sour cream",
+        "2 tsp dried dill",
+        "3 Tbsp scallions (green onions), rinsed and finely chopped",
+        "2 Tbsp Dijon mustard",
+        "2 Tbsp lemon juice",
+        "1½ lb salmon fillet, cut into 6 portions (4 oz each)",
+        "½ tsp garlic powder",
+        "½ tsp ground black pepper",
+        "Cooking spray"
+      ],
+      "structured": [
+        {
+          "name": "Cooking spray",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "Dijon mustard",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "dried dill",
+          "unit": "tsp",
+          "quantity": "2"
+        },
+        {
+          "name": "fat-free sour cream",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic powder",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "salmon fillet, cut into 6 portions (4 oz each)",
+          "unit": "lb",
+          "quantity": "1½"
+        },
+        {
+          "name": "scallions (green onions), rinsed and finely chopped",
+          "unit": "Tbsp",
+          "quantity": "3"
+        }
+      ]
+    },
+    {
+      "id": "d924f661-18b6-5e04-afdc-5a51484fe4af",
+      "title": "Baby Spinach With Golden Raisins and Pine Nuts",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "4 Tbsp pine nuts",
+        "2 bags (10 oz each) leaf spinach, rinsed",
+        "⅔ C golden seedless raisins",
+        "⅛ tsp ground nutmeg",
+        "⅛ tsp salt"
+      ],
+      "structured": [
+        {
+          "name": "golden seedless raisins",
+          "unit": "C",
+          "quantity": "⅔"
+        },
+        {
+          "name": "ground nutmeg",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "leaf spinach, rinsed",
+          "unit": "bags (10 oz each)",
+          "quantity": "2"
+        },
+        {
+          "name": "pine nuts",
+          "unit": "Tbsp",
+          "quantity": "4"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "⅛"
+        }
+      ]
+    },
+    {
+      "id": "e99b76a4-880b-5e14-af7a-ad65bfbedc88",
+      "title": "Couscous With Carrots, Walnuts, and Raisins",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 C couscous (try whole-wheat couscous)",
+        "1 tsp olive oil",
+        "2 Tbsp walnuts, coarsely chopped",
+        "¼ tsp salt",
+        "⅛ tsp black pepper",
+        "½ tsp pumpkin pie spice or cinnamon",
+        "1⅓ C water",
+        "2 Tbsp raisins",
+        "½ C carrots, rinsed, peeled, and shredded or thinly sliced; cut in half"
+      ],
+      "structured": [
+        {
+          "name": "black pepper",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "carrots, rinsed, peeled, and shredded or thinly sliced; cut in half",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "couscous (try whole-wheat couscous)",
+          "unit": "C",
+          "quantity": "1"
+        },
+        {
+          "name": "olive oil",
+          "unit": "tsp",
+          "quantity": "1"
+        },
+        {
+          "name": "pumpkin pie spice or cinnamon",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "raisins",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "walnuts, coarsely chopped",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "water",
+          "unit": "C",
+          "quantity": "1⅓"
+        }
+      ]
+    },
+    {
+      "id": "ea6912f6-6c5d-519a-a9a0-92d936603a4b",
+      "title": "Alaska Salmon Salad",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "1 fillet (14 oz) salmon",
+        "⅓ C chopped green onion",
+        "⅓ C chopped celery",
+        "⅓ C nonfat plain yogurt",
+        "1 Tbsp lemon juice",
+        "Ground black pepper, to taste"
+      ],
+      "structured": [
+        {
+          "name": "chopped celery",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "chopped green onion",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "Ground black pepper, to taste",
+          "unit": null,
+          "quantity": null
+        },
+        {
+          "name": "lemon juice",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "nonfat plain yogurt",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "salmon fillet",
+          "unit": "oz",
+          "quantity": "14"
+        }
+      ]
+    },
+    {
+      "id": "ef41270e-72f8-5796-aa82-b5ffe0bd1bf3",
+      "title": "Flavorful Green Beans",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "2 lb fresh green beans",
+        "½ C cold water",
+        "Nonstick cooking spray",
+        "⅓ C chopped onions",
+        "4 cloves garlic, chopped",
+        "½ tsp ground black pepper",
+        "½ tsp dried basil",
+        "½ tsp dried oregano"
+      ],
+      "structured": [
+        {
+          "name": "chopped onions",
+          "unit": "C",
+          "quantity": "⅓"
+        },
+        {
+          "name": "cold water",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "dried basil",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "dried oregano",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "fresh green beans",
+          "unit": "lb",
+          "quantity": "2"
+        },
+        {
+          "name": "garlic, chopped",
+          "unit": "cloves",
+          "quantity": "4"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "½"
+        },
+        {
+          "name": "Nonstick cooking spray",
+          "unit": null,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "id": "f9ed60a2-b56f-5b84-aac4-8952e371961b",
+      "title": "Cold Fusilli Pasta with Summer Vegetables",
+      "energy": null,
+      "dexterity": null,
+      "precision": null,
+      "ingredients": [
+        "8 oz whole-wheat fusilli (spiral) pasta",
+        "2 C cherry tomatoes, rinsed and halved",
+        "1 large green bell pepper, rinsed and sliced in pieces ¼ inch wide by 2 inches long",
+        "½ C red onion, thinly sliced",
+        "1 medium zucchini, rinsed and shredded finely or sliced into small chunks (about 1 C)",
+        "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+        "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips (or 1 tsp dried)",
+        "¼ tsp salt",
+        "⅛ tsp ground black pepper",
+        "1 Tbsp extra virgin olive oil",
+        "2 Tbsp balsamic vinegar",
+        "½ C shredded parmesan cheese"
+      ],
+      "structured": [
+        {
+          "name": "balsamic vinegar",
+          "unit": "Tbsp",
+          "quantity": "2"
+        },
+        {
+          "name": "cherry tomatoes, rinsed and halved",
+          "unit": "C",
+          "quantity": "2"
+        },
+        {
+          "name": "extra virgin olive oil",
+          "unit": "Tbsp",
+          "quantity": "1"
+        },
+        {
+          "name": "fresh basil, rinsed, dried, and cut into thin strips",
+          "unit": "Tbsp (or 1 tsp dried)",
+          "quantity": "1"
+        },
+        {
+          "name": "green bell pepper, rinsed and sliced in pieces ¼ inch wide by 2 inches long",
+          "unit": "large",
+          "quantity": "1"
+        },
+        {
+          "name": "ground black pepper",
+          "unit": "tsp",
+          "quantity": "⅛"
+        },
+        {
+          "name": "low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "unit": "can (15½ oz)",
+          "quantity": "1"
+        },
+        {
+          "name": "red onion, thinly sliced",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "salt",
+          "unit": "tsp",
+          "quantity": "¼"
+        },
+        {
+          "name": "shredded parmesan cheese",
+          "unit": "C",
+          "quantity": "½"
+        },
+        {
+          "name": "whole-wheat fusilli (spiral) pasta",
+          "unit": "oz",
+          "quantity": "8"
+        },
+        {
+          "name": "zucchini, rinsed and shredded finely or sliced into small chunks",
+          "unit": "medium (about 1 C)",
+          "quantity": "1"
+        }
+      ]
+    }
+  ]
+}

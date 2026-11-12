@@ -75,7 +75,7 @@ test('maps source lists and total prep minutes without inventing unknown ratings
   assert.equal(recipe.cookMinutes, 20);
   assert.equal(recipe.energy, null);
   assert.equal(recipe.chopping, null);
-  assert.deepEqual(recipe.ingredients, ['12 oz chicken', '1 C tomatoes']);
+  assert.deepEqual(recipe.ingredients, ['12 oz chicken', '1 cup tomatoes']);
   assert.deepEqual(recipe.steps, ['Cook chicken.', 'Simmer.']);
 });
 
