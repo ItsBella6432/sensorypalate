@@ -13,7 +13,7 @@ test('quantity parsing preserves precision, ranges, packages and alternatives', 
       1.5,
       null,
       'cup',
-      '1 1/2 cup chopped garlic (or garlic powder)',
+      '1 1/2 cups chopped garlic (or garlic powder)',
     ],
     ['2/3 cups water', 2 / 3, null, 'cup', '2/3 cup water'],
     ['1–2 Tbsp oil', 1, 2, 'tbsp', '1–2 tbsp oil'],
@@ -22,7 +22,7 @@ test('quantity parsing preserves precision, ranges, packages and alternatives', 
       2,
       null,
       'can',
-      '2 can (15.5 oz each) chickpeas',
+      '2 cans (15.5 oz each) chickpeas',
     ],
     ['4 large potatoes', 4, null, null, '4 large potatoes'],
   ]) {
@@ -47,8 +47,17 @@ test('quantity parsing preserves precision, ranges, packages and alternatives', 
   assert.equal(formatQuantity(0.333), '.333'.replace(/^\./, '0.'));
   assert.equal(
     parseIngredientAmount('1 ½ C flour').displayText,
-    '1 1/2 cup flour'
+    '1 1/2 cups flour'
   );
+  for (const [text, display] of [
+    ['4 cloves garlic, minced', '4 cloves garlic, minced'],
+    ['1 clove garlic', '1 clove garlic'],
+    ['2–3 C broth', '2–3 cups broth'],
+    ['2 boxes (16 oz each) squash', '2 boxes (16 oz each) squash'],
+    ['2 lbs potatoes', '2 lb potatoes'],
+    ['3 Tbsp oil', '3 tbsp oil'],
+  ])
+    assert.equal(parseIngredientAmount(text).displayText, display);
   assert.equal(
     parseIngredientAmount('For salad: ½ can (15½ oz) beans').displayText,
     'For salad: 1/2 can (15½ oz) beans'

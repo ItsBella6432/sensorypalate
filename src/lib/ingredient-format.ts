@@ -55,6 +55,18 @@ const units: Record<string, string> = {
   drops: 'drop',
   drop: 'drop',
 };
+// Display-only plurals. Abbreviations (tbsp, tsp, oz, lb, g, kg, ml, l) do not change.
+const plurals: Record<string, string> = {
+  cup: 'cups',
+  clove: 'cloves',
+  can: 'cans',
+  bag: 'bags',
+  box: 'boxes',
+  carton: 'cartons',
+  stalk: 'stalks',
+  fillet: 'fillets',
+  drop: 'drops',
+};
 const atom =
   '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+\\s*[¼½¾⅓⅔⅛⅜⅝⅞⅙⅚]|\\d+(?:\\.\\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞⅙⅚])';
 const prefix = new RegExp(`^(${atom})(?:\\s*[–—-]\\s*(${atom}))?(?=\\s|$)`);
@@ -124,10 +136,12 @@ export function parseIngredientAmount(originalText: string): IngredientAmount {
   const unit = token ? (units[token[1].toLowerCase()] ?? null) : null;
   if (unit && token) remainder = remainder.slice(token[0].length);
   // Preserve size adjectives, packages, preparation and complete alternative clauses.
+  const displayUnit =
+    unit && (maximum ?? quantity) > 1 ? (plurals[unit] ?? unit) : unit;
   const displayText = [
     formatQuantity(quantity) +
       (maximum === null ? '' : `–${formatQuantity(maximum)}`),
-    unit,
+    displayUnit,
     remainder,
   ]
     .filter(Boolean)
