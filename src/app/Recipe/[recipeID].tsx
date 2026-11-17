@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
+import { RecipeCook } from '@/components/recipe-cook';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useRecipeQuery } from '@/hooks/use-recipe-query';
@@ -50,35 +51,47 @@ export default function RecipeDetails() {
         ) : (
           <>
             <ThemedText type="title">{recipe.title}</ThemedText>
-            {
-              !!recipe.allergy_free ||
+            {!!recipe.allergy_free || (
               <ThemedView type="backgroundElement" style={styles.notice}>
                 <ThemedText>
-                  Allergy suitability has not been verified.
-                  Unknown ratings do not mean allergy-safe.
+                  Allergy suitability has not been verified. Unknown ratings do
+                  not mean allergy-safe.
                 </ThemedText>
               </ThemedView>
-            }
-            {(
-              !!recipe.difficulty && !!recipe.energy && !!recipe.dexterity && !!recipe.precision && (recipe.chopping!==null) &&
-              <ThemedText themeColor="textSecondary" type="small">
-                  Difficulty Rating: {recipe.difficulty === null ? 'Unknown' : `${recipe.difficulty}`}{'\t\t\t'}
-                  Energy Required: {recipe.energy === null ? 'Unknown' : `${recipe.energy}`}{'\t\t\t'}
-                  Dexterity Required: {recipe.dexterity === null ? 'Unknown' : `${recipe.dexterity}`}{'\t\t\t'}
-                  Precision Required: {recipe.precision === null ? 'Unknown' : `${recipe.precision}`}{'\t\t\t'}
-                  Chopping Required: {recipe.chopping === null ? 'Unknown' : (recipe.chopping ? 'Yes' : 'No')}
-              </ThemedText> ) 
-              ||
+            )}
+            {!!recipe.difficulty &&
+            !!recipe.energy &&
+            !!recipe.dexterity &&
+            !!recipe.precision &&
+            recipe.chopping !== null ? (
+              <ThemedView style={styles.facts}>
+                <ThemedText themeColor="textSecondary" type="small">
+                  Difficulty rating: {recipe.difficulty}
+                </ThemedText>
+                <ThemedText themeColor="textSecondary" type="small">
+                  Energy required: {recipe.energy}
+                </ThemedText>
+                <ThemedText themeColor="textSecondary" type="small">
+                  Dexterity required: {recipe.dexterity}
+                </ThemedText>
+                <ThemedText themeColor="textSecondary" type="small">
+                  Precision required: {recipe.precision}
+                </ThemedText>
+                <ThemedText themeColor="textSecondary" type="small">
+                  Chopping required: {recipe.chopping ? 'Yes' : 'No'}
+                </ThemedText>
+              </ThemedView>
+            ) : (
               <ThemedView type="backgroundElement" style={styles.notice}>
                 <ThemedText>
-                  Performance requirements have not been verified.
-                  Unknown ratings do not mean low-effort.
+                  Performance requirements have not been verified. Unknown
+                  ratings do not mean low-effort.
                 </ThemedText>
               </ThemedView>
-            }
+            )}
             {!!recipe.overview && <ThemedText>{recipe.overview}</ThemedText>}
             <ThemedText themeColor="textSecondary">
-              Reported Time:{' '} Prep{' '}
+              Reported Time: Prep{' '}
               {recipe.prepMinutes === null
                 ? 'Unknown'
                 : `${recipe.prepMinutes} min`}
@@ -100,16 +113,7 @@ export default function RecipeDetails() {
             ) : (
               <ThemedText>No ingredients available.</ThemedText>
             )}
-            <ThemedText type="subtitle">Directions</ThemedText>
-            {recipe.steps.length ? (
-              recipe.steps.map((step, index) => (
-                <ThemedText key={`step-${index}`}>
-                  {index + 1}. {step}
-                </ThemedText>
-              ))
-            ) : (
-              <ThemedText>No directions available.</ThemedText>
-            )}
+            <RecipeCook recipe={recipe} />
           </>
         )}
       </ScrollView>
@@ -127,4 +131,5 @@ const styles = StyleSheet.create({
   },
   section: { gap: 12, paddingVertical: 24 },
   notice: { padding: 16, borderRadius: 12 },
+  facts: { gap: 4 },
 });

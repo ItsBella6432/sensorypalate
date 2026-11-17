@@ -1,12 +1,17 @@
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 
+import { useCooking } from '@/cooking/cooking-context';
+import { completedCount, isFinished } from '@/lib/cooking-session';
+import type { StoredRecipe } from '@/lib/recipes';
+
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
-import type { StoredRecipe } from '@/lib/recipes';
 
 export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
   const router = useRouter();
+  const cooking = useCooking();
+  const session = cooking.sessionFor(recipe.id);
   const totalMinutes = (recipe.prepMinutes ?? 0) + (recipe.cookMinutes ?? 0); // resolving null check
 
   return (
@@ -27,10 +32,23 @@ export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
             {recipe.overview}
           </ThemedText>
         )}
-        {
-          !(recipe.allergy_free && !!recipe.difficulty && !!recipe.energy && !!recipe.dexterity && !!recipe.precision && (recipe.chopping!==null)) &&
-          <ThemedText type="small">Suitability not verified</ThemedText>
-        }
+        {!(
+          recipe.allergy_free &&
+          !!recipe.difficulty &&
+          !!recipe.energy &&
+          !!recipe.dexterity &&
+          !!recipe.precision &&
+          recipe.chopping !== null
+        ) && <ThemedText type="small">Suitability not verified</ThemedText>}
+        {session && (
+          <ThemedText type="smallBold">
+            {isFinished(session)
+              ? 'All steps done'
+              : `${session.paused ? 'Paused' : 'In progress'} · step ${
+                  session.currentIndex + 1
+                } of ${session.stepCount} · ${completedCount(session)} done`}
+          </ThemedText>
+        )}
         <ThemedText type="small" themeColor="textSecondary">
           {recipe.ingredients.length} ingredients · {recipe.steps.length} steps
           {totalMinutes > 0 ? ` · ${totalMinutes} minutes` : ''}
