@@ -7,12 +7,14 @@ import {
   View,
 } from 'react-native';
 
+import { useCooking } from '@/cooking/cooking-context';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { preferences } = useUserPreferences();
+  const { resumeTarget } = useCooking();
 
   return (
     <View style={styles.container}>
@@ -28,13 +30,37 @@ export default function HomeScreen() {
         </Text>
 
         <Text style={styles.subtitle}>
-          Personalize your cooking experience, manage your ingredients,
-          and discover recipes that fit your needs.
+          Personalize your cooking experience, manage your ingredients, and
+          discover recipes that fit your needs.
         </Text>
       </View>
 
       {/* Main navigation */}
       <View style={styles.navigationSection}>
+        {resumeTarget && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={`Continue cooking ${resumeTarget.title}, step ${resumeTarget.currentIndex + 1} of ${resumeTarget.stepCount}`}
+            style={styles.card}
+            onPress={() =>
+              router.push({
+                pathname: '/Recipe/[recipeID]',
+                params: { recipeID: resumeTarget.recipeId },
+              })
+            }
+          >
+            <View style={styles.primaryButtonCopy}>
+              <Text style={styles.cardTitle}>Continue cooking</Text>
+              <Text style={styles.cardSubtitle}>
+                {resumeTarget.paused ? 'Paused' : 'In progress'} ·{' '}
+                {resumeTarget.title} · step {resumeTarget.currentIndex + 1} of{' '}
+                {resumeTarget.stepCount}
+              </Text>
+            </View>
+            <Text style={styles.cardArrow}>→</Text>
+          </TouchableOpacity>
+        )}
+
         <TouchableOpacity
           style={styles.primaryButton}
           onPress={() => router.push('/PreferencesScreen')}
@@ -59,9 +85,7 @@ export default function HomeScreen() {
         >
           <View>
             <Text style={styles.cardTitle}>Virtual Fridge</Text>
-            <Text style={styles.cardSubtitle}>
-              Add and manage ingredients
-            </Text>
+            <Text style={styles.cardSubtitle}>Add and manage ingredients</Text>
           </View>
 
           <Text style={styles.cardArrow}>→</Text>
@@ -83,9 +107,7 @@ export default function HomeScreen() {
       </View>
 
       {/* Footer */}
-      <Text style={styles.footer}>
-        Simple • Personalized • Accessible
-      </Text>
+      <Text style={styles.footer}>Simple • Personalized • Accessible</Text>
     </View>
   );
 }
