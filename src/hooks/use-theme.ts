@@ -24,7 +24,7 @@ const HIGH_CONTRAST = {
 export function useTheme() {
   const scheme = useColorScheme();
   const { highContrast } = useAccessibility();
-  const theme = scheme === 'unspecified' ? 'light' : scheme;
+  const theme = scheme ?? 'light';
 
   if (highContrast) {
     return { ...Colors[theme], ...HIGH_CONTRAST[theme] };

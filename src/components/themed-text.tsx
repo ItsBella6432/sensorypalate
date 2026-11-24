@@ -33,36 +33,25 @@ export function ThemedText({
   const theme = useTheme();
   const { fontScale, highContrast } = useAccessibility();
 
-  const flat = StyleSheet.flatten([
-    { color: theme[themeColor ?? 'text'] },
-    type === 'default' && styles.default,
-    type === 'title' && styles.title,
-    type === 'small' && styles.small,
-    type === 'smallBold' && styles.smallBold,
-    type === 'subtitle' && styles.subtitle,
-    type === 'cardTitle' && styles.cardTitle,
-    type === 'link' && styles.link,
-    type === 'linkPrimary' && styles.linkPrimary,
-    type === 'code' && styles.code,
-    style,
-  ]);
+  const flat: TextStyle = StyleSheet.flatten(style) ?? {};
 
-  const scaled: TextStyle = {
+  const scaledStyle: TextStyle = {
     ...flat,
     ...(typeof flat.fontSize === 'number' && {
       fontSize: flat.fontSize * fontScale,
     }),
-    //...(typeof flat.lineHeight === 'number' && {
-    //  lineHeight: flat.lineHeight * fontScale,
-    // }),
-    ...(highContrast &&
-      type === 'linkPrimary' && {
-        color: theme.text,
-        textDecorationLine: 'underline' as const,
-      }),
   };
 
-  return <Text style={scaled} {...rest} />;
+  return (
+    <Text
+      {...rest}
+      style={[
+        { color: themeColor ? theme[themeColor] : theme.text },
+        styles[type],
+        scaledStyle,
+      ]}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
