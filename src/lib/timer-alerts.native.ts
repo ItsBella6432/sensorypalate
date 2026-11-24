@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { AndroidImportance } from 'expo-notifications';
 import * as Notifications from 'expo-notifications';
 
 const CHANNEL_ID = 'cooking-timers';
@@ -16,7 +17,7 @@ async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
     name: 'Cooking timers',
-    importance: Notifications.AndroidImportance.HIGH,
+    importance: AndroidImportance.HIGH,
     vibrationPattern: [0, 400, 200, 400],
     sound: 'default',
   });
