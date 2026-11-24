@@ -107,7 +107,7 @@ export default function HomeScreen() {
       </View>
 
       {/* Footer */}
-      <Text style={styles.footer}>Simple • Personalized • Accessible</Text>
+      <Text style={styles.footer}>CSDS Capstone - Group 11 - Fall 2026</Text>
     </View>
   );
 }
