@@ -1,0 +1,943 @@
+{
+  "rubric_version": "project-semantic-v1",
+  "scale": "1–10; higher means greater task demand",
+  "basis": "Recipe-content judgment, not NHLBI-provided or user-calibrated scores",
+  "reviews": [
+    {
+      "recipe_id": "91381131-8329-5fcd-a079-122aa64440a4",
+      "title": "20-Minute Chicken Creole",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "12 oz boneless, skinless chicken breast, cut into thin strips",
+          "1 C canned whole peeled tomatoes, chopped",
+          "1 C chili sauce (look for lowest sodium version)",
+          "1½ C green bell pepper, rinsed and chopped",
+          "1½ C celery, rinsed and chopped",
+          "¼ C onion, chopped",
+          "1 Tbsp garlic, minced (about 2–3 cloves)",
+          "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+          "1 Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+          "¼ tsp crushed red pepper",
+          "¼ tsp salt",
+          "Cooking spray"
+        ],
+        "steps": [
+          "Spray sauté pan with cooking spray. Preheat over high heat.",
+          "Cook chicken in hot sauté pan, stirring for 3–5 minutes. Reduce heat.",
+          "Add tomatoes with juice, chili sauce, green pepper, celery, onion, garlic, basil, parsley, crushed red pepper, and salt. Bring to boil over high heat, and then reduce heat to simmer.",
+          "Simmer, covered, for 10 minutes."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 4,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "切鸡肉细条并处理七种蔬菜/香草，准备量中等；高温炒鸡3–5分钟后转煮沸及焖煮，需要及时调火。"
+    },
+    {
+      "recipe_id": "ea6912f6-6c5d-519a-a9a0-92d936603a4b",
+      "title": "Alaska Salmon Salad",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 fillet (14 oz) salmon",
+          "⅓ C chopped green onion",
+          "⅓ C chopped celery",
+          "⅓ C nonfat plain yogurt",
+          "1 Tbsp lemon juice",
+          "Ground black pepper, to taste"
+        ],
+        "steps": [
+          "Bake fresh, unsalted salmon (until it flakes easily with a fork in the thickest part). Flake, place in a bowl, and chill.",
+          "After salmon has chilled, stir in the remaining ingredients.",
+          "Season with black pepper to taste.",
+          "Serve as a side dish or salad, or spread on pilot bread or unsalted crackers."
+        ]
+      },
+      "scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 4,
+        "difficulty": 4,
+        "chopping": true
+      },
+      "rationale": "烤鱼、剥碎、冷却后拌合；芹菜与葱需要切碎。体力较低，但需判断鱼熟度及安排冷却。"
+    },
+    {
+      "recipe_id": "6f1bff7f-b764-5cf3-af57-bf3d701a5fba",
+      "title": "Apple Coffee Cake",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "5 C tart apples, cored, peeled, and chopped",
+          "1 C sugar",
+          "1 C dark raisins",
+          "½ C pecans, chopped",
+          "¼ C vegetable oil",
+          "2 tsp vanilla",
+          "1 egg, beaten",
+          "2½ C sifted all-purpose flour",
+          "1½ tsp baking soda",
+          "2 tsp ground cinnamon"
+        ],
+        "steps": [
+          "Preheat oven to 350 °F. Lightly oil a 13×9×2-inch pan.",
+          "In a large mixing bowl, combine apples with sugar, raisins, and pecans; mix well. Let stand for 30 minutes.",
+          "Stir in oil, vanilla, and egg. Sift together flour, baking soda, and cinnamon; stir into apple mixture about 1/3 at a time, stirring just enough to moisten dry ingredients.",
+          "Turn batter into pan. Bake 35 to 40 minutes, until a toothpick inserted in the center of the cake comes out clean.",
+          "Cool cake slightly before serving."
+        ]
+      },
+      "scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 6,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "五杯苹果需去核削皮切块，坚果需切碎；筛粉、分三次拌稠面糊和烤盘搬运增加负担。配比、避免过拌和牙签熟度检查提高精细要求。"
+    },
+    {
+      "recipe_id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76",
+      "title": "Asian-Style Steamed Salmon",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 C low-sodium chicken broth",
+          "½ C shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+          "2 Tbsp fresh ginger, minced (or 2 tsp ground)",
+          "¼ C scallions (green onions), rinsed and chopped",
+          "1 Tbsp lite soy sauce",
+          "1 Tbsp sesame oil (optional)",
+          "12 oz salmon fillet, cut into 4 portions (3 oz each)"
+        ],
+        "steps": [
+          "Combine chicken broth, mushroom caps, ginger, scallions, soy sauce, and sesame oil (optional) in a large, shallow sauté pan. Bring to a boil over high heat, then lower heat and simmer for 2–3 minutes.",
+          "Add salmon fillets, and cover with a tight-fitting lid. Cook gently over low heat for 4–5 minutes or until the salmon flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+          "Serve one piece of salmon with ¼ cup of broth."
+        ]
+      },
+      "scores": {
+        "energy": 3,
+        "dexterity": 5,
+        "precision": 5,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "鲜姜切末、菌菇切片、鱼分份需要刀工；单锅短时焖煮体力较低，4–5分钟鱼熟度与调火需注意。干菌菇替代准备未详述，评分适用鲜菌菇路径。"
+    },
+    {
+      "recipe_id": "93c77923-eac6-5856-a024-f794f0336f15",
+      "title": "Asparagus With Lemon Sauce",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "20 medium asparagus spears, rinsed and trimmed",
+          "1 fresh lemon, rinsed (for peel and juice)",
+          "2 Tbsp reduced-fat mayonnaise",
+          "1 Tbsp dried parsley",
+          "⅛ tsp ground black pepper",
+          "1/16 tsp salt"
+        ],
+        "steps": [
+          "Place 1 inch of water in a 4-quart pot with a lid. Place a steamer basket inside the pot, and add asparagus. Cover and bring to a boil over high heat. Reduce heat to medium. Cook for 5–10 minutes, until asparagus is easily pierced with a sharp knife. Do not overcook.",
+          "While the asparagus cooks, grate the lemon zest into a small bowl. Cut the lemon in half and squeeze the juice into the bowl. Use the back of a spoon to press out extra juice and remove pits. Add mayonnaise, parsley, pepper, and salt. Stir well. Set aside.",
+          "When the asparagus is tender, remove the pot from the heat. Place asparagus spears in a serving bowl. Drizzle the lemon sauce evenly over the asparagus (about 1½ teaspoons per portion) and serve."
+        ]
+      },
+      "scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 5,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "修整芦笋、擦柠檬皮、切半挤汁去籽，需手部控制；蒸菜同时做酱并防止过熟，存在并行注意需求。"
+    },
+    {
+      "recipe_id": "7bbebba5-440f-5526-a06f-44f9d621ade6",
+      "title": "Autumn Salad",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 Granny Smith apple, rinsed and sliced thinly (with skin)",
+          "2 Tbsp lemon juice",
+          "1 bag mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+          "½ C dried cranberries",
+          "¼ C walnuts, chopped",
+          "¼ C unsalted sunflower seeds",
+          "⅓ C low-fat raspberry vinaigrette dressing"
+        ],
+        "steps": [
+          "Sprinkle lemon juice on the apple slices.",
+          "Mix the lettuce, cranberries, apple, walnuts, and sunflower seeds in a bowl.",
+          "Toss with raspberry vinaigrette dressing, to lightly cover the salad, and serve."
+        ]
+      },
+      "scores": {
+        "energy": 2,
+        "dexterity": 4,
+        "precision": 2,
+        "difficulty": 3,
+        "chopping": true
+      },
+      "rationale": "薄切苹果、切碎核桃后拌沙拉，操作总量低、无加热；薄切刀工使灵巧度高于精细时序要求。"
+    },
+    {
+      "recipe_id": "d924f661-18b6-5e04-afdc-5a51484fe4af",
+      "title": "Baby Spinach With Golden Raisins and Pine Nuts",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "4 Tbsp pine nuts",
+          "2 bags (10 oz each) leaf spinach, rinsed",
+          "⅔ C golden seedless raisins",
+          "⅛ tsp ground nutmeg",
+          "⅛ tsp salt"
+        ],
+        "steps": [
+          "In a medium nonstick pan over high heat, cook and stir the pine nuts until they begin to brown lightly and smell toasted, but not burnt. Set the pine nuts aside in another dish.",
+          "Return the pan to the burner over medium-high heat. Add ¼ cup water. As it begins to boil, add a small handful of the spinach. Cook and stir just until it begins to wilt. Then push it to the side of the pan, and add another ¼ cup water and handful of spinach. Continue until all the spinach has been cooked, adding the raisins with the last handful of spinach.",
+          "Sprinkle with nutmeg and salt. Cook and stir until all the spinach is wilted and the raisins are warm.",
+          "Remove from heat. Press out excess water. Place 1 cup spinach and raisins in a serving bowl. Top with pine nuts."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 6,
+        "difficulty": 5,
+        "chopping": false
+      },
+      "rationale": "高火炒松子需防焦；20 oz菠菜分多批加水翻炒，最后压出热水，属于反复热锅操作。没有切菜步骤，但有明显时机控制。"
+    },
+    {
+      "recipe_id": "62a4a807-5289-509c-a005-016346355a54",
+      "title": "Baked Fish",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "2 lb fish fillets",
+          "1 Tbsp lemon juice",
+          "¼ C fat-free or 1 percent buttermilk",
+          "2 drops hot sauce",
+          "1 tsp fresh garlic, minced",
+          "¼ tsp ground white pepper",
+          "¼ tsp salt",
+          "¼ tsp onion powder",
+          "½ C cornflakes, crumbled, or regular bread crumbs",
+          "1 Tbsp vegetable oil",
+          "1 fresh lemon, cut in wedges"
+        ],
+        "steps": [
+          "Preheat oven to 475 °F.",
+          "Drizzle lemon juice on fish. Then, pat dry.",
+          "Combine milk, hot sauce, and garlic in a mixing bowl.",
+          "Combine white pepper, salt, and onion powder with cornflakes, and spread on a plate.",
+          "Let fillets sit briefly in milk mixture. Remove a fillet, coat on both sides with seasoned crumbs, and let stand briefly until coating sticks to each side of fish. Repeat for all fillets.",
+          "Arrange fillets on a lightly oiled shallow baking dish.",
+          "Bake for 20 minutes on middle rack without turning.",
+          "Cut into 6 pieces. Serve with fresh lemon."
+        ]
+      },
+      "scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 5,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "蒜末和柠檬切块，鱼逐片浸液、裹屑并移入烤盘；重复湿滑食材操作和475°F烤箱使用需控制。"
+    },
+    {
+      "recipe_id": "4291585f-5844-53c4-af71-6697dc1e39d0",
+      "title": "Baked French Fries",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "4 large potatoes (2 lbs)",
+          "8 C ice water",
+          "1 tsp garlic powder",
+          "1 tsp onion powder",
+          "¼ tsp salt",
+          "1 tsp white pepper",
+          "¼ tsp allspice",
+          "1 tsp hot pepper flakes",
+          "1 Tbsp vegetable oil"
+        ],
+        "steps": [
+          "Scrub potatoes and cut them into long ½-inch strips. Place the strips in the ice water, cover, and chill for 1 hour or longer.",
+          "Remove potato strips and dry them thoroughly. Preheat oven to 475 °F.",
+          "Place garlic powder, onion powder, salt, white pepper, allspice, and pepper flakes in a plastic bag. Toss the potato strips in the spice mixture.",
+          "Put the potato strips in a shallow baking pan, and brush them with oil.",
+          "Cover the baking pan with aluminum foil, and bake at 475 °F for 15 minutes.",
+          "Remove the foil, and continue baking, uncovered, for an additional 15 to 20 minutes or until golden brown. Turn fries occasionally to brown on all sides."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "四个大土豆切半英寸长条、浸泡后彻底擦干，准备负担明显；高温烘烤中揭箔和翻面需控制，等待一小时不计体力。"
+    },
+    {
+      "recipe_id": "d8df7fe9-98d2-52f5-a057-0a9f67fdff04",
+      "title": "Baked Salmon Dijon",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 C fat-free sour cream",
+          "2 tsp dried dill",
+          "3 Tbsp scallions (green onions), rinsed and finely chopped",
+          "2 Tbsp Dijon mustard",
+          "2 Tbsp lemon juice",
+          "1½ lb salmon fillet, cut into 6 portions (4 oz each)",
+          "½ tsp garlic powder",
+          "½ tsp ground black pepper",
+          "Cooking spray"
+        ],
+        "steps": [
+          "Preheat oven to 400 °F.",
+          "Whisk sour cream, dill, scallions, mustard, and lemon juice in a small bowl to blend.",
+          "Lightly coat baking sheet with cooking spray.",
+          "Place salmon, skin side down, on the prepared baking sheet. Sprinkle with garlic powder and pepper, then spread with sauce.",
+          "Bake salmon fillets until each is opaque in the center and flakes easily with a fork in the thickest part, about 20 minutes (to a minimum internal temperature of 145 °F).",
+          "Serve immediately."
+        ]
+      },
+      "scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 4,
+        "difficulty": 4,
+        "chopping": true
+      },
+      "rationale": "切葱末和鱼分份后短暂搅拌酱料、抹酱烘烤；无持续搅拌，原关键词算法高估了whisk的体力。仍需判断鱼熟度。"
+    },
+    {
+      "recipe_id": "67c98f10-e4ff-5efe-a684-4159b1986bb2",
+      "title": "Baked Tilapia With Tomatoes",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "Cooking spray",
+          "4 tilapia fillets",
+          "4 medium tomatoes, peeled and chopped",
+          "2 Tbsp olive oil",
+          "1½ tsp thyme",
+          "¼ C pitted black olives, diced",
+          "¼ tsp red pepper flakes",
+          "2 cloves garlic, minced",
+          "½ C red onion, diced",
+          "1 Tbsp lime juice",
+          "Parsley and lemon wedges for garnish"
+        ],
+        "steps": [
+          "Preheat oven to 400 °F.",
+          "Spray baking dish with cooking spray.",
+          "Arrange fillets in the baking dish. The dish should be large enough so the fillets do not overlap.",
+          "Mix remaining ingredients, except parsley and lemon wedges, in a bowl.",
+          "Spoon the tomato mixture evenly over the fillets.",
+          "Bake uncovered 15 to 20 minutes or until the fish flakes easily with a fork.",
+          "Garnish with parsley and a lemon wedge, and serve."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 4,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "四个番茄削皮切碎，另有橄榄、洋葱、蒜和柠檬准备；混合覆盖鱼后单次烘烤，准备量高于烹饪时序负担。"
+    },
+    {
+      "recipe_id": "720c2c78-aa6c-5af5-aa38-3c42eb885f0b",
+      "title": "Braised Cod With Leeks",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 Tbsp butter",
+          "2 C leeks, split lengthwise, sliced thin, and rinsed well",
+          "3 medium carrots, rinsed, peeled, and cut into thin sticks",
+          "4 new (red) potatoes, rinsed and sliced into ½-inch thick circles",
+          "2 C low-sodium chicken broth",
+          "2 Tbsp fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+          "12 oz cod fillets, cut into 4 portions (3 oz each)",
+          "½ tsp salt",
+          "¼ tsp ground black pepper"
+        ],
+        "steps": [
+          "Heat butter in a large sauté pan. Add leeks and carrots, and cook gently for 3–5 minutes, stirring often, until the vegetables begin to soften.",
+          "Add potatoes, chicken broth, parsley, and salt and pepper, and bring to a boil over high heat. Reduce heat and simmer gently until the vegetables are just tender, about 10–12 minutes.",
+          "Add cod fillets, and cover with a tight-fitting lid. Continue cooking over low heat for an additional 5 minutes or until the fish is white and flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+          "Serve each cod fillet with 1½ cups broth and vegetables."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 6,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "韭葱薄切、胡萝卜细条、土豆定厚切片和鱼分份；分阶段加菜及鱼，持续关注蔬菜软度和鱼熟度。"
+    },
+    {
+      "recipe_id": "52110b38-3a5c-589a-a6c3-e82b975f9172",
+      "title": "Caribbean Pink Beans",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 lb dried pink beans",
+          "2 medium plantains, finely chopped",
+          "1 large tomato, rinsed and finely chopped",
+          "1 small red bell pepper, rinsed and finely chopped",
+          "1 medium white onion, finely chopped",
+          "1½ Tbsp garlic, minced (about 3 cloves)",
+          "1½ tsp salt"
+        ],
+        "steps": [
+          "Rinse and pick through beans for rocks and other debris (discard these). Put beans in a large pot, and add 10 cups of water. Place pot in refrigerator, and allow beans to soak overnight.",
+          "Place the soaked and drained beans in a large pot with enough water to cover them by about 1 inch. Boil gently with lid tilted until beans are soft, about 1 hour. Add more water while beans are cooking if water level drops below the top of the beans.",
+          "Add plantains, tomato, red pepper, onion, garlic, and salt. Continue cooking at low heat until plantains are soft.",
+          "Serve warm."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 4,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "一磅豆子挑拣、浸泡沥水，重锅搬运和多种蔬菜/大蕉细切；长煮期间补水，时间宽容。隔夜等待不计体力。"
+    },
+    {
+      "recipe_id": "c7abb57c-8aa9-599a-a728-825aa88e67e2",
+      "title": "Chicken and Mushroom Fricassee",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 Tbsp olive oil",
+          "1 carton (10 oz) white button mushrooms, rinsed and quartered",
+          "1 C leeks, split into quarters, then sliced into small squares and rinsed well",
+          "1 C potatoes, peeled and diced",
+          "1 C celery, rinsed and diced",
+          "1 C pearl onions, raw or frozen",
+          "3 C low-sodium chicken broth",
+          "1 lb skinless chicken legs or thighs (4 whole legs, split, or 8 thighs)",
+          "2 Tbsp each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+          "1 Tbsp lemon juice",
+          "1 Tbsp cornstarch",
+          "2 Tbsp fat-free sour cream",
+          "½ tsp salt",
+          "¼ tsp ground black pepper"
+        ],
+        "steps": [
+          "Preheat oven to 350 ºF.",
+          "Heat olive oil in a medium-sized heavy-bottom roasting or braising pan (a large sauté pan with a metal handle will work as well).",
+          "Add mushrooms to pan, and cook until golden brown, about 3–5 minutes. Add leeks, potatoes, celery, and pearl onions, and continue to cook until the vegetables become soft, about 3–5 additional minutes.",
+          "Add chicken broth to the pan, and bring to a boil. Add chicken legs to the pan, cover, and place in the heated oven for about 20 minutes or until the chicken legs are tender when pierced with a fork (to a minimum internal temperature of 165 °F).",
+          "When chicken legs are tender, remove legs from the pan, return the pan to the stovetop, and bring the liquid to a boil. Add herbs and lemon juice.",
+          "In a bowl, mix the cornstarch with the sour cream, and add to the pan. Bring back to a boil and then remove from the heat.",
+          "Season with salt and pepper, and pour 1 cup of vegetables and sauce over chicken."
+        ]
+      },
+      "scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 7,
+        "difficulty": 7,
+        "chopping": true
+      },
+      "rationale": "多种蔬菜切丁、香草切末和鸡腿处理；热炖锅从炉灶移到烤箱再移回，捞鸡并调稠酱汁，多阶段热容器操作提高要求。"
+    },
+    {
+      "recipe_id": "096132d4-35ec-50fd-ad73-83a8f04cecb4",
+      "title": "Chicken Chile Stew",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "Nonstick cooking spray",
+          "3 lb boneless, skinless chicken (breast or leg), cubed",
+          "3 stalks celery, chopped",
+          "1 medium tomato, diced",
+          "7 green chilies, roasted, peeled, seeded, and chopped",
+          "4 cloves garlic, peeled and crushed",
+          "Ground black pepper to taste"
+        ],
+        "steps": [
+          "Spray a heavy iron skillet with cooking spray, and preheat over medium heat. Brown the chicken cubes, in batches, with cooking spray as needed.",
+          "Place the meat in a 3- or 4-quart casserole (with cover), and add the remaining ingredients.",
+          "Deglaze the skillet: On high heat, add some cold water and scrape the hardened juices with a spoon or spatula to dissolve them into the water. Add the sauce to the casserole.",
+          "Add water to barely cover the ingredients. Cover the casserole, and simmer until the stew is thick and the meat is very tender, about 1½ hours.",
+          "Add black pepper to taste before serving."
+        ]
+      },
+      "scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 6,
+        "difficulty": 7,
+        "chopping": true
+      },
+      "rationale": "三磅鸡切块，七个辣椒需烤、去皮去籽切碎；分批煎鸡、转移重锅和高火脱釉，准备及热锅处理较重。90分钟焖煮不直接增加体力分。"
+    },
+    {
+      "recipe_id": "49e0c168-eab3-51b5-a841-1269ed6faf16",
+      "title": "Chicken Picadillo",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "2 tsp olive oil",
+          "1 large yellow onion, finely chopped",
+          "1 medium green bell pepper, rinsed and finely chopped",
+          "1 medium red bell pepper, rinsed and finely chopped",
+          "1½ Tbsp garlic, mashed (about 3 cloves)",
+          "12 oz boneless, skinless chicken breast, cut into thin strips",
+          "⅓ C no-salt-added tomato sauce",
+          "⅓ C low-sodium chicken broth",
+          "⅓ C lemon juice",
+          "¼ tsp ground cumin",
+          "2 bay leaves",
+          "⅓ C water",
+          "¼ C golden seedless raisins",
+          "For garnish: 1 Tbsp fresh cilantro, rinsed, dried, and chopped (or substitute 1 tsp dried coriander)",
+          "1 Tbsp capers, drained",
+          "2 Tbsp green olives, chopped"
+        ],
+        "steps": [
+          "Heat olive oil in a large sauté pan over medium heat. Add the onion, bell peppers, and garlic, and sauté until vegetables are soft, about 5 minutes.",
+          "Add the chicken, and stir fry for another 5–10 minutes until chicken is no longer pink inside.",
+          "Add the tomato sauce, chicken broth, lemon juice, cumin, bay leaves, water, and raisins to the vegetables and chicken.",
+          "Cover the pan, and reduce the heat. Simmer for 10 minutes.",
+          "Remove the bay leaves, and garnish with fresh cilantro, capers, and green olives, and serve."
+        ]
+      },
+      "scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 5,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "洋葱、双色椒细切，鸡肉切细条，蒜捣碎及香草/橄榄处理；翻炒后加多种调料焖煮并捞月桂叶，准备密集。"
+    },
+    {
+      "recipe_id": "40580193-5966-5e93-a928-cda7947620b6",
+      "title": "Chicken Salad",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "3¼ C boneless, skinless chicken breast",
+          "¼ C chopped celery",
+          "1 Tbsp lemon juice",
+          "½ tsp onion powder",
+          "⅛ tsp salt",
+          "3 Tbsp reduced-fat mayonnaise"
+        ],
+        "steps": [
+          "Bake chicken, cut into cubes, and refrigerate.",
+          "In a large bowl, combine the rest of the ingredients. Add chilled chicken, and mix well."
+        ]
+      },
+      "scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 4,
+        "difficulty": 4,
+        "chopping": true
+      },
+      "rationale": "第一步明确要求烤鸡、切块、冷藏，不能当作直接使用熟鸡的两步冷拌菜；芹菜需切碎。原文烤制细节简略，评分不是烤鸡安全操作指南。"
+    },
+    {
+      "recipe_id": "f9ed60a2-b56f-5b84-aac4-8952e371961b",
+      "title": "Cold Fusilli Pasta with Summer Vegetables",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "8 oz whole-wheat fusilli (spiral) pasta",
+          "2 C cherry tomatoes, rinsed and halved",
+          "1 large green bell pepper, rinsed and sliced in pieces ¼ inch wide by 2 inches long",
+          "½ C red onion, thinly sliced",
+          "1 medium zucchini, rinsed and shredded finely or sliced into small chunks (about 1 C)",
+          "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips (or 1 tsp dried)",
+          "¼ tsp salt",
+          "⅛ tsp ground black pepper",
+          "1 Tbsp extra virgin olive oil",
+          "2 Tbsp balsamic vinegar",
+          "½ C shredded parmesan cheese"
+        ],
+        "steps": [
+          "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+          "Add pasta, and cook according to package directions for the shortest recommended time, about 8–9 minutes. Drain. Rinse pasta under cold running water to cool, about 3 minutes.",
+          "Place all the vegetables and beans in a large salad serving bowl. Season with basil, salt, and pepper.",
+          "Add the cooled pasta.",
+          "Combine olive oil and vinegar in a small bowl. Mix until completely blended. Pour over vegetables and pasta. Mix gently until well coated.",
+          "Divide into four equal portions. Top each with 2 tablespoons shredded parmesan cheese."
+        ]
+      },
+      "scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 5,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "三夸脱沸水煮面后沥洗，另有薄切椒、洋葱、刨/切西葫芦及奶酪准备；热锅沥水和多种刀工增加体力与灵巧度。"
+    },
+    {
+      "recipe_id": "e99b76a4-880b-5e14-af7a-ad65bfbedc88",
+      "title": "Couscous With Carrots, Walnuts, and Raisins",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 C couscous (try whole-wheat couscous)",
+          "1 tsp olive oil",
+          "2 Tbsp walnuts, coarsely chopped",
+          "¼ tsp salt",
+          "⅛ tsp black pepper",
+          "½ tsp pumpkin pie spice or cinnamon",
+          "1⅓ C water",
+          "2 Tbsp raisins",
+          "½ C carrots, rinsed, peeled, and shredded or thinly sliced; cut in half"
+        ],
+        "steps": [
+          "In a 4-quart saucepan over medium heat, cook and stir couscous, olive oil, walnuts, salt, pepper, and spice just until couscous begins to brown.",
+          "Slowly add water, then raisins and carrots. Cover. Bring to a boil over high heat.",
+          "Remove from the heat, and let stand for 10 minutes.",
+          "Fluff with a fork. Serve immediately."
+        ]
+      },
+      "scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 4,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "核桃切碎、胡萝卜削皮刨丝或薄切；烘炒粗麦粉后缓慢加水，煮沸离火焖放。刀工较高但多为单锅顺序操作。"
+    },
+    {
+      "recipe_id": "40e0a4bb-cf4f-59b1-abc8-68994d099847",
+      "title": "Creamy Squash Soup With Shredded Apples",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "2 boxes (16 oz each) frozen pureed winter (butternut) squash",
+          "2 medium apples (try Golden Delicious or Gala)",
+          "1 Tbsp olive oil",
+          "½ tsp pumpkin pie spice",
+          "2 cans (12 oz each) fat-free evaporated milk",
+          "¼ tsp salt",
+          "⅛ tsp ground black pepper"
+        ],
+        "steps": [
+          "Place the frozen squash in a microwave-safe dish. Cover loosely. Defrost in the microwave on medium power for 5–10 minutes, until mostly thawed.",
+          "Meanwhile, peel then shred the apples using a grater or food processor, or peel and finely chop apples into thin strips. Set aside ¼ cup.",
+          "Warm oil in a 4-quart saucepan over medium heat. Add all but ¼ cup of the apples. Cook and stir until apples soften, about 5 minutes.",
+          "Stir in thawed squash and pumpkin pie spice.",
+          "Add the evaporated milk about ½ cup at a time, stirring after each addition.",
+          "Season with salt and pepper.",
+          "Cook and stir over high heat just until soup is about to boil.",
+          "Ladle into individual soup bowls. Top each with a tablespoon of the unused apples. Sprinkle with additional pumpkin pie spice, if desired."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 6,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "苹果削皮刨丝或切细条，微波解冻与备料并行；奶分次加入持续搅拌并在将沸时停火。冷冻南瓜泥不额外假定手工处理整南瓜。"
+    },
+    {
+      "recipe_id": "ef41270e-72f8-5796-aa82-b5ffe0bd1bf3",
+      "title": "Flavorful Green Beans",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "2 lb fresh green beans",
+          "½ C cold water",
+          "Nonstick cooking spray",
+          "⅓ C chopped onions",
+          "4 cloves garlic, chopped",
+          "½ tsp ground black pepper",
+          "½ tsp dried basil",
+          "½ tsp dried oregano"
+        ],
+        "steps": [
+          "Rinse green beans and snap off tips.",
+          "Place green beans in a large pot and add ½ cup of cold water.",
+          "Cook green beans on stovetop over medium heat for 10 minutes.",
+          "Spray a sauté pan with cooking spray, and sauté the chopped onions and garlic for 5 minutes, or until they are tender and very lightly browned.",
+          "Add onions, garlic, and black pepper to green beans. Spray the cooking spray over mixture, and cook on medium heat for another 20 minutes or until green beans are tender, but not soft. Stir occasionally.",
+          "Sprinkle dried basil and oregano over green beans. Mix and serve."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 4,
+        "difficulty": 5,
+        "chopping": true
+      },
+      "rationale": "两磅豆角清洗逐条掐尖，葱蒜切碎，使用煮锅与炒锅；反复准备及容器转移增加体力，偶尔搅拌且熟度窗口较宽。"
+    },
+    {
+      "recipe_id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca",
+      "title": "Fresh Lumpia (Lumpiang Sariwa)",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 Tbsp olive oil",
+          "½ C ground chicken breast or lean pork",
+          "½ C shrimp, peeled and deveined",
+          "2 cloves garlic, chopped",
+          "½ C cabbage, julienned",
+          "½ C green beans, julienned",
+          "½ C carrots, julienned",
+          "¼ C celery, julienned",
+          "¼ C jicama, julienned",
+          "½ C low-sodium chicken broth",
+          "¼ tsp salt",
+          "¼ tsp black pepper",
+          "1 C broth from preparing the filling",
+          "1 Tbsp lite soy sauce",
+          "1 Tbsp brown sugar",
+          "3 cloves garlic, minced",
+          "1 tsp cornstarch",
+          "2 Tbsp cold water",
+          "8 Vietnamese spring-roll wrappers or lumpia wrappers",
+          "8 pieces red leaf lettuce",
+          "⅓ C dry roasted peanuts, chopped"
+        ],
+        "steps": [
+          "Prepare the filling: Heat oil in a sauté pan, and sauté the ground meat with the shrimp and garlic.",
+          "Add the vegetables (cabbage, green beans, carrots, celery, and jicama), and sauté until slightly crisp.",
+          "Add the chicken broth, and continue until vegetables are cooked. Season with salt and black pepper.",
+          "Remove from heat and use a colander to strain; save the broth for use in preparing the lumpia sauce (steps below). Let meat and vegetable mixture cool to room temperature.",
+          "Meanwhile, prepare the sauce: Mix 1 cup of the broth strained from the cooked filling, soy sauce, brown sugar, and garlic together in a saucepan, and bring to a boil.",
+          "In a small bowl, mix the cornstarch in 2 tablespoons of cold water. Slowly add the cornstarch mixture to the broth in the saucepan. Stir over medium heat until sauce thickens.",
+          "To assemble the spring rolls: Soak one spring roll wrapper in warm water until soft and transparent. Dry immediately with a paper towel.",
+          "Place the wrapper on a plate, and lay a piece of lettuce on the wrapper. Put 2 tablespoons of the meat and vegetable mixture on the wrapper.",
+          "Fold bottom of wrapper over filling; wrap one side over filling and roll to the other side (to seal in the filling).",
+          "Repeat with remaining wrappers and filling.",
+          "Serve with lumpia sauce on top. Sprinkle with chopped peanuts."
+        ]
+      },
+      "scores": {
+        "energy": 8,
+        "dexterity": 9,
+        "precision": 8,
+        "difficulty": 9,
+        "chopping": true
+      },
+      "rationale": "五种蔬菜切细丝、虾去壳去肠、蒜处理；炒馅沥汤留汁再调稠酱，薄皮浸软立即擦干并重复包卷，细手工与多阶段协调最高。"
+    },
+    {
+      "recipe_id": "5657bb06-5106-546a-ae73-14902396d686",
+      "title": "Garden Potato Salad",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "3 lb potatoes (about 6 large), boiled in jackets, peeled and cut into ½-inch cubes",
+          "1 C chopped celery",
+          "½ C sliced green onion",
+          "2 Tbsp chopped parsley",
+          "1 C low-fat (1 percent) cottage cheese",
+          "¾ C low-fat (1 percent) milk",
+          "3 Tbsp lemon juice",
+          "2 Tbsp cider vinegar",
+          "½ tsp celery seed",
+          "½ tsp dill weed",
+          "½ tsp dry mustard",
+          "½ tsp white pepper"
+        ],
+        "steps": [
+          "In a large bowl, place potatoes, celery, green onion, and parsley.",
+          "Meanwhile, in a blender or food processor, blend cottage cheese, milk, lemon juice, vinegar, celery seed, dill weed, dry mustard, and white pepper until smooth. Chill for 1 hour.",
+          "Pour chilled cottage cheese mixture over vegetables; mix well.",
+          "Chill for at least 30 minutes before serving."
+        ]
+      },
+      "scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 4,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "食材栏明确三磅土豆煮熟、去皮、切半英寸块，还需处理芹菜葱和香草；搬锅沥水及搅拌机操作不可忽略。冷藏等待不计体力。"
+    },
+    {
+      "recipe_id": "4adcf311-05cb-5554-a24c-e8bb3618add4",
+      "title": "Grapesicles",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "48 individual green seedless grapes, rinsed",
+          "48 individual red seedless grapes, rinsed",
+          "6-inch wooden skewers"
+        ],
+        "steps": [
+          "Thread six grapes, alternating grape colors, onto each wooden skewer.",
+          "Place skewers into the freezer for 30 minutes, or until frozen.",
+          "Serve immediately."
+        ]
+      },
+      "scores": {
+        "energy": 3,
+        "dexterity": 6,
+        "precision": 3,
+        "difficulty": 5,
+        "chopping": false
+      },
+      "rationale": "96颗葡萄清洗后逐颗穿在尖木签上，重复精确对位使灵巧度明显高于体力；交替颜色和冷冻安排控制较简单，无切菜要求。"
+    },
+    {
+      "recipe_id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "title": "Grilled Tuna With Chickpea and Spinach Salad",
+      "version": "project-semantic-v1",
+      "reviewed_at": "2026-11-12",
+      "reviewer": "Codex (AI-assisted content review)",
+      "status": "adopted_project_estimate",
+      "independent_human_validation": false,
+      "source_snapshot": {
+        "ingredients": [
+          "1 Tbsp olive or canola oil",
+          "1 Tbsp garlic, minced (about 2–3 cloves)",
+          "2 Tbsp lemon juice",
+          "1 Tbsp oregano, minced (or 1 tsp dried)",
+          "12 oz tuna steak, cut into 4 portions (3 oz each)",
+          "For salad: ½ can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+          "½ bag (10 oz) leaf spinach, rinsed and dried",
+          "1 medium tomato, rinsed and cut into wedges",
+          "⅛ tsp salt",
+          "⅛ tsp ground black pepper"
+        ],
+        "steps": [
+          "Preheat grill pan or oven broiler (with the rack 3 inches from heat source) on high temperature.",
+          "Combine oil, garlic, lemon juice, and oregano, and brush over tuna steaks. Marinate for 5–10 minutes.",
+          "Meanwhile, combine all salad ingredients. (Salad can be made up to 2 hours in advance and refrigerated.)",
+          "Grill or broil tuna on high heat for 3–4 minutes on each side until the flesh is opaque and separates easily with a fork (to a minimum internal temperature of 145 °F).",
+          "Serve one tuna steak over 1 cup of mixed salad."
+        ]
+      },
+      "scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 7,
+        "difficulty": 6,
+        "chopping": true
+      },
+      "rationale": "鱼分份、蒜与香草切末、番茄切瓣和鹰嘴豆沥洗；高温烤架/近热源烤炉，每面3–4分钟翻鱼，同时备沙拉，时机控制较高。"
+    }
+  ]
+}

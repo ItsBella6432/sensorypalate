@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "selection_version": "1.0.0",
+  "purpose": "User-confirmed local project variants, not source corrections, validated scores, or database approvals.",
+  "items": [
+    {
+      "id": "c7abb57c-8aa9-599a-a728-825aa88e67e2:9",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee",
+      "original_text": "2 Tbsp each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+      "status": "user_confirmed",
+      "confirmed_on": "2026-10-21",
+      "confirmation_basis": "Project owner accepted the proposed fresh-herb variant in this conversation.",
+      "rationale": "Choose the source's example pair explicitly; each fresh herb receives 2 tbsp. This is a project choice, not the only source-permitted combination.",
+      "eligible_for_app": false,
+      "combination": "all_required",
+      "components": [
+        {
+          "canonical_id": "parsley",
+          "quantity": 2,
+          "unit": "tbsp",
+          "ingredient_forms": ["fresh"],
+          "preparation": ["rinsed", "dried", "minced"]
+        },
+        {
+          "canonical_id": "chives",
+          "quantity": 2,
+          "unit": "tbsp",
+          "ingredient_forms": ["fresh"],
+          "preparation": ["rinsed", "dried", "minced"]
+        }
+      ],
+      "disabled_alternatives": ["2 tsp dried"],
+      "remaining_source_ambiguity": "Open herb selection and scope of dried alternative are not resolved as general source facts."
+    },
+    {
+      "id": "49e0c168-eab3-51b5-a841-1269ed6faf16:14",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-picadillo",
+      "original_text": "For garnish: 1 Tbsp fresh cilantro, rinsed, dried, and chopped (or substitute 1 tsp dried coriander)",
+      "status": "user_confirmed",
+      "confirmed_on": "2026-10-21",
+      "confirmation_basis": "Project owner accepted the proposed fresh-cilantro variant in this conversation.",
+      "rationale": "Use the explicit fresh primary option, also named in direction 5; do not guess the plant part or processing of dried coriander.",
+      "eligible_for_app": false,
+      "combination": "all_required",
+      "components": [
+        {
+          "canonical_id": "cilantro",
+          "quantity": 1,
+          "unit": "tbsp",
+          "ingredient_forms": ["fresh"],
+          "preparation": ["rinsed", "dried", "chopped"],
+          "purpose": "garnish"
+        }
+      ],
+      "disabled_alternatives": ["1 tsp dried coriander"],
+      "remaining_source_ambiguity": "The plant part and form of the dried alternative remain unspecified."
+    }
+  ]
+}

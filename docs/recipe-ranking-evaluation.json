@@ -1,0 +1,56 @@
+{
+  "dataset": "25 NHLBI first-path demo variants",
+  "rubricVersion": "1.0.0",
+  "evaluation": "Offline candidate-score sensitivity study, not human validation or live recommendations",
+  "total": 25,
+  "completeScores": 21,
+  "evaluatedProfiles": 1000,
+  "distinctOrderedResults": 240,
+  "monotonicityViolations": 0,
+  "profiles": [
+    {
+      "name": "Low capacity",
+      "eligible": 2,
+      "top": [
+        "Alaska Salmon Salad",
+        "Autumn Salad"
+      ]
+    },
+    {
+      "name": "Medium capacity",
+      "eligible": 8,
+      "top": [
+        "Alaska Salmon Salad",
+        "Autumn Salad",
+        "Flavorful Green Beans"
+      ]
+    },
+    {
+      "name": "High capacity",
+      "eligible": 21,
+      "top": [
+        "Alaska Salmon Salad",
+        "Autumn Salad",
+        "Flavorful Green Beans"
+      ]
+    },
+    {
+      "name": "Limited dexterity",
+      "eligible": 5,
+      "top": [
+        "Alaska Salmon Salad",
+        "Autumn Salad",
+        "Creamy Squash Soup With Shredded Apples"
+      ]
+    },
+    {
+      "name": "Limited energy",
+      "eligible": 11,
+      "top": [
+        "Alaska Salmon Salad",
+        "Autumn Salad",
+        "Garden Potato Salad"
+      ]
+    }
+  ]
+}
