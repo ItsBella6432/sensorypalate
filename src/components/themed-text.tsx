@@ -1,5 +1,12 @@
-import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  type TextProps,
+  type TextStyle,
+} from 'react-native';
 
+import { useAccessibility } from '@/accessibility/accessibility-context';
 import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -24,25 +31,38 @@ export function ThemedText({
   ...rest
 }: ThemedTextProps) {
   const theme = useTheme();
+  const { fontScale, highContrast } = useAccessibility();
 
-  return (
-    <Text
-      style={[
-        { color: theme[themeColor ?? 'text'] },
-        type === 'default' && styles.default,
-        type === 'title' && styles.title,
-        type === 'small' && styles.small,
-        type === 'smallBold' && styles.smallBold,
-        type === 'subtitle' && styles.subtitle,
-        type === 'cardTitle' && styles.cardTitle,
-        type === 'link' && styles.link,
-        type === 'linkPrimary' && styles.linkPrimary,
-        type === 'code' && styles.code,
-        style,
-      ]}
-      {...rest}
-    />
-  );
+  const flat = StyleSheet.flatten([
+    { color: theme[themeColor ?? 'text'] },
+    type === 'default' && styles.default,
+    type === 'title' && styles.title,
+    type === 'small' && styles.small,
+    type === 'smallBold' && styles.smallBold,
+    type === 'subtitle' && styles.subtitle,
+    type === 'cardTitle' && styles.cardTitle,
+    type === 'link' && styles.link,
+    type === 'linkPrimary' && styles.linkPrimary,
+    type === 'code' && styles.code,
+    style,
+  ]);
+
+  const scaled: TextStyle = {
+    ...flat,
+    ...(typeof flat.fontSize === 'number' && {
+      fontSize: flat.fontSize * fontScale,
+    }),
+    //...(typeof flat.lineHeight === 'number' && {
+    //  lineHeight: flat.lineHeight * fontScale,
+    // }),
+    ...(highContrast &&
+      type === 'linkPrimary' && {
+        color: theme.text,
+        textDecorationLine: 'underline' as const,
+      }),
+  };
+
+  return <Text style={scaled} {...rest} />;
 }
 
 const styles = StyleSheet.create({
