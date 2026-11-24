@@ -33,7 +33,13 @@
           "imageWidth": 76
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#1877F2"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

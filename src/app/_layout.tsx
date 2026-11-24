@@ -9,6 +9,7 @@ import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider } from '@/components/supabase/auth-context';
+import { CookingProvider } from '@/cooking/cooking-context';
 import { PreferencesProvider } from '@/preferences/preferences-context';
 
 SplashScreen.preventAutoHideAsync();
@@ -20,15 +21,17 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AuthProvider>
         <PreferencesProvider>
-          <AnimatedSplashOverlay />
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="ProfileScreen" />
-            <Stack.Screen name="PreferencesScreen" />
-            <Stack.Screen name="VirtualFridge" />
-            <Stack.Screen name="RecipeGenerator" />
-            <Stack.Screen name="Recipe/[recipeID]" />
-          </Stack>
+          <CookingProvider>
+            <AnimatedSplashOverlay />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="ProfileScreen" />
+              <Stack.Screen name="PreferencesScreen" />
+              <Stack.Screen name="VirtualFridge" />
+              <Stack.Screen name="RecipeGenerator" />
+              <Stack.Screen name="Recipe/[recipeID]" />
+            </Stack>
+          </CookingProvider>
         </PreferencesProvider>
       </AuthProvider>
     </ThemeProvider>

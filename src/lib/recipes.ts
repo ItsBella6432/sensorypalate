@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { parseIngredientAmount } from './ingredient-format.ts';
 
 type RecipeClient = Pick<SupabaseClient, 'from' | 'rpc'>;
 
@@ -17,6 +18,7 @@ export type RecipeRow = {
   dexterity: number | null;
   precision: number | null;
   chopping: boolean | null;
+  allergy_free: boolean | null;
 };
 
 // Database-facing display model, not the future reviewed recommendation model.
@@ -33,8 +35,11 @@ export type StoredRecipe = {
   dexterity: number | null;
   precision: number | null;
   chopping: boolean | null;
+  allergy_free: boolean | null;
 };
 
+const func_columns =
+  'id,title,overview,ingredients,steps,prep_hours,prep_minutes,cook_hours,cook_minutes,difficulty,energy,dexterity,precision,chopping,allergy_free';
 const columns =
   'id,title,overview,ingredients,steps,prep_hours,prep_minutes,cook_hours,cook_minutes,difficulty,energy,dexterity,precision,chopping';
 const uuid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
@@ -44,7 +49,9 @@ export function toRecipe(row: RecipeRow): StoredRecipe {
     id: row.id,
     title: row.title?.trim() || 'Untitled recipe',
     overview: row.overview ?? '',
-    ingredients: row.ingredients ?? [],
+    ingredients: (row.ingredients ?? []).map(
+      (line) => parseIngredientAmount(line).displayText
+    ),
     steps: row.steps ?? [],
     prepMinutes:
       row.prep_hours === null || row.prep_minutes === null
@@ -59,6 +66,7 @@ export function toRecipe(row: RecipeRow): StoredRecipe {
     dexterity: row.dexterity,
     precision: row.precision,
     chopping: row.chopping,
+    allergy_free: row.allergy_free ?? null,
   };
 }
 
@@ -74,12 +82,15 @@ export async function fetchRecipes(
       mode === 'all'
         ? client.from('recipes')
         : client.rpc('get_recipes', {}, { get: true });
+    const cols = mode === 'all' ? columns : func_columns;
     const query = source
-      .select(columns)
+      .select(cols)
       .order('title')
       .order('id')
       .range(offset, offset + pageSize - 1);
-    const { data, error } = await (signal ? query.abortSignal(signal) : query);
+    const { data, error } = await (
+      signal ? query.abortSignal(signal) : query
+    ).overrideTypes<RecipeRow[], { merge: false }>();
     if (error)
       throw new Error(
         'Unable to load recipes. Check your connection and try again.'

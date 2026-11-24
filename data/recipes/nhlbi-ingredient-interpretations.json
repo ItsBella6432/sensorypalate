@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "interpretation_version": "1.0.0",
+  "confirmed_on": "2026-10-21",
+  "purpose": "Source-bound interpretations and user-confirmed first-option demo policy. Not allergen clearance, validated scores, or database approval.",
+  "eligible_for_app": false,
+  "items": [
+    {
+      "id": "91381131-8329-5fcd-a079-122aa64440a4:8",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/20-minute-chicken-creole",
+      "original_text": "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "basil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp fresh basil, rinsed, dried, and chopped",
+          "ingredient_forms": [
+            "fresh"
+          ]
+        },
+        {
+          "canonical_id": "dried-basil",
+          "quantity": 1,
+          "unit": "tsp",
+          "demo_text": "1 tsp dried basil",
+          "ingredient_forms": [
+            "dried"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "91381131-8329-5fcd-a079-122aa64440a4:9",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/20-minute-chicken-creole",
+      "original_text": "1 Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "parsley",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp fresh parsley, rinsed, dried, and chopped",
+          "ingredient_forms": [
+            "fresh"
+          ]
+        },
+        {
+          "canonical_id": "dried-parsley",
+          "quantity": 1,
+          "unit": "tsp",
+          "demo_text": "1 tsp dried parsley",
+          "ingredient_forms": [
+            "dried"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76:2",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asian-style-steamed-salmon",
+      "original_text": "½ C shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "shiitake-mushroom-cap",
+          "quantity": 0.5,
+          "unit": "cup",
+          "demo_text": "½ C shiitake mushroom caps, rinsed and sliced"
+        },
+        {
+          "canonical_id": "dried-shiitake",
+          "quantity": null,
+          "unit": null,
+          "demo_text": "Dried shiitake mushrooms; amount and rehydration not specified",
+          "ingredient_forms": [
+            "dried"
+          ],
+          "limitations": [
+            "quantity_and_rehydration_unspecified"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76:3",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/asian-style-steamed-salmon",
+      "original_text": "2 Tbsp fresh ginger, minced (or 2 tsp ground)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "fresh-ginger",
+          "quantity": 2,
+          "unit": "tbsp",
+          "demo_text": "2 Tbsp fresh ginger, minced",
+          "ingredient_forms": [
+            "fresh"
+          ]
+        },
+        {
+          "canonical_id": "ground-ginger",
+          "quantity": 2,
+          "unit": "tsp",
+          "demo_text": "2 tsp ground ginger",
+          "ingredient_forms": [
+            "ground"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "7bbebba5-440f-5526-a06f-44f9d621ade6:3",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/autumn-salad",
+      "original_text": "1 bag mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "mixed-lettuce-greens",
+          "quantity": 1,
+          "unit": "bag",
+          "demo_text": "1 bag mixed lettuce greens (about 5 C), rinsed",
+          "approximate_volume": {
+            "quantity": 5,
+            "unit": "cup"
+          }
+        },
+        {
+          "canonical_id": null,
+          "quantity": null,
+          "unit": null,
+          "demo_text": "Your favorite lettuce, rinsed",
+          "limitations": [
+            "open_ended_identity_and_amount"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "62a4a807-5289-509c-a005-016346355a54:3",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-fish",
+      "original_text": "¼ C fat-free or 1 percent buttermilk",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "fat-free-buttermilk",
+          "quantity": 0.25,
+          "unit": "cup",
+          "demo_text": "¼ C fat-free buttermilk"
+        },
+        {
+          "canonical_id": "one-percent-buttermilk",
+          "quantity": 0.25,
+          "unit": "cup",
+          "demo_text": "¼ C 1 percent buttermilk"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "62a4a807-5289-509c-a005-016346355a54:9",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-fish",
+      "original_text": "½ C cornflakes, crumbled, or regular bread crumbs",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "cornflakes",
+          "quantity": 0.5,
+          "unit": "cup",
+          "demo_text": "½ C cornflakes, crumbled"
+        },
+        {
+          "canonical_id": "bread-crumb",
+          "quantity": 0.5,
+          "unit": "cup",
+          "demo_text": "½ C regular bread crumbs"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "67c98f10-e4ff-5efe-a684-4159b1986bb2:11",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/baked-tilapia-tomatoes",
+      "original_text": "Parsley and lemon wedges for garnish",
+      "type": "compound",
+      "combination": "all_required",
+      "components": [
+        {
+          "canonical_id": "parsley",
+          "quantity": null,
+          "unit": null,
+          "demo_text": "Parsley for garnish",
+          "purpose": "garnish"
+        },
+        {
+          "canonical_id": "lemon",
+          "quantity": null,
+          "unit": null,
+          "demo_text": "Lemon wedges for garnish",
+          "purpose": "garnish",
+          "form": "wedges"
+        }
+      ],
+      "limitations": [
+        "both_quantities_unspecified"
+      ]
+    },
+    {
+      "id": "720c2c78-aa6c-5af5-aa38-3c42eb885f0b:6",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/braised-cod-leeks",
+      "original_text": "2 Tbsp fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "parsley",
+          "quantity": 2,
+          "unit": "tbsp",
+          "demo_text": "2 Tbsp fresh parsley, rinsed, dried, and chopped",
+          "ingredient_forms": [
+            "fresh"
+          ]
+        },
+        {
+          "canonical_id": "dried-parsley",
+          "quantity": 2,
+          "unit": "tsp",
+          "demo_text": "2 tsp dried parsley",
+          "ingredient_forms": [
+            "dried"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "c7abb57c-8aa9-599a-a728-825aa88e67e2:6",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee",
+      "original_text": "1 C pearl onions, raw or frozen",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "pearl-onion",
+          "quantity": 1,
+          "unit": "cup",
+          "demo_text": "1 C pearl onions, raw",
+          "ingredient_forms": [
+            "raw"
+          ]
+        },
+        {
+          "canonical_id": "frozen-pearl-onion",
+          "quantity": 1,
+          "unit": "cup",
+          "demo_text": "1 C pearl onions, frozen",
+          "ingredient_forms": [
+            "frozen"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "c7abb57c-8aa9-599a-a728-825aa88e67e2:8",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-and-mushroom-fricassee",
+      "original_text": "1 lb skinless chicken legs or thighs (4 whole legs, split, or 8 thighs)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "skinless-chicken-leg",
+          "quantity": 1,
+          "unit": "lb",
+          "demo_text": "1 lb skinless chicken legs (4 whole legs, split)",
+          "count_note": "4 whole legs, split; not a universal weight conversion"
+        },
+        {
+          "canonical_id": "skinless-chicken-thigh",
+          "quantity": 1,
+          "unit": "lb",
+          "demo_text": "1 lb skinless chicken thighs (8 thighs)",
+          "count_note": "8 thighs; not a universal weight conversion"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "096132d4-35ec-50fd-ad73-83a8f04cecb4:2",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/chicken-chile-stew",
+      "original_text": "3 lb boneless, skinless chicken (breast or leg), cubed",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "boneless-skinless-chicken-breast",
+          "quantity": 3,
+          "unit": "lb",
+          "demo_text": "3 lb boneless, skinless chicken breast, cubed"
+        },
+        {
+          "canonical_id": "boneless-skinless-chicken-leg",
+          "quantity": 3,
+          "unit": "lb",
+          "demo_text": "3 lb boneless, skinless chicken leg, cubed"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "f9ed60a2-b56f-5b84-aac4-8952e371961b:5",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/cold-fusilli-pasta-summer",
+      "original_text": "1 medium zucchini, rinsed and shredded finely or sliced into small chunks (about 1 C)",
+      "type": "identity",
+      "component": {
+        "canonical_id": "zucchini",
+        "quantity": 1,
+        "unit": null,
+        "demo_text": "1 medium zucchini, rinsed and shredded finely (about 1 C)",
+        "size": "medium",
+        "approximate_volume": {
+          "quantity": 1,
+          "unit": "cup"
+        }
+      },
+      "preparation_options": [
+        "shredded finely",
+        "sliced into small chunks"
+      ],
+      "demo_preparation_option": 0
+    },
+    {
+      "id": "f9ed60a2-b56f-5b84-aac4-8952e371961b:6",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/cold-fusilli-pasta-summer",
+      "original_text": "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+      "type": "identity",
+      "component": {
+        "canonical_id": "low-sodium-chickpea",
+        "quantity": 1,
+        "unit": "can",
+        "demo_text": "1 can (15½ oz) low-sodium chickpeas, drained and rinsed",
+        "ingredient_forms": [
+          "canned"
+        ],
+        "package_size": {
+          "quantity": 15.5,
+          "unit": "oz",
+          "per_package": false
+        },
+        "drained_weight": null
+      },
+      "synonyms": [
+        "chickpeas",
+        "garbanzo beans"
+      ]
+    },
+    {
+      "id": "f9ed60a2-b56f-5b84-aac4-8952e371961b:7",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/cold-fusilli-pasta-summer",
+      "original_text": "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips (or 1 tsp dried)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "basil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips",
+          "ingredient_forms": [
+            "fresh"
+          ]
+        },
+        {
+          "canonical_id": "dried-basil",
+          "quantity": 1,
+          "unit": "tsp",
+          "demo_text": "1 tsp dried basil",
+          "ingredient_forms": [
+            "dried"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "e99b76a4-880b-5e14-af7a-ad65bfbedc88:6",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/couscous-carrots-walnuts-and",
+      "original_text": "½ tsp pumpkin pie spice or cinnamon",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "pumpkin-pie-spice",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "demo_text": "½ tsp pumpkin pie spice"
+        },
+        {
+          "canonical_id": "cinnamon",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "demo_text": "½ tsp cinnamon"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "e99b76a4-880b-5e14-af7a-ad65bfbedc88:9",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/couscous-carrots-walnuts-and",
+      "original_text": "½ C carrots, rinsed, peeled, and shredded or thinly sliced; cut in half",
+      "type": "identity",
+      "component": {
+        "canonical_id": "carrot",
+        "quantity": 0.5,
+        "unit": "cup",
+        "demo_text": "½ C carrots, rinsed, peeled, and shredded"
+      },
+      "preparation_options": [
+        "shredded",
+        "thinly sliced"
+      ],
+      "demo_preparation_option": 0,
+      "unresolved_preparation": "cut in half has unclear attachment; not silently assigned to either branch",
+      "limitations": [
+        "preparation_scope_requires_confirmation"
+      ]
+    },
+    {
+      "id": "40e0a4bb-cf4f-59b1-abc8-68994d099847:2",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/creamy-squash-soup-shredded-apples",
+      "original_text": "2 medium apples (try Golden Delicious or Gala)",
+      "type": "identity",
+      "component": {
+        "canonical_id": "apple",
+        "quantity": 2,
+        "unit": null,
+        "demo_text": "2 medium apples",
+        "size": "medium"
+      },
+      "variety_suggestions": [
+        "Golden Delicious",
+        "Gala"
+      ]
+    },
+    {
+      "id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca:2",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/fresh-lumpia-lumpiang-sariwa",
+      "original_text": "½ C ground chicken breast or lean pork",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "ground-chicken-breast",
+          "quantity": 0.5,
+          "unit": "cup",
+          "demo_text": "½ C ground chicken breast",
+          "ingredient_forms": [
+            "ground"
+          ]
+        },
+        {
+          "canonical_id": "lean-pork",
+          "quantity": 0.5,
+          "unit": "cup",
+          "demo_text": "½ C lean pork",
+          "limitations": [
+            "ground_form_suggested_by_step_1_not_explicit_in_ingredient"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca:13",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/fresh-lumpia-lumpiang-sariwa",
+      "original_text": "1 C broth from preparing the filling",
+      "type": "derived",
+      "component": {
+        "canonical_id": "lumpia-filling-broth",
+        "quantity": 1,
+        "unit": "cup",
+        "demo_text": "1 C broth reserved from preparing the filling"
+      },
+      "purchase_required": false,
+      "produced_by_step": 4,
+      "used_by_step": 5,
+      "source_section": "filling",
+      "target_section": "lumpia sauce",
+      "limitations": [
+        "inherits_filling_composition_not_independent_stock"
+      ]
+    },
+    {
+      "id": "d88b1068-3fe9-5590-ad4c-ff38eb18b3ca:19",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/fresh-lumpia-lumpiang-sariwa",
+      "original_text": "8 Vietnamese spring-roll wrappers or lumpia wrappers",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "vietnamese-spring-roll-wrapper",
+          "quantity": 8,
+          "unit": null,
+          "demo_text": "8 Vietnamese spring-roll wrappers",
+          "limitations": [
+            "product_composition_unspecified"
+          ]
+        },
+        {
+          "canonical_id": "lumpia-wrapper",
+          "quantity": 8,
+          "unit": null,
+          "demo_text": "8 lumpia wrappers",
+          "limitations": [
+            "product_composition_unspecified"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "15721932-8705-5b44-aed1-fbb197147b22:1",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grilled-tuna-chickpea-and-spinach",
+      "original_text": "1 Tbsp olive or canola oil",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "olive-oil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp olive oil"
+        },
+        {
+          "canonical_id": "canola-oil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp canola oil"
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "15721932-8705-5b44-aed1-fbb197147b22:4",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grilled-tuna-chickpea-and-spinach",
+      "original_text": "1 Tbsp oregano, minced (or 1 tsp dried)",
+      "type": "choice",
+      "options": [
+        {
+          "canonical_id": "oregano",
+          "quantity": 1,
+          "unit": "tbsp",
+          "demo_text": "1 Tbsp oregano, minced",
+          "limitations": [
+            "fresh_state_inferred_not_explicit"
+          ]
+        },
+        {
+          "canonical_id": "dried-oregano",
+          "quantity": 1,
+          "unit": "tsp",
+          "demo_text": "1 tsp dried oregano",
+          "ingredient_forms": [
+            "dried"
+          ]
+        }
+      ],
+      "demo_selected_option": 0,
+      "selection_basis": "User confirmed preservation of all options and first-listed option for the project demo."
+    },
+    {
+      "id": "15721932-8705-5b44-aed1-fbb197147b22:6",
+      "source_url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes/grilled-tuna-chickpea-and-spinach",
+      "original_text": "For salad: ½ can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+      "type": "identity",
+      "component": {
+        "canonical_id": "low-sodium-chickpea",
+        "quantity": 0.5,
+        "unit": "can",
+        "demo_text": "½ can (15½ oz) low-sodium chickpeas, drained and rinsed",
+        "ingredient_forms": [
+          "canned"
+        ],
+        "package_size": {
+          "quantity": 15.5,
+          "unit": "oz",
+          "per_package": false
+        },
+        "drained_weight": null
+      },
+      "synonyms": [
+        "chickpeas",
+        "garbanzo beans"
+      ]
+    }
+  ]
+}

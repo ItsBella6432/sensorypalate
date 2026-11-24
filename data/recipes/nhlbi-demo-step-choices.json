@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "variant_version": "1.0.0",
+  "purpose": "Explicit first-path demo step adaptations, not edits to NHLBI originals.",
+  "items": [
+    {
+      "recipe_id": "ea6912f6-6c5d-519a-a9a0-92d936603a4b",
+      "index": 3,
+      "original_text": "Serve as a side dish or salad, or spread on pilot bread or unsalted crackers.",
+      "demo_text": "Serve as a side dish.",
+      "rationale": "Select the first serving suggestion, without adding bread or crackers."
+    },
+    {
+      "recipe_id": "c7abb57c-8aa9-599a-a728-825aa88e67e2",
+      "index": 1,
+      "original_text": "Heat olive oil in a medium-sized heavy-bottom roasting or braising pan (a large sauté pan with a metal handle will work as well).",
+      "demo_text": "Heat olive oil in a medium-sized heavy-bottom roasting pan.",
+      "rationale": "Choose the first oven-safe pan, roasting pan, rather than the braising or sauté pan alternatives."
+    },
+    {
+      "recipe_id": "40e0a4bb-cf4f-59b1-abc8-68994d099847",
+      "index": 1,
+      "original_text": "Meanwhile, peel then shred the apples using a grater or food processor, or peel and finely chop apples into thin strips. Set aside ¼ cup.",
+      "demo_text": "Meanwhile, peel then shred the apples using a grater. Set aside ¼ cup.",
+      "rationale": "Choose the first manual grater route, not the food processor or fine-chopping route."
+    },
+    {
+      "recipe_id": "5657bb06-5106-546a-ae73-14902396d686",
+      "index": 1,
+      "original_text": "Meanwhile, in a blender or food processor, blend cottage cheese, milk, lemon juice, vinegar, celery seed, dill weed, dry mustard, and white pepper until smooth. Chill for 1 hour.",
+      "demo_text": "Meanwhile, in a blender, blend cottage cheese, milk, lemon juice, vinegar, celery seed, dill weed, dry mustard, and white pepper until smooth. Chill for 1 hour.",
+      "rationale": "Choose the first tool, blender, rather than food processor."
+    },
+    {
+      "recipe_id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "index": 0,
+      "original_text": "Preheat grill pan or oven broiler (with the rack 3 inches from heat source) on high temperature.",
+      "demo_text": "Preheat grill pan on high temperature.",
+      "rationale": "Choose grill pan, not oven broiler; the 3-inch broiler rack clause does not apply to this route."
+    },
+    {
+      "recipe_id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "index": 3,
+      "original_text": "Grill or broil tuna on high heat for 3–4 minutes on each side until the flesh is opaque and separates easily with a fork (to a minimum internal temperature of 145 °F).",
+      "demo_text": "Grill tuna on high heat for 3–4 minutes on each side until the flesh is opaque and separates easily with a fork (to a minimum internal temperature of 145 °F).",
+      "rationale": "Keep the same grill route selected at step 1; retain source timing and internal-temperature text."
+    },
+    {
+      "recipe_id": "096132d4-35ec-50fd-ad73-83a8f04cecb4",
+      "index": 2,
+      "original_text": "Deglaze the skillet: On high heat, add some cold water and scrape the hardened juices with a spoon or spatula to dissolve them into the water. Add the sauce to the casserole.",
+      "demo_text": "Deglaze the skillet: On high heat, add some cold water and scrape the hardened juices with a spoon to dissolve them into the water. Add the sauce to the casserole.",
+      "rationale": "Choose the first listed tool, spoon, while retaining deglazing heat, water, scraping and transfer instructions."
+    }
+  ]
+}

@@ -63,4 +63,5 @@ export interface Recipe {
   prepMinutes: number;
   cookMinutes: number;
   accessibility: RecipeAccessibility;
+  allergy_free: boolean;
 }
