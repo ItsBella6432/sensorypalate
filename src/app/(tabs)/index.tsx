@@ -10,6 +10,7 @@ import {
 import { useCooking } from '@/cooking/cooking-context';
 import { useUserPreferences } from '@/preferences/preferences-context';
 import { formatPreferencesSummary } from '@/preferences/recipe-filter';
+import { ThemedText } from '@/components/themed-text.tsx';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -105,6 +106,13 @@ export default function HomeScreen() {
           <Text style={styles.cardArrow}>→</Text>
         </TouchableOpacity>
       </View>
+
+      <TouchableOpacity
+        accessibilityRole="link"
+        onPress={() => router.push('/accessibility')}
+      >
+        <ThemedText type="linkPrimary">Accessibility settings</ThemedText>
+      </TouchableOpacity>
 
       {/* Footer */}
       <Text style={styles.footer}>CSDS Capstone - Group 11 - Fall 2026</Text>
