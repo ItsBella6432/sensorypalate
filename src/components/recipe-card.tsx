@@ -3,21 +3,41 @@ import { useRouter } from 'expo-router';
 
 import { useCooking } from '@/cooking/cooking-context';
 import { completedCount, isFinished } from '@/lib/cooking-session';
+import {
+  missingIngredientLabel,
+  requiredIngredients,
+  type IngredientCoverage,
+} from '@/lib/fridge-match';
 import type { StoredRecipe } from '@/lib/recipes';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
-export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
+export function RecipeCard({
+  recipe,
+  coverage,
+}: {
+  recipe: StoredRecipe;
+  coverage?: IngredientCoverage;
+}) {
   const router = useRouter();
   const cooking = useCooking();
   const session = cooking.sessionFor(recipe.id);
   const totalMinutes = (recipe.prepMinutes ?? 0) + (recipe.cookMinutes ?? 0); // resolving null check
+  const required = coverage ? requiredIngredients(coverage) : null;
+  const missing =
+    coverage && required && required.missing.length > 0
+      ? missingIngredientLabel(coverage)
+      : null;
 
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel={`View recipe: ${recipe.title}`}
+      accessibilityLabel={
+        missing
+          ? `View recipe: ${recipe.title}. ${missing}`
+          : `View recipe: ${recipe.title}`
+      }
       onPress={() =>
         router.push({
           pathname: '/Recipe/[recipeID]',
@@ -49,9 +69,20 @@ export function RecipeCard({ recipe }: { recipe: StoredRecipe }) {
                 } of ${session.stepCount} · ${completedCount(session)} done`}
           </ThemedText>
         )}
+        {missing ? (
+          <ThemedText type="smallBold">{missing}</ThemedText>
+        ) : required &&
+          required.matched.length + required.missing.length > 0 ? (
+          <ThemedText type="smallBold">You have every ingredient</ThemedText>
+        ) : null}
         <ThemedText type="small" themeColor="textSecondary">
           {recipe.ingredients.length} ingredients · {recipe.steps.length} steps
           {totalMinutes > 0 ? ` · ${totalMinutes} minutes` : ''}
+          {required && required.matched.length + required.missing.length > 0
+            ? ` · ${required.matched.length} of ${
+                required.matched.length + required.missing.length
+              } on hand`
+            : ''}
         </ThemedText>
         {recipe.ingredients.slice(0, 4).map((ingredient, index) => (
           <ThemedText key={`${recipe.id}-${index}`} themeColor="textSecondary">
