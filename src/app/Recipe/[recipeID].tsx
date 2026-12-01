@@ -10,7 +10,13 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { RecipeCook } from '@/components/recipe-cook';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useFridgeItems } from '@/hooks/use-fridge-items';
 import { useRecipeQuery } from '@/hooks/use-recipe-query';
+import {
+  matchRecipeToFridge,
+  missingIngredientLabel,
+  requiredIngredients,
+} from '@/lib/fridge-match';
 import { fetchRecipe } from '@/lib/recipes';
 import { requireSupabase } from '@/lib/supabase';
 
@@ -23,6 +29,16 @@ export default function RecipeDetails() {
     [id]
   );
   const { data: recipe, loading, error, retry } = useRecipeQuery(load);
+  const fridge = useFridgeItems();
+  const coverage =
+    recipe && !fridge.loading && !fridge.error
+      ? matchRecipeToFridge(recipe.ingredients, fridge.items)
+      : null;
+  const required = coverage ? requiredIngredients(coverage) : null;
+  const missingLines = new Set(required?.missing.map((item) => item.line) ?? []);
+  const matchedLines = new Set(
+    coverage?.matched.map((item) => item.line) ?? []
+  );
 
   return (
     <ThemedView style={styles.container}>
@@ -104,10 +120,30 @@ export default function RecipeDetails() {
               Extra chilling, marinating or resting may apply. Read all steps.
             </ThemedText>
             <ThemedText type="subtitle">Ingredients</ThemedText>
+            {coverage && required && required.missing.length > 0 && (
+              <ThemedView type="backgroundElement" style={styles.notice}>
+                <ThemedText>{missingIngredientLabel(coverage)}</ThemedText>
+              </ThemedView>
+            )}
+            {required &&
+              required.missing.length === 0 &&
+              required.matched.length > 0 && (
+                <ThemedView type="backgroundElement" style={styles.notice}>
+                  <ThemedText>
+                    You have every ingredient for this recipe. Salt, pepper,
+                    water, oil, and cooking spray are not required.
+                  </ThemedText>
+                </ThemedView>
+              )}
             {recipe.ingredients.length ? (
               recipe.ingredients.map((ingredient, index) => (
                 <ThemedText key={`ingredient-${index}`}>
-                  • {ingredient}
+                  •{' '}
+                  {missingLines.has(ingredient)
+                    ? `Still need: ${ingredient}`
+                    : matchedLines.has(ingredient)
+                      ? `On hand: ${ingredient}`
+                      : ingredient}
                 </ThemedText>
               ))
             ) : (
