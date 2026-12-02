@@ -7,7 +7,7 @@ import {
   mappingSeedSql,
 } from './build-ingredient-mappings.mjs';
 const migration = new URL(
-  '../supabase/migrations/20261201173556_ingredient_name_matching.sql',
+  '../supabase/migrations/20261201174300_ingredient_name_matching.sql',
   import.meta.url
 );
 test('ingredient availability respects identity, source scope, ownership, permissions and existing recipe gates', async () => {
@@ -58,7 +58,7 @@ test('ingredient availability respects identity, source scope, ownership, permis
     await db.exec(
       await readFile(
         new URL(
-          '../supabase/migrations/20261201183922_ingredient_choice_groups.sql',
+          '../supabase/migrations/20261201184835_ingredient_choice_groups.sql',
           import.meta.url
         ),
         'utf8'
@@ -67,7 +67,7 @@ test('ingredient availability respects identity, source scope, ownership, permis
     await db.exec(
       await readFile(
         new URL(
-          '../supabase/migrations/20261202002026_recipe_fridge_coverage.sql',
+          '../supabase/migrations/20261202002939_recipe_fridge_coverage.sql',
           import.meta.url
         ),
         'utf8'

@@ -71,7 +71,7 @@ Production verification returns all 27 name-complete recipes at an unrestricted 
 
 ## Coverage RPC for the frontend — 2026-12-01
 
-This branch adds the database function `get_recipe_fridge_coverage(p_assume_pantry boolean default true, p_browse_all boolean default false)` (migration `20261202002026_recipe_fridge_coverage.sql`). **It is not called by the App.** The frontend, including the existing fridge matching in `src/lib/fridge-match.ts`, is owned by the frontend teammates and is unchanged by this branch; they can decide whether and how to adopt this RPC. The older availability RPC remains compatible.
+This branch adds the database function `get_recipe_fridge_coverage(p_assume_pantry boolean default true, p_browse_all boolean default false)` (migration `20261202002939_recipe_fridge_coverage.sql`). **It is not called by the App.** The frontend, including the existing fridge matching in `src/lib/fridge-match.ts`, is owned by the frontend teammates and is unchanged by this branch; they can decide whether and how to adopt this RPC. The older availability RPC remains compatible.
 
 The RPC returns coverage for every eligible recipe, including unresolved names. It adds `assumed_ingredients` and `suitability_filtered` to the availability fields. It is authenticated-only, security invoker, and reads only the caller's fridge. A client should validate the counters and unknown counts rather than treat an error or unknown result as a complete match.
 

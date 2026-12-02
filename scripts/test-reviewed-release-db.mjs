@@ -27,7 +27,7 @@ test('full release imports atomically, reruns identically and enforces user/alle
     await db.exec(
       await readFile(
         new URL(
-          '../supabase/migrations/20261201083000_reviewed_elapsed_time_guard.sql',
+          '../supabase/migrations/20261201162905_reviewed_elapsed_time_guard.sql',
           import.meta.url
         ),
         'utf8'
