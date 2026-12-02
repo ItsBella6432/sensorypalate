@@ -47,3 +47,7 @@ After installing the locked Expo 58 dependencies, all 87 tests and TypeScript pa
 ## Scope change — data only
 
 At the owner's request this branch no longer modifies App code. `src/`, `package.json` and `package-lock.json` are identical to `dev-branch` (Expo 57); the display work described above (timing ranges, scope notices, sauce grouping, fridge coverage UI) is not included and is left to the frontend teammates. The branch now contains only data, scripts, documentation and additive Supabase migrations. `get_recipes` keeps its signature; reviewed recipes may have null preparation/cooking hours, which the existing client already displays as unknown. All 80 data tests, TypeScript and ESLint pass.
+
+## Withdrawn recipes (2026-12-02)
+
+Grilled Dog was withdrawn from the reviewed expansion because it was inappropriate for the app, and Recipe Two, Recipe Three, and Recipe Four were placeholders.

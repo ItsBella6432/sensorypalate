@@ -4,9 +4,10 @@ import { buildRelease } from './build-reviewed-release.mjs';
 
 test('release preserves raw ingredients, provenance, reviewed scopes and unknown allergy status', () => {
   const rows = buildRelease();
-  assert.equal(rows.length, 96);
-  assert.equal(new Set(rows.map((r) => r.id)).size, 96);
+  assert.equal(rows.length, 95);
+  assert.equal(new Set(rows.map((r) => r.id)).size, 95);
   assert(!rows.some((r) => r.title === 'OpenCola'));
+  assert(!rows.some((r) => r.title === 'Grilled Dog'));
   for (const row of rows) {
     assert.equal(row.allergen_review_status, 'unknown');
     assert(row.ingredients.length && row.steps.length);
