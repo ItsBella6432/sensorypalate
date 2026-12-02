@@ -4,6 +4,10 @@ const input = new URL(
   '../data/recipes/reviewed-expansion/candidates.jsonl',
   import.meta.url
 );
+const heldSourceIds = new Set([
+  'wikibooks-9e76add5112789c4e5c5f42a', // OpenCola needs further ingredient and dosing review.
+  'wikibooks-05ae0e7cfb76b12bff9e3882', // Grilled Dog is inappropriate for the app.
+]);
 export function buildRelease() {
   const candidates = readFileSync(input, 'utf8')
     .trim()
@@ -12,7 +16,7 @@ export function buildRelease() {
   if (candidates.length !== 97)
     throw new Error('Readiness manifest changed; reassess release scope.');
   return candidates
-    .filter((r) => r.source_id !== 'wikibooks-9e76add5112789c4e5c5f42a')
+    .filter((r) => !heldSourceIds.has(r.source_id))
     .map((r) => {
       if (
         r.structural_blockers.length ||

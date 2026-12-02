@@ -12,6 +12,12 @@ import {
   selected,
   rawOnly,
 } from '../data/ingredients/curated-names.mjs';
+
+const excludedRecipeIds = new Set([
+  '22c5f420-d50d-45b4-980e-be94599169d3', // Recipe Two placeholder
+  '323d4978-df06-5e5e-8dfa-513a09571604', // Withdrawn Grilled Dog recipe
+]);
+
 export const keyOf = (text) =>
   text.replaceAll('\u00a0', ' ').trim().toLowerCase().replace(/\s+/g, ' ');
 export function requirementGroups(choice) {
@@ -67,6 +73,7 @@ export function buildIngredientMappings() {
   const reviews = source
     .filter(
       (r) =>
+        !excludedRecipeIds.has(r.id) &&
         Array.isArray(r.ingredients) &&
         Array.isArray(r.steps) &&
         r.ingredients.length > 0

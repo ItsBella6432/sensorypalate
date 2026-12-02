@@ -36,7 +36,7 @@ test('full release imports atomically, reruns identically and enforces user/alle
     await db.exec(releaseSql(release));
     const count = async () =>
       Number((await db.query('select count(*) as n from recipes')).rows[0].n);
-    assert.equal(await count(), 96);
+    assert.equal(await count(), 95);
     const before = (
       await db.query(
         'select jsonb_agg(to_jsonb(r) order by id) as payload from recipes r'
@@ -53,7 +53,7 @@ test('full release imports atomically, reruns identically and enforces user/alle
     );
     assert.equal(
       (await db.query('select * from get_recipes()')).rows.length,
-      96
+      95
     );
     const uid = '20000000-0000-4000-8000-000000000001';
     await db.query("select set_config('test.uid',$1,false)", [uid]);
@@ -88,10 +88,10 @@ test('full release imports atomically, reruns identically and enforces user/alle
       prepLimited.every((r) => r.prep_hours !== null && r.prep_minutes !== null)
     );
     const changed = structuredClone(release);
-    changed[95].energy = 10;
+    changed.at(-1).energy = 10;
     await assert.rejects(db.exec(releaseSql(changed)), /collision/);
     await db.exec('ROLLBACK');
-    assert.equal(await count(), 96);
+    assert.equal(await count(), 95);
     assert.deepEqual(
       (
         await db.query(
@@ -101,7 +101,7 @@ test('full release imports atomically, reruns identically and enforces user/alle
       before
     );
     console.log(
-      `Verified 96 recipes, identical rerun, collision rollback, ${limited.length} within 3/3/3, zero with allergy restriction.`
+      `Verified ${release.length} recipes, identical rerun, collision rollback, ${limited.length} within 3/3/3, zero with allergy restriction.`
     );
   } finally {
     await db.close();
