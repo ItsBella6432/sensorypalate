@@ -1,5 +1,8 @@
 -- Remove the test recipe and its unused ingredient names.
 -- Block concurrent recipe ingredient writes until the orphan check and delete finish.
+-- supabase db push (CLI 3.x) adds no transaction: run these statements atomically.
+begin;
+
 lock table public.recipe_ingredients in share row exclusive mode;
 
 delete from public.recipes as r
@@ -21,3 +24,5 @@ where i.name in (
   and not exists (
     select 1 from public.recipe_ingredients as ri where ri.ingredient_name = i.name
   );
+
+commit;

@@ -74,7 +74,12 @@ test('the migration is generated deterministically and refuses mixed NONE rows',
   const migration = (await read(migrationPath)).replaceAll('\r\n', '\n');
   assert.equal(buildAllergenAnnotationsSql(draft), migration);
   assert.equal(buildAllergenAnnotationsSql(structuredClone(draft)), migration);
-  assert.doesNotMatch(migration, /^\s*(?:BEGIN|COMMIT)\s*;/im);
+  // supabase db push (CLI 3.x) adds no transaction, so the file must be atomic itself:
+  // exactly one BEGIN before any statement and one COMMIT at the end.
+  assert.equal(migration.match(/^\s*begin\s*;/gim)?.length, 1);
+  assert.equal(migration.match(/^\s*commit\s*;/gim)?.length, 1);
+  assert.match(migration, /^(?:--[^\n]*\n)*begin;\n/);
+  assert.match(migration, /\ncommit;\n$/);
   const sugar = draft.annotations.find(({ ingredient_name }) => ingredient_name === '(Any) Sugar');
   assert.throws(
     () => buildAllergenAnnotationsSql({ ...draft, annotations: [{ ...sugar, allergens: ['NONE', 'Dairy'] }] }),
