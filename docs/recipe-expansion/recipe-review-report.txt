@@ -1,0 +1,419 @@
+SensoryPalate - Review of 100 Wikibooks recipes
+
+Only the 100 recipes in the fixed, stratified sample. Descriptive results are restricted to this sample.
+Energy, dexterity, and precision each use 1 to 10. null indicates insufficient information for the dimension.
+Instruction-based estimates. No user cooking trial, independent rating, allergen assessment, or publication to Supabase was performed. Simple drinks, sauces and dressings are part of the source catalog.
+
+Sample totals
+Complete three-dimensional ratings: 75 originally, 96 after review.
+Recipes with at least one score change: 100.
+3/3/3: 25 matches originally, 8 after review.
+5/5/5: 50 matches originally, 39 after review.
+10/10/10: 75 matches originally, 96 after review.
+
+By original scoring group
+3_or_lower (25): 0 matches at 3/3/3 after review, 23 complete.
+4_to_5 (25): 0 matches at 3/3/3 after review, 23 complete.
+6_to_10 (25): 0 matches at 3/3/3 after review, 25 complete.
+incomplete (25): 8 matches at 3/3/3 after review, 25 complete.
+
+One entry per recipe (energy/dexterity/precision)
+1. Memphis-Style BBQ Ribs | 2/1/3 -> 4/5/7
+Handles and carves a slab, reduces sauce, bastes repeatedly, and monitors a multi-stage grill and doneness.
+https://en.wikibooks.org/wiki/Cookbook:Memphis-Style_BBQ_Ribs
+
+2. Kheer (Rice Pudding) | 2/1/2 -> 4/2/5
+Regular stirring to prevent scorching and judging thickness require active attention; grinding cardamom adds handling.
+https://en.wikibooks.org/wiki/Cookbook:Kheer_(Rice_Pudding)
+
+3. Deep Fried Lentil Dough Balls (Punugu) | 2/3/3 -> 5/5/6
+Chopped vegetables, grinding batter, shaping portions, and hot-oil frying require multiple coordinated stages.
+https://en.wikibooks.org/wiki/Cookbook:Deep_Fried_Lentil_Dough_Balls_(Punugu)
+
+4. Fura Da Nono (Milk and Kefir Porridge) | 2/3/3 -> 5/5/5
+Hot-water draining, blending, cooking until thick, and transferring dough require effort and handling; ingredient amounts are unspecified.
+https://en.wikibooks.org/wiki/Cookbook:Fura_Da_Nono_(Milk_and_Kefir_Porridge)
+
+5. Rye Bread | 2/1/3 -> 7/5/6
+Large dense dough batch, three pans, repeated fork work, and texture judgment add demands; rising is passive.
+https://en.wikibooks.org/wiki/Cookbook:Rye_Bread
+
+6. Applewood Bacon | 2/3/3 -> 7/6/7
+Large brine volume, pork handling and slicing, repeated transfers, and multiple smoking stages.
+https://en.wikibooks.org/wiki/Cookbook:Applewood_Bacon
+
+7. Champorado (Chocolate Rice Porridge) | 2/1/3 -> 4/3/4
+Washing rice twice and recurrent stirring raise energy; boil-to-simmer and finished thickness need judgment.
+https://en.wikibooks.org/wiki/Cookbook:Champorado_(Chocolate_Rice_Porridge)
+
+8. Rice Bubble Cake | 2/3/2 -> 4/4/5
+Stir a sticky mixture, press it into a tin, and cut it before setting; monitor browning.
+https://en.wikibooks.org/wiki/Cookbook:Rice_Bubble_Cake
+
+9. Boiled Custard | 3/1/3 -> 4/3/7
+Gradual hot-milk tempering and stirring to a coating consistency while preventing boiling drive precision.
+https://en.wikibooks.org/wiki/Cookbook:Boiled_Custard
+
+10. Glazed Sweet Potatoes | 3/3/2 -> 3/3/4
+Drain a large can and turn pieces repeatedly; control a short syrup cook.
+https://en.wikibooks.org/wiki/Cookbook:Glazed_Sweet_Potatoes
+
+11. Apple with Mustard and Goat Cheese | 1/3/3 -> 2/4/3
+Quarter-inch crosswise cuts and spreading require hand control, while overall effort is low.
+https://en.wikibooks.org/wiki/Cookbook:Apple_with_Mustard_and_Goat_Cheese
+
+12. Smothered Okra | 3/3/3 -> 5/5/5
+Trim okra and prepare several vegetables, then sequence sautéing and judge texture and color.
+https://en.wikibooks.org/wiki/Cookbook:Smothered_Okra
+
+13. Bumbleberry Souffle | 2/3/3 -> 2/2/unknown
+Simple mixing and baking, but the egg count is unspecified, so the mixture and precision demand cannot be fully assessed.
+https://en.wikibooks.org/wiki/Cookbook:Bumbleberry_Souffle
+
+14. Oven-Fried Chicken Breasts | 3/3/3 -> 5/5/5
+Dip and coat individual chicken pieces, insert a probe, and manage baking doneness.
+https://en.wikibooks.org/wiki/Cookbook:Oven-Fried_Chicken_Breasts
+
+15. Pikelet (Australian Mini Pancakes) | 2/1/3 -> 5/4/6
+Mix thick yeast batter and repeatedly portion and flip mini pancakes on a hot griddle within short windows.
+https://en.wikibooks.org/wiki/Cookbook:Pikelet_(Australian_Mini_Pancakes)
+
+16. Ham Sauce (Modern) | 2/3/2 -> 2/4/3
+Cutting meat into strips drives dexterity; the short sauté and simmer are otherwise simple.
+https://en.wikibooks.org/wiki/Cookbook:Ham_Sauce_(Modern)
+
+17. Breaded Fried Oysters | 2/1/2 -> 5/6/6
+Handle each oyster individually, maintain multiple coating stations, and fry in short batches.
+https://en.wikibooks.org/wiki/Cookbook:Breaded_Fried_Oysters
+
+18. Firecracker Ribs | 2/1/3 -> 5/5/7
+Use a foil pouch, handle hot liquid, reduce sauce, and watch the broiler closely.
+https://en.wikibooks.org/wiki/Cookbook:Firecracker_Ribs
+
+19. Quinoa (Cooked) | 2/3/2 -> 3/4/3
+Soaking is passive; repeated wet-grain draining drives dexterity; simmer timing is straightforward.
+https://en.wikibooks.org/wiki/Cookbook:Quinoa_(Cooked)
+
+20. OpenCola | 2/1/2 -> 5/5/8
+Numerous small-volume and drop measurements plus gallon-scale mixing and dilution demand precision.
+https://en.wikibooks.org/wiki/Cookbook:OpenCola
+
+21. Yellow Split Pea Soup | 2/3/3 -> 3/4/3
+Chop or dice several vegetables, then use one large pot and simmer with broad timing.
+https://en.wikibooks.org/wiki/Cookbook:Yellow_Split_Pea_Soup
+
+22. Strawberry Rhubarb Pie | 2/3/3 -> 4/5/unknown
+Repeated trimming and cutting are clear, but pastry assembly and baking are delegated to another recipe.
+https://en.wikibooks.org/wiki/Cookbook:Strawberry_Rhubarb_Pie
+
+23. Steak and Kidney Pudding | 2/3/3 -> 7/7/7
+Repeated meat cuts and layered pastry, seal and tie a cloth, and replenish boiling water throughout cooking.
+https://en.wikibooks.org/wiki/Cookbook:Steak_and_Kidney_Pudding
+
+24. Leong's Cashew Chicken | 3/3/3 -> 6/6/7
+Deboning, bite-size cutting and coating are followed by frying and a separate sauce thickening stage.
+https://en.wikibooks.org/wiki/Cookbook:Leong%27s_Cashew_Chicken
+
+25. Grilled Vegetable Sandwich | 3/3/3 -> 3/4/4
+Slicing vegetables and assembling the sandwich take hand control; watch the broiler for browning.
+https://en.wikibooks.org/wiki/Cookbook:Grilled_Vegetable_Sandwich
+
+26. Cream of Duck and Mushroom Soup | 5/3/3 -> 5/4/6
+Mushroom and duck prep, yolk handling, slow addition, and continual stirring to thicken the soup.
+https://en.wikibooks.org/wiki/Cookbook:Cream_of_Duck_and_Mushroom_Soup
+
+27. Drunken Shrimp | 3/4/2 -> 4/4/6
+Move and drain 48 shrimp quickly, judge partial doneness, then deglaze and carefully finish simmering.
+https://en.wikibooks.org/wiki/Cookbook:Drunken_Shrimp
+
+28. Sharbat bil Loz | 5/3/3 -> 6/5/5
+Grind almonds, strain through cloth, squeeze pulp, and stir a heavy pan through boiling and simmering.
+https://en.wikibooks.org/wiki/Cookbook:Sharbat_bil_Loz
+
+29. Simple Boiled Chickpeas | 3/5/3 -> 3/4/3
+Chop celery and drain soaked and cooked chickpeas; tenderness and cooking time are flexible.
+https://en.wikibooks.org/wiki/Cookbook:Simple_Boiled_Chickpeas
+
+30. Vanilla Fudge II | 5/3/2 -> 5/4/6
+Stir continuously through the timed boil, mix thick fudge, pour it hot, and cut after setting.
+https://en.wikibooks.org/wiki/Cookbook:Vanilla_Fudge_II
+
+31. Pasta with Vegetables | 3/5/2 -> 4/5/4
+Several vegetables require chopping, and draining a two-liter pot adds handling; two timed boils.
+https://en.wikibooks.org/wiki/Cookbook:Pasta_with_Vegetables
+
+32. Pepper-Crusted Chicken | 2/1/4 -> 4/4/6
+Dredge four pieces and handle a heavy hot skillet; sear briefly, probe, bake, and deglaze.
+https://en.wikibooks.org/wiki/Cookbook:Pepper-Crusted_Chicken
+
+33. California Fusion Peach Salsa | 2/5/3 -> 4/5/2
+Drain and chop canned peaches, slice onions thinly, and chop herbs; mixing and chilling are forgiving.
+https://en.wikibooks.org/wiki/Cookbook:California_Fusion_Peach_Salsa
+
+34. Oven Pancakes | 2/1/5 -> 3/3/5
+Pour and handle a hot-oil skillet; add vinegar and pour immediately, then use a short bake window.
+https://en.wikibooks.org/wiki/Cookbook:Oven_Pancakes
+
+35. Manhattan Clam Chowder II | 5/5/4 -> 6/5/5
+Prepare many vegetables, strain and chop clams, and stage a soup in a heavy pot.
+https://en.wikibooks.org/wiki/Cookbook:Manhattan_Clam_Chowder_II
+
+36. Calzone | 5/5/5 -> 4/5/4
+Roll, fill, fold, and seal dough with a fork; bake for a short interval and check browning.
+https://en.wikibooks.org/wiki/Cookbook:Calzone
+
+37. Deep Fried Chiles Stuffed with Potato (Mirchi Bada) | 5/4/3 -> 6/7/6
+Slit and seed chiles, boil and mash potatoes, stuff and coat each chile, then deep fry.
+https://en.wikibooks.org/wiki/Cookbook:Deep_Fried_Chiles_Stuffed_with_Potato_(Mirchi_Bada)
+
+38. Boeuf Bourguignon | 4/3/5 -> 6/5/5
+Cut a kilogram of beef and several vegetables; brown meat in batches, deglaze, and monitor stew.
+https://en.wikibooks.org/wiki/Cookbook:Boeuf_Bourguignon
+
+39. Nigerian Efo Igbo Soup | 2/1/4 -> 4/3/5
+Wash leaves and blend aromatics; meat and paste cook in stages with a brief final steaming window.
+https://en.wikibooks.org/wiki/Cookbook:Nigerian_Efo_Igbo_Soup
+
+40. Gambas al Ajillo (Garlic Shrimp) | 3/5/4 -> 4/6/6
+Finely mince garlic, chop parsley, juice lemon, and stir shrimp rapidly without burning garlic.
+https://en.wikibooks.org/wiki/Cookbook:Gambas_al_Ajillo_(Garlic_Shrimp)
+
+41. Microwave Lemon Puddings | 1/4/2 -> 4/5/5
+Zest and juice citrus, fold batter, portion four ramekins, then microwave for a fixed time.
+https://en.wikibooks.org/wiki/Cookbook:Microwave_Lemon_Puddings
+
+42. Balangu (Nigerian Spiced Ram Meat) | 1/5/2 -> 4/5/unknown
+Drain and cut the meat, season and brush it; oven instructions omit time, heat, and doneness guidance.
+https://en.wikibooks.org/wiki/Cookbook:Balangu_(Nigerian_Spiced_Ram_Meat)
+
+43. Oatmeal Cookies II | 3/4/5 -> 4/4/4
+Mix and repeatedly portion uniform cookie mounds; control spacing and a short bake.
+https://en.wikibooks.org/wiki/Cookbook:Oatmeal_Cookies_II
+
+44. Yellow Curry Paste | 4/4/2 -> 6/6/5
+Seed and chop chiles and aromatics, then repeatedly grind ingredients by hand; time seed toasting.
+https://en.wikibooks.org/wiki/Cookbook:Yellow_Curry_Paste
+
+45. Barbecue Sauce (Sweet) | 2/1/5 -> 3/3/unknown
+The sauce is a simple simmer, but the instructions continue into unlisted chicken or pork without a doneness cue.
+https://en.wikibooks.org/wiki/Cookbook:Barbecue_Sauce_(Sweet)
+
+46. Bulgogi | 2/5/3 -> 4/6/4
+Paper-thin beef slicing, bias-cut onions and minced garlic drive dexterity; grilling guidance is sparse.
+https://en.wikibooks.org/wiki/Cookbook:Bulgogi
+
+47. Injera (Ethiopian Teff Flatbread) | 2/1/4 -> 5/5/6
+Ladle successive thin rounds in a spiral and judge fermentation, hole formation, and edge release.
+https://en.wikibooks.org/wiki/Cookbook:Injera_(Ethiopian_Teff_Flatbread)
+
+48. American Marinara Sauce I | 5/4/3 -> 4/5/5
+Dice and mince, hand-crush tomatoes into a pot, stage short sautés, and adjust consistency and seasoning.
+https://en.wikibooks.org/wiki/Cookbook:American_Marinara_Sauce_I
+
+49. Rice Pudding | 2/1/5 -> 5/4/5
+Handle a large filled casserole and water bath; mix ingredients and judge the final set.
+https://en.wikibooks.org/wiki/Cookbook:Rice_Pudding
+
+50. Kugelis (Lithuanian Baked Potato Pudding) | 5/4/3 -> 8/7/5
+Peel and grate five pounds of potatoes plus onions, fry bacon, and handle a nearly full heavy pan.
+https://en.wikibooks.org/wiki/Cookbook:Kugelis_(Lithuanian_Baked_Potato_Pudding)
+
+51. Buuz (Mongolian Meat Dumplings) | 6/8/4 -> 5/7/6
+Knead and portion dough, fold ten filled dumplings, space them in a hot steamer, and manage steaming.
+https://en.wikibooks.org/wiki/Cookbook:Buuz_(Mongolian_Meat_Dumplings)
+
+52. Eel Chowder | 6/8/6 -> 8/7/8
+Peel and cut fish, vegetables, and pears; coordinate several pots, then strain and combine hot liquids.
+https://en.wikibooks.org/wiki/Cookbook:Eel_Chowder
+
+53. Chicken Tagine with Lemon and Olives | 7/6/6 -> 5/6/5
+Grating, zesting, mincing, and dredging add prep; sear in batches and manage staged aromatics and simmering.
+https://en.wikibooks.org/wiki/Cookbook:Chicken_Tagine_with_Lemon_and_Olives
+
+54. Cinnamon Glazed Apples | 8/3/4 -> 4/5/8
+Even apple wedges and continuous whisking matter; browning and flambé require close timing and heat control.
+https://en.wikibooks.org/wiki/Cookbook:Cinnamon_Glazed_Apples
+
+55. Hartshorne Catsup for Sea-stores II | 2/7/3 -> 5/6/5
+Bone and chop many anchovies and finely chop shallots; reduce to a target volume and strain a large batch.
+https://en.wikibooks.org/wiki/Cookbook:Hartshorne_Catsup_for_Sea-stores_II
+
+56. Nigerian Doughnut | 6/8/7 -> 8/7/8
+Knead, roll and recut dough, repeat handling in batches, and coordinate proofing and oil temperature.
+https://en.wikibooks.org/wiki/Cookbook:Nigerian_Doughnut
+
+57. Mực Nhồi Thịt (Vietnamese Stuffed Squid) | 3/7/5 -> 6/8/5
+Prep many components, stuff twelve squid and secure individual openings; baking is one monitored stage.
+https://en.wikibooks.org/wiki/Cookbook:M%E1%BB%B1c_Nh%E1%BB%93i_Th%E1%BB%8Bt_(Vietnamese_Stuffed_Squid)
+
+58. Garlic Bread | 6/9/3 -> 4/6/4
+Cut diagonal slits without severing the loaf, mince garlic and work spread into the slits; bake for a broad interval.
+https://en.wikibooks.org/wiki/Cookbook:Garlic_Bread
+
+59. Olive Ascolane (Stuffed Fried Olives) | 6/9/6 -> 8/9/7
+Grind cooked meats and individually assemble and coat about fifty small pieces before batch frying.
+https://en.wikibooks.org/wiki/Cookbook:Olive_Ascolane_(Stuffed_Fried_Olives)
+
+60. Spicy Chicken Cutlets | 7/5/8 -> 6/6/8
+Thin slicing, coating, quick searing, hot transfer and reducing and thickening a sauce in short stages.
+https://en.wikibooks.org/wiki/Cookbook:Spicy_Chicken_Cutlets
+
+61. Brown Sugar Nutmeg Cookies | 2/6/5 -> 5/6/5
+Mix a substantial batch, shape a measured log and repeatedly slice quarter-inch pieces; short bake.
+https://en.wikibooks.org/wiki/Cookbook:Brown_Sugar_Nutmeg_Cookies
+
+62. Asian-Inspired Chicken Salad | 3/8/3 -> 5/7/5
+Thin cutting and julienning drive dexterity; repeated draining and a 30-second blanch require coordination.
+https://en.wikibooks.org/wiki/Cookbook:Asian-Inspired_Chicken_Salad
+
+63. Egg Noodles II | 4/6/3 -> 5/7/5
+Knead, roll dough to a narrow thickness, cut uniformly narrow noodles and judge doneness.
+https://en.wikibooks.org/wiki/Cookbook:Egg_Noodles_II
+
+64. Tres Leches Cake I | 6/1/4 -> 7/6/9
+Separate eggs, stage mixing and soaking, then prepare meringue and toast it within a very short color window.
+https://en.wikibooks.org/wiki/Cookbook:Tres_Leches_Cake_I
+
+65. Pumpkin Roll | 4/6/3 -> 7/8/8
+Mix batter and filling, handle a warm sheet cake, flip and roll it before cooling, then fill and roll again.
+https://en.wikibooks.org/wiki/Cookbook:Pumpkin_Roll
+
+66. Jerk Grilled Salmon | 5/6/3 -> 6/6/7
+Prepare marinade and manage hot charcoal and grill tools; turn salmon and judge doneness.
+https://en.wikibooks.org/wiki/Cookbook:Jerk_Grilled_Salmon
+
+67. Spicy Cheddar Dip with Olives | 4/4/6 -> 5/6/5
+Slice and separate pitas and prepare small garnishes; monitor toasting and repeated microwave-mix cycles.
+https://en.wikibooks.org/wiki/Cookbook:Spicy_Cheddar_Dip_with_Olives
+
+68. Nigerian-Style Couscous | 6/5/2 -> 6/6/6
+Onion and pepper prep, liver preparation and frying, and two staged pans before combining couscous.
+https://en.wikibooks.org/wiki/Cookbook:Nigerian-Style_Couscous
+
+69. Gyudon (Japanese Beef and Rice Bowl) | 6/6/3 -> 5/6/6
+Peel soft eggs, drain meat, prepare garnishes, and coordinate sauce reduction and assembly.
+https://en.wikibooks.org/wiki/Cookbook:Gyudon_(Japanese_Beef_and_Rice_Bowl)
+
+70. Turkey with Plantain Stuffing (Pavo Relleno de Mofongo) | 5/10/10 -> 9/8/9
+Handle a fifteen-pound turkey, fry and mash plantains, secure stuffing, and coordinate turning and broiling.
+https://en.wikibooks.org/wiki/Cookbook:Turkey_with_Plantain_Stuffing_(Pavo_Relleno_de_Mofongo)
+
+71. Vanilla Ice Cream (Custard-Based) | 7/4/3 -> 5/5/7
+Temper eggs with constant whisking, judge thickness, cool and fold whipped cream; alternate method repeats whisking.
+https://en.wikibooks.org/wiki/Cookbook:Vanilla_Ice_Cream_(Custard-Based)
+
+72. Monkey Bread I | 2/6/3 -> 6/5/5
+Quarter and coat many pieces, cook glaze, handle a hot heavy pan, and invert baked bread.
+https://en.wikibooks.org/wiki/Cookbook:Monkey_Bread_I
+
+73. Chicken Madras | 6/5/3 -> 6/6/6
+Dice chicken, finely chop aromatics, and coordinate several timed cooking stages and final reduction.
+https://en.wikibooks.org/wiki/Cookbook:Chicken_Madras
+
+74. Lemon Meringue Pie (American) | 8/1/7 -> 7/7/9
+Temper and thicken filling, stage meringue and judge peaks, then seal, shape, and monitor browning.
+https://en.wikibooks.org/wiki/Cookbook:Lemon_Meringue_Pie_(American)
+
+75. Steak Melts | 2/3/6 -> 3/5/4
+Slice cooked steaks thinly on the bias and assemble sandwiches; monitor a hot griddle for even browning.
+https://en.wikibooks.org/wiki/Cookbook:Steak_Melts
+
+76. Chocolate Sandesh | 3/1/unknown -> 3/4/2
+Mash paneer and shape eight portions; equal sizes are approximate and chilling is passive.
+https://en.wikibooks.org/wiki/Cookbook:Chocolate_Sandesh
+
+77. Italian Dressing II | 5/4/unknown -> 3/3/3
+Chop and grate two ingredients, pierce a garlic clove, and shake dressing vigorously.
+https://en.wikibooks.org/wiki/Cookbook:Italian_Dressing_II
+
+78. Homemade Paneer | 1/1/unknown -> 5/5/5
+Handle and strain three liters of hot curds through cloth, then press firmly; heat transition requires attention.
+https://en.wikibooks.org/wiki/Cookbook:Homemade_Paneer
+
+79. Boiled Ona (Nigerian Boiled Bitter Yam) | 2/6/unknown -> 4/5/3
+Cut and peel firm yam, drain hot water, and boil to a broad softness cue; preparation is repeated in the text.
+https://en.wikibooks.org/wiki/Cookbook:Boiled_Ona_(Nigerian_Boiled_Bitter_Yam)
+
+80. Peanut Sauce (Vegan) | 1/1/unknown -> 2/2/2
+Mix a small sauce and add water last; simple measuring and minimal handling.
+https://en.wikibooks.org/wiki/Cookbook:Peanut_Sauce_(Vegan)
+
+81. Sauerkraut II | 4/4/unknown -> 7/6/7
+Quarter, core, and shred five pounds of cabbage; pack firmly and manage repeated checks and a preservation step.
+https://en.wikibooks.org/wiki/Cookbook:Sauerkraut_II
+
+82. Pease Pudding | 6/1/unknown -> 5/4/7
+Handle a pressure cooker across two cycles, remove the joint, and whisk the cooked peas.
+https://en.wikibooks.org/wiki/Cookbook:Pease_Pudding
+
+83. Sadza (Zimbabwean Corn Porridge) | 5/1/unknown -> 5/3/5
+Gradually add flour while stirring vigorously; judge lumps and final consistency across timed stages.
+https://en.wikibooks.org/wiki/Cookbook:Sadza_(Zimbabwean_Corn_Porridge)
+
+84. Mango Avocado Salsa | 2/6/unknown -> 4/6/3
+Seed and mince a chile, dice multiple soft fruits and an onion, chop herbs, then mix without heat.
+https://en.wikibooks.org/wiki/Cookbook:Mango_Avocado_Salsa
+
+85. Sweet Mango Lassi | 2/3/unknown -> 3/2/2
+Handle a fairly large liquid batch and combine gradually; the process has a wide tolerance.
+https://en.wikibooks.org/wiki/Cookbook:Sweet_Mango_Lassi
+
+86. Gizdodo (Nigerian Gizzard and Plantains) | 5/4/unknown -> 7/6/7
+Wash, cut, blend, and fry multiple components separately; coordinate doneness and a final simmer.
+https://en.wikibooks.org/wiki/Cookbook:Gizdodo_(Nigerian_Gizzard_and_Plantains)
+
+87. Poundo Yam | 1/1/unknown -> 3/2/4
+Add flour gradually into hot water while stirring to prevent lumps; judge final consistency.
+https://en.wikibooks.org/wiki/Cookbook:Poundo_Yam
+
+88. Chicken Brown Rice Soup | 3/3/unknown -> 8/6/5
+Prepare several pounds of vegetables and chicken, handle a very large stockpot, and stir frequently.
+https://en.wikibooks.org/wiki/Cookbook:Chicken_Brown_Rice_Soup
+
+89. Waakye (Ghanian Rice and Beans) | 2/1/unknown -> 3/2/4
+Wash beans and rice; coordinate sequential simmering, tenderness checks, and water adjustment.
+https://en.wikibooks.org/wiki/Cookbook:Waakye_(Ghanian_Rice_and_Beans)
+
+90. Crème Saint-Honoré | 1/4/unknown -> 5/5/7
+Separate and whip egg whites through distinct peak stages, then fold them into hot prepared custard.
+https://en.wikibooks.org/wiki/Cookbook:Cr%C3%A8me_Saint-Honor%C3%A9
+
+91. Dalgona Coffee | 3/1/unknown -> 6/3/5
+The manual option requires prolonged repeated whisking; judge foam before layering. A mixer reduces effort.
+https://en.wikibooks.org/wiki/Cookbook:Dalgona_Coffee
+
+92. Tiramisu Mousse | 1/4/unknown -> 3/4/5
+Beat yolks, whip cream to soft peaks, and fold gently before chilling.
+https://en.wikibooks.org/wiki/Cookbook:Tiramisu_Mousse
+
+93. Homemade Tahini | 2/1/unknown -> 5/4/6
+Toast small seeds without burning, then grind, scrape, and adjust consistency; manual grinding adds effort.
+https://en.wikibooks.org/wiki/Cookbook:Homemade_Tahini
+
+94. Brown Rice Breakfast Bowl | 2/3/unknown -> 2/3/1
+Chop four dates and combine them with cooked rice and other measured ingredients.
+https://en.wikibooks.org/wiki/Cookbook:Brown_Rice_Breakfast_Bowl
+
+95. Nigerian Barbecued Chicken Wings | 1/1/unknown -> 4/4/5
+Coat individual wings and arrange them on tray or grill; monitor heat and cooking completion.
+https://en.wikibooks.org/wiki/Cookbook:Nigerian_Barbecued_Chicken_Wings
+
+96. Jal-jeera (Cumin Mango Lemonade) | 1/1/unknown -> 2/2/2
+A small mix-and-serve drink with ground mint and small spice measures; no heat control.
+https://en.wikibooks.org/wiki/Cookbook:Jal-jeera_(Cumin_Mango_Lemonade)
+
+97. Garlic and Tarragon Dressing | 1/1/unknown -> 1/1/2
+Measure and combine a small cold dressing; no knife work or timed cooking is stated.
+https://en.wikibooks.org/wiki/Cookbook:Garlic_and_Tarragon_Dressing
+
+98. Italian White Bean Soup | 2/3/unknown -> 6/5/7
+Drain and purée hot beans, transfer and reheat in stages, then incorporate egg yolks and cream.
+https://en.wikibooks.org/wiki/Cookbook:Italian_White_Bean_Soup
+
+99. Sour Mix (Vegan) | 1/1/unknown -> 2/2/3
+Combine four liquids using stated ratios; the instructions begin with prepared syrups and juices.
+https://en.wikibooks.org/wiki/Cookbook:Sour_Mix_(Vegan)
+
+100. Nesquik à la Café | 1/1/unknown -> 1/1/2
+Measure powders and stir in hot water to a preferred consistency; the drink is a simple assembly.
+https://en.wikibooks.org/wiki/Cookbook:Nesquik_%C3%A0_la_Caf%C3%A9

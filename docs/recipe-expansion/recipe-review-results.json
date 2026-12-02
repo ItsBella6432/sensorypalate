@@ -1,0 +1,2273 @@
+{
+  "source": {
+    "name": "Wikibooks Cookbook",
+    "snapshot": "2024-07-31",
+    "publisher_url": "https://huggingface.co/datasets/gossminn/wikibooks-cookbook/tree/49fb73e",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "Section extraction, whitespace normalization, deduplication, and derived draft fields."
+  },
+  "scope": "Only the 100 recipes in the fixed, stratified sample. Descriptive results are restricted to this sample.",
+  "scale": "Energy, dexterity, and precision each use 1 to 10. null indicates insufficient information for the dimension.",
+  "rubric_reference": "docs/nhlbi-project-ratings.md",
+  "evaluation_limitations": "Instruction-based estimates. No user cooking trial, independent rating, allergen assessment, or publication to Supabase was performed. Simple drinks, sauces and dressings are part of the source catalog.",
+  "summary": {
+    "reviewed": 100,
+    "recipes_with_score_changes": 100,
+    "complete_before": 75,
+    "complete_after": 96,
+    "thresholds": [
+      {
+        "cap": 3,
+        "before": 25,
+        "after": 8
+      },
+      {
+        "cap": 5,
+        "before": 50,
+        "after": 39
+      },
+      {
+        "cap": 10,
+        "before": 75,
+        "after": 96
+      }
+    ],
+    "original_strata": [
+      {
+        "original_stratum": "3_or_lower",
+        "reviewed": 25,
+        "complete_before": 25,
+        "complete_after": 23,
+        "matches_at_3_before": 25,
+        "matches_at_3_after": 0
+      },
+      {
+        "original_stratum": "4_to_5",
+        "reviewed": 25,
+        "complete_before": 25,
+        "complete_after": 23,
+        "matches_at_3_before": 0,
+        "matches_at_3_after": 0
+      },
+      {
+        "original_stratum": "6_to_10",
+        "reviewed": 25,
+        "complete_before": 25,
+        "complete_after": 25,
+        "matches_at_3_before": 0,
+        "matches_at_3_after": 0
+      },
+      {
+        "original_stratum": "incomplete",
+        "reviewed": 25,
+        "complete_before": 0,
+        "complete_after": 25,
+        "matches_at_3_before": 0,
+        "matches_at_3_after": 8
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "item": 1,
+      "id": "wikibooks-d8f0060af38bda4e77c15b3d",
+      "title": "Memphis-Style BBQ Ribs",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Memphis-Style_BBQ_Ribs",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "3936b02fb1119c89afa85c668863c34cf1bd69e5db7b4aae0654e14311bf7395",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handles and carves a slab, reduces sauce, bastes repeatedly, and monitors a multi-stage grill and doneness."
+    },
+    {
+      "item": 2,
+      "id": "wikibooks-36107e19e7d9b32941e3a078",
+      "title": "Kheer (Rice Pudding)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Kheer_(Rice_Pudding)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "1e5f7eec2552b1717d23ad8117808a96c03e1d5d1188943685e18cd5d8ade4d4",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 2,
+        "precision": 5
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Regular stirring to prevent scorching and judging thickness require active attention; grinding cardamom adds handling."
+    },
+    {
+      "item": 3,
+      "id": "wikibooks-5dcf12793a30f46bae7be1b8",
+      "title": "Deep Fried Lentil Dough Balls (Punugu)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Deep_Fried_Lentil_Dough_Balls_(Punugu)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "0aa214d9d7c03101b34d8509b98d0b38142dda61fda4ae898e98f3301824d370",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 6
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Chopped vegetables, grinding batter, shaping portions, and hot-oil frying require multiple coordinated stages."
+    },
+    {
+      "item": 4,
+      "id": "wikibooks-52fbdddb934252303e0c62d1",
+      "title": "Fura Da Nono (Milk and Kefir Porridge)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Fura_Da_Nono_(Milk_and_Kefir_Porridge)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "32e5106a09ecff7ecae963f894083f67deca2c92716beb16ab0627cd3824b542",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Hot-water draining, blending, cooking until thick, and transferring dough require effort and handling; ingredient amounts are unspecified."
+    },
+    {
+      "item": 5,
+      "id": "wikibooks-61232b195d1cdc89119326e6",
+      "title": "Rye Bread",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Rye_Bread",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "c0081065f9103a67de873ade200a097ffba33b0b3174841daad37a0dd216fec5",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 5,
+        "precision": 6
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Large dense dough batch, three pans, repeated fork work, and texture judgment add demands; rising is passive."
+    },
+    {
+      "item": 6,
+      "id": "wikibooks-2ff8eb2c79995330277a9cf3",
+      "title": "Applewood Bacon",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Applewood_Bacon",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "a2c9681e2b1e83a6e878591cfa4cfc734d07b8dca2740de7142e2edf1d05c3ba",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Large brine volume, pork handling and slicing, repeated transfers, and multiple smoking stages."
+    },
+    {
+      "item": 7,
+      "id": "wikibooks-48165d128c84103595197c4e",
+      "title": "Champorado (Chocolate Rice Porridge)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Champorado_(Chocolate_Rice_Porridge)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "cd15586325813c695fa613334707efe9e5203edc5f6baee2cb3c8244b0dd5bea",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 3,
+        "precision": 4
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Washing rice twice and recurrent stirring raise energy; boil-to-simmer and finished thickness need judgment."
+    },
+    {
+      "item": 8,
+      "id": "wikibooks-ece834e90ece2c40c51897a1",
+      "title": "Rice Bubble Cake",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Rice_Bubble_Cake",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "6d28293a5474a1bbd2c29d460065d943b8a0d871cf78f0a9d901c9b1366eff23",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 5
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Stir a sticky mixture, press it into a tin, and cut it before setting; monitor browning."
+    },
+    {
+      "item": 9,
+      "id": "wikibooks-57961a2c2f49b1fbad9e39ed",
+      "title": "Boiled Custard",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Boiled_Custard",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "b308086e508fb2f789e78be5b2fe72144a0f903a635b75cf8bd9d7dc04e9c771",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 3,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Gradual hot-milk tempering and stirring to a coating consistency while preventing boiling drive precision."
+    },
+    {
+      "item": 10,
+      "id": "wikibooks-a76aa01462f2dc1088a06a3a",
+      "title": "Glazed Sweet Potatoes",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Glazed_Sweet_Potatoes",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "712bc932c7ab4745cc7a8dbee5d7fb1115e6fb44b98c39b09cc7ccf8665d2988",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 4
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Drain a large can and turn pieces repeatedly; control a short syrup cook."
+    },
+    {
+      "item": 11,
+      "id": "wikibooks-8009d4f255a12f960d02ce42",
+      "title": "Apple with Mustard and Goat Cheese",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Apple_with_Mustard_and_Goat_Cheese",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "c3f56a637ec83c7dda928a687e0f973aa8ee34acc24ab3472ba2e5233e406a91",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Quarter-inch crosswise cuts and spreading require hand control, while overall effort is low."
+    },
+    {
+      "item": 12,
+      "id": "wikibooks-d74bd020434206716a4f765b",
+      "title": "Smothered Okra",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Smothered_Okra",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "9e4e950e0c1a27432c60f823b37580343e1e4dec3ccf773451d8810d22d45b03",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Trim okra and prepare several vegetables, then sequence sautéing and judge texture and color."
+    },
+    {
+      "item": 13,
+      "id": "wikibooks-0420df1cdbbdb548863c5ec7",
+      "title": "Bumbleberry Souffle",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Bumbleberry_Souffle",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "0a190371f4a0c8fd58e24aab78028297eb48d51f186045e45c9d6e7ab3e807cd",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 2,
+        "precision": null
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_with_unknown",
+      "rationale": "Simple mixing and baking, but the egg count is unspecified, so the mixture and precision demand cannot be fully assessed."
+    },
+    {
+      "item": 14,
+      "id": "wikibooks-cb3814e6bf1a96f5d636e570",
+      "title": "Oven-Fried Chicken Breasts",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Oven-Fried_Chicken_Breasts",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "19e6ec9a8a4f467f6b813be99c571db2d84bd30a875b8007b3db86ca6a1d40d4",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Dip and coat individual chicken pieces, insert a probe, and manage baking doneness."
+    },
+    {
+      "item": 15,
+      "id": "wikibooks-a4ee84a66123f29cd7b10acd",
+      "title": "Pikelet (Australian Mini Pancakes)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Pikelet_(Australian_Mini_Pancakes)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "0aebe48678743e8c491df44300cb88430714767e899ffd739960c0618ce3a89f",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mix thick yeast batter and repeatedly portion and flip mini pancakes on a hot griddle within short windows."
+    },
+    {
+      "item": 16,
+      "id": "wikibooks-745055b52a5603461330d66a",
+      "title": "Ham Sauce (Modern)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Ham_Sauce_(Modern)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "6bff4107c53c658c8e8aa021fa3ff60abaaee73a98c719c12893464207ec2fef",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Cutting meat into strips drives dexterity; the short sauté and simmer are otherwise simple."
+    },
+    {
+      "item": 17,
+      "id": "wikibooks-f8d62d7f6a40fbf597b4c334",
+      "title": "Breaded Fried Oysters",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Breaded_Fried_Oysters",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "2f51287d3a2636abecaf84c85891c9b83a2536f76eff1131d2cb28376f43e1d0",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handle each oyster individually, maintain multiple coating stations, and fry in short batches."
+    },
+    {
+      "item": 18,
+      "id": "wikibooks-a1259d1dc21cf954caf9252e",
+      "title": "Firecracker Ribs",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Firecracker_Ribs",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "2717b30ae93c9a0a3942c9f3438cc436d266285cd0c91a90f457a04aa61d361d",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Use a foil pouch, handle hot liquid, reduce sauce, and watch the broiler closely."
+    },
+    {
+      "item": 19,
+      "id": "wikibooks-233b3146bb718fc6c5ad7e49",
+      "title": "Quinoa (Cooked)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Quinoa_(Cooked)",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "18cf7878152b6545a6414ef56e95120e1d639ec2a5d34003d27f1eb0686f1e90",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Soaking is passive; repeated wet-grain draining drives dexterity; simmer timing is straightforward."
+    },
+    {
+      "item": 20,
+      "id": "wikibooks-9e76add5112789c4e5c5f42a",
+      "title": "OpenCola",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:OpenCola",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "8c9c5efe4387ae344a6950eea1d6bf57573826612df2ce5dbfe58b39125fe313",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 8
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Numerous small-volume and drop measurements plus gallon-scale mixing and dilution demand precision."
+    },
+    {
+      "item": 21,
+      "id": "wikibooks-b27c7ae1898acf042beb0484",
+      "title": "Yellow Split Pea Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Yellow_Split_Pea_Soup",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "c9a3d245afd5639cc392b937908e95241cde47d69a23057455bb571a38b3d575",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Chop or dice several vegetables, then use one large pot and simmer with broad timing."
+    },
+    {
+      "item": 22,
+      "id": "wikibooks-b29cfca1bec8231e96463d7a",
+      "title": "Strawberry Rhubarb Pie",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Strawberry_Rhubarb_Pie",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "759ad1ecc63c3887b02a9783d88c9b589b81228a86ed2b22f0741919ee98cf7f",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": null
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_with_unknown",
+      "rationale": "Repeated trimming and cutting are clear, but pastry assembly and baking are delegated to another recipe."
+    },
+    {
+      "item": 23,
+      "id": "wikibooks-38bf807ef948de0a594f3caa",
+      "title": "Steak and Kidney Pudding",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Steak_and_Kidney_Pudding",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "228153aa5bdd3c0943faa2bcc6aa24eff397170c8e92e25099d86841daf5e5c6",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 7,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Repeated meat cuts and layered pastry, seal and tie a cloth, and replenish boiling water throughout cooking."
+    },
+    {
+      "item": 24,
+      "id": "wikibooks-7e220a5c140d271988f80c97",
+      "title": "Leong's Cashew Chicken",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Leong%27s_Cashew_Chicken",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "bd85445a015d6fc9823b8727971bcc55c4cd1cfd20eaa81fd1f658e0148122e5",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 7
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Deboning, bite-size cutting and coating are followed by frying and a separate sauce thickening stage."
+    },
+    {
+      "item": 25,
+      "id": "wikibooks-d34552d3b9ef973d047971a6",
+      "title": "Grilled Vegetable Sandwich",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Grilled_Vegetable_Sandwich",
+      "original_stratum": "3_or_lower",
+      "source_text_sha256": "cd51aea05a53c8ec7dec96172c656900bd4503b6aaf3d6918bc87cf931446ddd",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 4
+      },
+      "low_cap_before": true,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Slicing vegetables and assembling the sandwich take hand control; watch the broiler for browning."
+    },
+    {
+      "item": 26,
+      "id": "wikibooks-6e0a2d5ed423941154eb7874",
+      "title": "Cream of Duck and Mushroom Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Cream_of_Duck_and_Mushroom_Soup",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "9481085c9b21ef4b67fea5544b8f58339e8d3d98dba172c1c82d94e2c5209074",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mushroom and duck prep, yolk handling, slow addition, and continual stirring to thicken the soup."
+    },
+    {
+      "item": 27,
+      "id": "wikibooks-5cb344089e27666514eced08",
+      "title": "Drunken Shrimp",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Drunken_Shrimp",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "4da8e606393f54224d35222ac45922597df51b43ea1b98dff710e8a6591765c3",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Move and drain 48 shrimp quickly, judge partial doneness, then deglaze and carefully finish simmering."
+    },
+    {
+      "item": 28,
+      "id": "wikibooks-e5fba46a2b69bb285feccaf1",
+      "title": "Sharbat bil Loz",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sharbat_bil_Loz",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "6c4cc23e8d533ff7caeb6487cb4055678025067c8879aadd3249c9ba789991d6",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Grind almonds, strain through cloth, squeeze pulp, and stir a heavy pan through boiling and simmering."
+    },
+    {
+      "item": 29,
+      "id": "wikibooks-b1d539d68d8d7fa939560832",
+      "title": "Simple Boiled Chickpeas",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Simple_Boiled_Chickpeas",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "4b67490b2ba57468d3633d3817b525cdf40e95cf7fbda4bfa82feef2192fe0ad",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 5,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Chop celery and drain soaked and cooked chickpeas; tenderness and cooking time are flexible."
+    },
+    {
+      "item": 30,
+      "id": "wikibooks-75827a8dc6394523cac0ee9e",
+      "title": "Vanilla Fudge II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Vanilla_Fudge_II",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "ed5d5607de0d420b1477ad938d7fd1ccc4235ecd6409dda38023f69833c0a188",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 3,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Stir continuously through the timed boil, mix thick fudge, pour it hot, and cut after setting."
+    },
+    {
+      "item": 31,
+      "id": "wikibooks-dd4a84ee7c53bb58bfb900c2",
+      "title": "Pasta with Vegetables",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Pasta_with_Vegetables",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "aee0ed0d603a58634e2469f59bd5287bd25542ff543b0762b1254f7dcdc0e2b8",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 5,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Several vegetables require chopping, and draining a two-liter pot adds handling; two timed boils."
+    },
+    {
+      "item": 32,
+      "id": "wikibooks-6c4dc7224b37cf72bfdcdcb7",
+      "title": "Pepper-Crusted Chicken",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Pepper-Crusted_Chicken",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "13c2700bf0f7abaf56b1e953e8d9e00e1f2781df1241bd16ddc128e957397618",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Dredge four pieces and handle a heavy hot skillet; sear briefly, probe, bake, and deglaze."
+    },
+    {
+      "item": 33,
+      "id": "wikibooks-66a28cdcdce019ec1f0f2c31",
+      "title": "California Fusion Peach Salsa",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:California_Fusion_Peach_Salsa",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "ac46eecb9ae14a4da40815d337b3e762144dc8f150355d90dcb626d906034fb3",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 5,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Drain and chop canned peaches, slice onions thinly, and chop herbs; mixing and chilling are forgiving."
+    },
+    {
+      "item": 34,
+      "id": "wikibooks-2e8d8d8512c993bca2189c21",
+      "title": "Oven Pancakes",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Oven_Pancakes",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "35ed0c4d73275cb5b7c2b748d90705094eee87196aee47d0142dd6c5e28b3b96",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Pour and handle a hot-oil skillet; add vinegar and pour immediately, then use a short bake window."
+    },
+    {
+      "item": 35,
+      "id": "wikibooks-a1eb19116616c745ee64c396",
+      "title": "Manhattan Clam Chowder II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Manhattan_Clam_Chowder_II",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "ab8a3b4d9f3631e63adc17c23cab1037e7e1b8c485e65ad3c01bedbb6dbfc345",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Prepare many vegetables, strain and chop clams, and stage a soup in a heavy pot."
+    },
+    {
+      "item": 36,
+      "id": "wikibooks-8209ab1dc69cd5a4fb340157",
+      "title": "Calzone",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Calzone",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "7b4c282548f916dcbc07059cf46d97b56a4379a2240b2666c29eb1d327ccd92c",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Roll, fill, fold, and seal dough with a fork; bake for a short interval and check browning."
+    },
+    {
+      "item": 37,
+      "id": "wikibooks-44fb66060077b3a99782017f",
+      "title": "Deep Fried Chiles Stuffed with Potato (Mirchi Bada)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Deep_Fried_Chiles_Stuffed_with_Potato_(Mirchi_Bada)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "d5fb66e53ab8b0692362beac860deeb0f04cb1fc54647894aa3c0e1be4783651",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 7,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Slit and seed chiles, boil and mash potatoes, stuff and coat each chile, then deep fry."
+    },
+    {
+      "item": 38,
+      "id": "wikibooks-10c7bcafa292c9f4d25e8043",
+      "title": "Boeuf Bourguignon",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Boeuf_Bourguignon",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "a6f00f59cb9fb7103acb3d28e961bb1d0737efcc4dc718deb1e560989710a07b",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 3,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Cut a kilogram of beef and several vegetables; brown meat in batches, deglaze, and monitor stew."
+    },
+    {
+      "item": 39,
+      "id": "wikibooks-464f6a32bde7478a30f1f2b6",
+      "title": "Nigerian Efo Igbo Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Nigerian_Efo_Igbo_Soup",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "cb614a587dd306cc9a733d9581ba5229252aed349bdc2ee6392b8f242a17657d",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 3,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Wash leaves and blend aromatics; meat and paste cook in stages with a brief final steaming window."
+    },
+    {
+      "item": 40,
+      "id": "wikibooks-f418018164afebd94e41f70c",
+      "title": "Gambas al Ajillo (Garlic Shrimp)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Gambas_al_Ajillo_(Garlic_Shrimp)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "9c6e00e47e9bf2794c17b9883fa794d87048ac11cace773e678850b05bbc5174",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 5,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Finely mince garlic, chop parsley, juice lemon, and stir shrimp rapidly without burning garlic."
+    },
+    {
+      "item": 41,
+      "id": "wikibooks-77b0a4202c46b083e1aa38a7",
+      "title": "Microwave Lemon Puddings",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Microwave_Lemon_Puddings",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "1aa3bfceb2999af578ced08983bb298ea5134394c4510d964632d8c1f633c528",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 4,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Zest and juice citrus, fold batter, portion four ramekins, then microwave for a fixed time."
+    },
+    {
+      "item": 42,
+      "id": "wikibooks-74d892dea711619399ca5f4d",
+      "title": "Balangu (Nigerian Spiced Ram Meat)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Balangu_(Nigerian_Spiced_Ram_Meat)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "c5256734af665ed63e2bcd892f4dbfa8f3c56fde1e071ff368f8d828ad5f104b",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 5,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": null
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_with_unknown",
+      "rationale": "Drain and cut the meat, season and brush it; oven instructions omit time, heat, and doneness guidance."
+    },
+    {
+      "item": 43,
+      "id": "wikibooks-82428f59d48148552f3bdf48",
+      "title": "Oatmeal Cookies II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Oatmeal_Cookies_II",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "1ad7466a93be520e3b9f98f4fdfae707063a38557a5a4f7591e93daa0c0fa654",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mix and repeatedly portion uniform cookie mounds; control spacing and a short bake."
+    },
+    {
+      "item": 44,
+      "id": "wikibooks-46d7d0bafc3b4f866706b6d3",
+      "title": "Yellow Curry Paste",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Yellow_Curry_Paste",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "9c2795acdf120c6168e1279911abe34375c2d73724132521a2386f3ac4b3ee1c",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Seed and chop chiles and aromatics, then repeatedly grind ingredients by hand; time seed toasting."
+    },
+    {
+      "item": 45,
+      "id": "wikibooks-89d4d05d13ff027d772ac26a",
+      "title": "Barbecue Sauce (Sweet)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Barbecue_Sauce_(Sweet)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "704c5db9253b612ea4a35872ab316371ce7afeb5bd711f40109dafb7fa31e381",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": null
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_with_unknown",
+      "rationale": "The sauce is a simple simmer, but the instructions continue into unlisted chicken or pork without a doneness cue."
+    },
+    {
+      "item": 46,
+      "id": "wikibooks-4e1e92da111ce707b87c39fd",
+      "title": "Bulgogi",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Bulgogi",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "6892e3eb035967b526012dd1441896e9c77f6eb7698ac5064eaea27fcf94bfed",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 5,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Paper-thin beef slicing, bias-cut onions and minced garlic drive dexterity; grilling guidance is sparse."
+    },
+    {
+      "item": 47,
+      "id": "wikibooks-2e9c145fef69ab6c9b91a585",
+      "title": "Injera (Ethiopian Teff Flatbread)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Injera_(Ethiopian_Teff_Flatbread)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "a8fd0d663e74a21464de6db29fe9933b02d0d82041ef01ac5ff4edf47b6526cb",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Ladle successive thin rounds in a spiral and judge fermentation, hole formation, and edge release."
+    },
+    {
+      "item": 48,
+      "id": "wikibooks-db7f11929378a2a37994bb42",
+      "title": "American Marinara Sauce I",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:American_Marinara_Sauce_I",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "7a0a6366d8cf959f952aec330205544aaaa3a3ef9cf200039ededa05f38deee0",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Dice and mince, hand-crush tomatoes into a pot, stage short sautés, and adjust consistency and seasoning."
+    },
+    {
+      "item": 49,
+      "id": "wikibooks-388eaafd4cdc0449d1df7975",
+      "title": "Rice Pudding",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Rice_Pudding",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "a2e16d88e19b9e5311fc220bfb1d0a3c47931be739a6baf596e2e78a4495c64a",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handle a large filled casserole and water bath; mix ingredients and judge the final set."
+    },
+    {
+      "item": 50,
+      "id": "wikibooks-5739369b137375c58b88fda0",
+      "title": "Kugelis (Lithuanian Baked Potato Pudding)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Kugelis_(Lithuanian_Baked_Potato_Pudding)",
+      "original_stratum": "4_to_5",
+      "source_text_sha256": "1449b504b249e23914217f6fa72df592418d8a1359e0687b777b5f2a99af870c",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 8,
+        "dexterity": 7,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Peel and grate five pounds of potatoes plus onions, fry bacon, and handle a nearly full heavy pan."
+    },
+    {
+      "item": 51,
+      "id": "wikibooks-1bfa4b8311e6d0ce1aaadf8f",
+      "title": "Buuz (Mongolian Meat Dumplings)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Buuz_(Mongolian_Meat_Dumplings)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "2e0d39fbab60d88dc34b65059e701499ebeeecb561dc8a28b7b624fe5ef50a9c",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 8,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 7,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Knead and portion dough, fold ten filled dumplings, space them in a hot steamer, and manage steaming."
+    },
+    {
+      "item": 52,
+      "id": "wikibooks-d56d9776051c20bf9948d76e",
+      "title": "Eel Chowder",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Eel_Chowder",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "42ce116e60a35ca9aa8ecc670d80e78da6e9eb5d1f1425c3cbdc1a0240b3947f",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 8,
+        "precision": 6
+      },
+      "reviewed_scores": {
+        "energy": 8,
+        "dexterity": 7,
+        "precision": 8
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Peel and cut fish, vegetables, and pears; coordinate several pots, then strain and combine hot liquids."
+    },
+    {
+      "item": 53,
+      "id": "wikibooks-e072e74f58a88b86f184c086",
+      "title": "Chicken Tagine with Lemon and Olives",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Tagine_with_Lemon_and_Olives",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "7b44c304ceb0563f96e9d04e2aa9184bc8364d2734cc43195bc4e8a562efa9e0",
+      "candidate_scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Grating, zesting, mincing, and dredging add prep; sear in batches and manage staged aromatics and simmering."
+    },
+    {
+      "item": 54,
+      "id": "wikibooks-de0ecc23af8b2c0d469ea1d4",
+      "title": "Cinnamon Glazed Apples",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Cinnamon_Glazed_Apples",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "fa299c1524165d326f5f37b81958e24f995e219824a1d59772e1278dabaf1ed7",
+      "candidate_scores": {
+        "energy": 8,
+        "dexterity": 3,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 8
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Even apple wedges and continuous whisking matter; browning and flambé require close timing and heat control."
+    },
+    {
+      "item": 55,
+      "id": "wikibooks-d06af476e50611ce5843704f",
+      "title": "Hartshorne Catsup for Sea-stores II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Hartshorne_Catsup_for_Sea-stores_II",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "37140c3b7292ccaada3058824c0e2455fc0ab7ba97974406c80c07bfb878b47b",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 7,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Bone and chop many anchovies and finely chop shallots; reduce to a target volume and strain a large batch."
+    },
+    {
+      "item": 56,
+      "id": "wikibooks-7d7222c53727b3abcb6cc309",
+      "title": "Nigerian Doughnut",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Nigerian_Doughnut",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "0d0e753510b4c194249fdb7751c26af54e3b0dad5d03079c5c628b30274757da",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 8,
+        "precision": 7
+      },
+      "reviewed_scores": {
+        "energy": 8,
+        "dexterity": 7,
+        "precision": 8
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Knead, roll and recut dough, repeat handling in batches, and coordinate proofing and oil temperature."
+    },
+    {
+      "item": 57,
+      "id": "wikibooks-55f1883bf09c2c5a39d2e1d7",
+      "title": "Mực Nhồi Thịt (Vietnamese Stuffed Squid)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:M%E1%BB%B1c_Nh%E1%BB%93i_Th%E1%BB%8Bt_(Vietnamese_Stuffed_Squid)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "8728f449877e2ce6c8cc4b4d680a0baeb337300a7f66e231d14c01e16a9d4f11",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 7,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 8,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Prep many components, stuff twelve squid and secure individual openings; baking is one monitored stage."
+    },
+    {
+      "item": 58,
+      "id": "wikibooks-c80c7b6498e2ffc548c02292",
+      "title": "Garlic Bread",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Garlic_Bread",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "e3e2ba8c0810ddc2e7c04882606f9b18fb3e90cda3779694af0264f68400d57e",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 9,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Cut diagonal slits without severing the loaf, mince garlic and work spread into the slits; bake for a broad interval."
+    },
+    {
+      "item": 59,
+      "id": "wikibooks-be77daebdc43f72ed982dc85",
+      "title": "Olive Ascolane (Stuffed Fried Olives)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Olive_Ascolane_(Stuffed_Fried_Olives)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "149585be92047c4086d7c3e31e182f4b3912ecfd1ba77c122ac3a47b1948d5cf",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 9,
+        "precision": 6
+      },
+      "reviewed_scores": {
+        "energy": 8,
+        "dexterity": 9,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Grind cooked meats and individually assemble and coat about fifty small pieces before batch frying."
+    },
+    {
+      "item": 60,
+      "id": "wikibooks-d35d0f519ff4a168753ca7fa",
+      "title": "Spicy Chicken Cutlets",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Spicy_Chicken_Cutlets",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "83814adf5ef30b1c1791ba32a777e6a855d64a67b2d77a67f2de28603a421ad3",
+      "candidate_scores": {
+        "energy": 7,
+        "dexterity": 5,
+        "precision": 8
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 8
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Thin slicing, coating, quick searing, hot transfer and reducing and thickening a sauce in short stages."
+    },
+    {
+      "item": 61,
+      "id": "wikibooks-70b12414d8bd741416d95eb3",
+      "title": "Brown Sugar Nutmeg Cookies",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Brown_Sugar_Nutmeg_Cookies",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "6d56ca62824577f46119cabd5cd85a13ab8be82bdad447e7f0e2293c2e6aea6e",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mix a substantial batch, shape a measured log and repeatedly slice quarter-inch pieces; short bake."
+    },
+    {
+      "item": 62,
+      "id": "wikibooks-4c77d5c7e02adb0c7523ee5f",
+      "title": "Asian-Inspired Chicken Salad",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Asian-Inspired_Chicken_Salad",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "68145c88416175115258de604a78755bf3e00b14731fc36fc9a3a483e788ebe2",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 8,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 7,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Thin cutting and julienning drive dexterity; repeated draining and a 30-second blanch require coordination."
+    },
+    {
+      "item": 63,
+      "id": "wikibooks-ebd641058cd2df0ba56747e8",
+      "title": "Egg Noodles II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Egg_Noodles_II",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "dd5b01f571f4275402aa55c95c9471eb4c64761f0bb0e528e13e3eb7cc565947",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 7,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Knead, roll dough to a narrow thickness, cut uniformly narrow noodles and judge doneness."
+    },
+    {
+      "item": 64,
+      "id": "wikibooks-6e3d5a8bee19cb30f845e6b3",
+      "title": "Tres Leches Cake I",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Tres_Leches_Cake_I",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "4c1b49f6c56d6b8d2214b11848c72dea76f18a38e3102a330221e6e46cf2ffb9",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 1,
+        "precision": 4
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 9
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Separate eggs, stage mixing and soaking, then prepare meringue and toast it within a very short color window."
+    },
+    {
+      "item": 65,
+      "id": "wikibooks-47ba176d4e4f89e50392a097",
+      "title": "Pumpkin Roll",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Pumpkin_Roll",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "5ae222ee76a5c3f093eb7a7d583def73e7b3015cae6d641d79609a172ff8aeb2",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 8,
+        "precision": 8
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mix batter and filling, handle a warm sheet cake, flip and roll it before cooling, then fill and roll again."
+    },
+    {
+      "item": 66,
+      "id": "wikibooks-009a23c8d9bf5a2a300dfe0e",
+      "title": "Jerk Grilled Salmon",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Jerk_Grilled_Salmon",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "c9c93d071ff1e6b2cc14292a2b2dd358447101dbdb4e1371e374d3e462bab92c",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Prepare marinade and manage hot charcoal and grill tools; turn salmon and judge doneness."
+    },
+    {
+      "item": 67,
+      "id": "wikibooks-d08a2bf2d22db31d36c75cd0",
+      "title": "Spicy Cheddar Dip with Olives",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Spicy_Cheddar_Dip_with_Olives",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "280c4415e4f1226d21d37c34ddfec95febd6a969676cc10c8080da9c242b0ec6",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Slice and separate pitas and prepare small garnishes; monitor toasting and repeated microwave-mix cycles."
+    },
+    {
+      "item": 68,
+      "id": "wikibooks-d287c21a726c7a63b1fa271d",
+      "title": "Nigerian-Style Couscous",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Nigerian-Style_Couscous",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "8a96a92d81648fbd8c089fcce84e0beb043fbc5acf2637a7f855985d21fe44e1",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 2
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Onion and pepper prep, liver preparation and frying, and two staged pans before combining couscous."
+    },
+    {
+      "item": 69,
+      "id": "wikibooks-e946842334a54c784f4175f2",
+      "title": "Gyudon (Japanese Beef and Rice Bowl)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Gyudon_(Japanese_Beef_and_Rice_Bowl)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "2ccd3a6f08d29553d429a2604253c5a21bf8e41178652e667f906a3b5b8b71ff",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Peel soft eggs, drain meat, prepare garnishes, and coordinate sauce reduction and assembly."
+    },
+    {
+      "item": 70,
+      "id": "wikibooks-9254361aa8a743214e7823aa",
+      "title": "Turkey with Plantain Stuffing (Pavo Relleno de Mofongo)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Turkey_with_Plantain_Stuffing_(Pavo_Relleno_de_Mofongo)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "cc8edc520b579909e73904b393969bc97ab378d8453ca94be56cbe9f8b104956",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 10,
+        "precision": 10
+      },
+      "reviewed_scores": {
+        "energy": 9,
+        "dexterity": 8,
+        "precision": 9
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handle a fifteen-pound turkey, fry and mash plantains, secure stuffing, and coordinate turning and broiling."
+    },
+    {
+      "item": 71,
+      "id": "wikibooks-29ef0afc98018bd2e68c6b27",
+      "title": "Vanilla Ice Cream (Custard-Based)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Vanilla_Ice_Cream_(Custard-Based)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "d4251a748dcd64d75e3dded8142b0e8905300d5184508f9410a9049af1af8dfd",
+      "candidate_scores": {
+        "energy": 7,
+        "dexterity": 4,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Temper eggs with constant whisking, judge thickness, cool and fold whipped cream; alternate method repeats whisking."
+    },
+    {
+      "item": 72,
+      "id": "wikibooks-544c672fd8d889ad5d4efb4b",
+      "title": "Monkey Bread I",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Monkey_Bread_I",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "4f9bdb01aef0e345f82d9d4095cdd0eb02fc7c77fcbd5b191dc571a4e1d35fbb",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Quarter and coat many pieces, cook glaze, handle a hot heavy pan, and invert baked bread."
+    },
+    {
+      "item": 73,
+      "id": "wikibooks-2eb0c241d12b19cd553e4945",
+      "title": "Chicken Madras",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Madras",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "8de8aa034850e131f50345c85d9e441d14c98c3c88ba3c265045d3bca486f64f",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 3
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 6,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Dice chicken, finely chop aromatics, and coordinate several timed cooking stages and final reduction."
+    },
+    {
+      "item": 74,
+      "id": "wikibooks-9dfb064d4255fee9748a8e41",
+      "title": "Lemon Meringue Pie (American)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Lemon_Meringue_Pie_(American)",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "3944ee1e8adff9a187852d20a2b7657c5057e4f87f5cec51cab9f6ff964b33be",
+      "candidate_scores": {
+        "energy": 8,
+        "dexterity": 1,
+        "precision": 7
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 7,
+        "precision": 9
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Temper and thicken filling, stage meringue and judge peaks, then seal, shape, and monitor browning."
+    },
+    {
+      "item": 75,
+      "id": "wikibooks-8e12d4842b5a89cd98cb1b63",
+      "title": "Steak Melts",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Steak_Melts",
+      "original_stratum": "6_to_10",
+      "source_text_sha256": "e49e6918082aaa73099eb3799376912763759f3613e40fb6756a848f5f551260",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 6
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 5,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Slice cooked steaks thinly on the bias and assemble sandwiches; monitor a hot griddle for even browning."
+    },
+    {
+      "item": 76,
+      "id": "wikibooks-762c518969dd8eed639b8c07",
+      "title": "Chocolate Sandesh",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chocolate_Sandesh",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "704a8ce6600816902375d8b305eef14a1935e161f23f699d2f001c0d164c4e0f",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Mash paneer and shape eight portions; equal sizes are approximate and chilling is passive."
+    },
+    {
+      "item": 77,
+      "id": "wikibooks-afde3fd319c1326948078020",
+      "title": "Italian Dressing II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Italian_Dressing_II",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "0ac8c4d39cf9264da23350780d219861fd5e1c4a8edba7fbc4b0a891749c2091",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": 3
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Chop and grate two ingredients, pierce a garlic clove, and shake dressing vigorously."
+    },
+    {
+      "item": 78,
+      "id": "wikibooks-ddec024c335c1d4c808f7db3",
+      "title": "Homemade Paneer",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Homemade_Paneer",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "b6360a1a6b9feebdbd610c253e4c86d5d1eb9cfba36b8b5c36eaebf414f733bb",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handle and strain three liters of hot curds through cloth, then press firmly; heat transition requires attention."
+    },
+    {
+      "item": 79,
+      "id": "wikibooks-40dd1bbed78351e10278aac4",
+      "title": "Boiled Ona (Nigerian Boiled Bitter Yam)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Boiled_Ona_(Nigerian_Boiled_Bitter_Yam)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "f618afbf18d7352648b983935670a3c5e2a365d5732065c7567dbbef7d5faf30",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 6,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 5,
+        "precision": 3
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Cut and peel firm yam, drain hot water, and boil to a broad softness cue; preparation is repeated in the text."
+    },
+    {
+      "item": 80,
+      "id": "wikibooks-424a4cabd1557d156dc89480",
+      "title": "Peanut Sauce (Vegan)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Peanut_Sauce_(Vegan)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "666735137b87b4679f217a2d6b5359627436194c57c2f3706b46c923d6294ccd",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 2,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Mix a small sauce and add water last; simple measuring and minimal handling."
+    },
+    {
+      "item": 81,
+      "id": "wikibooks-5c6716325959f5be3e589cb3",
+      "title": "Sauerkraut II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sauerkraut_II",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "d39ca73f8d1d6546ac4b3f9a0c2ffdb0d8edfc2acb56d7d5bcefedabe1a10cd8",
+      "candidate_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Quarter, core, and shred five pounds of cabbage; pack firmly and manage repeated checks and a preservation step."
+    },
+    {
+      "item": 82,
+      "id": "wikibooks-6b46d3032fac1e1f7bea6753",
+      "title": "Pease Pudding",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Pease_Pudding",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "e27129e9a47bae007e5efa5289a6f19a1edab5e561b40497530091ee88ce9b0b",
+      "candidate_scores": {
+        "energy": 6,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Handle a pressure cooker across two cycles, remove the joint, and whisk the cooked peas."
+    },
+    {
+      "item": 83,
+      "id": "wikibooks-310c937793e98112ccb6c9cd",
+      "title": "Sadza (Zimbabwean Corn Porridge)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sadza_(Zimbabwean_Corn_Porridge)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "dce451599b93b812c844aa19f06d57f4f566947fbe3066badc7c5feedb20e09a",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 3,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Gradually add flour while stirring vigorously; judge lumps and final consistency across timed stages."
+    },
+    {
+      "item": 84,
+      "id": "wikibooks-adf2096b0cf0e94b65d9270d",
+      "title": "Mango Avocado Salsa",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Mango_Avocado_Salsa",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "4fc88bfdf9964b8d7eab13c26f8b8d3d6e9c41c2b6c27d74facd9a2bf2db5d39",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 6,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 6,
+        "precision": 3
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Seed and mince a chile, dice multiple soft fruits and an onion, chop herbs, then mix without heat."
+    },
+    {
+      "item": 85,
+      "id": "wikibooks-ec81d5f66b4f14e3f900e6af",
+      "title": "Sweet Mango Lassi",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sweet_Mango_Lassi",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "2f07118d33dfcdac8364b838060f381b9b73af22d022215c3356dd12c249d4af",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 2,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Handle a fairly large liquid batch and combine gradually; the process has a wide tolerance."
+    },
+    {
+      "item": 86,
+      "id": "wikibooks-2acf3e6773ba989fce551abc",
+      "title": "Gizdodo (Nigerian Gizzard and Plantains)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Gizdodo_(Nigerian_Gizzard_and_Plantains)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "fd9f3d2cc9b2f46dd20fd6993c58453624299d98662dcc81cd0b77d2f3fa7cc2",
+      "candidate_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 7,
+        "dexterity": 6,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Wash, cut, blend, and fry multiple components separately; coordinate doneness and a final simmer."
+    },
+    {
+      "item": 87,
+      "id": "wikibooks-26bb89f5bd2177798f5ce1e3",
+      "title": "Poundo Yam",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Poundo_Yam",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "dd087b19d9a000e2e68e223def8a55ca2857921b03333fec24749d56f8d70b7b",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 2,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Add flour gradually into hot water while stirring to prevent lumps; judge final consistency."
+    },
+    {
+      "item": 88,
+      "id": "wikibooks-539284f043440cd12119c189",
+      "title": "Chicken Brown Rice Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Brown_Rice_Soup",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "7855c3aa37e65c820648b45afd412faea76173476079099ced151590430415b0",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 3,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 8,
+        "dexterity": 6,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Prepare several pounds of vegetables and chicken, handle a very large stockpot, and stir frequently."
+    },
+    {
+      "item": 89,
+      "id": "wikibooks-e9a3bb00175fd6b5af5cdce8",
+      "title": "Waakye (Ghanian Rice and Beans)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Waakye_(Ghanian_Rice_and_Beans)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "f0fe4c42603de449570c4b435008aeadc0be4449f8de8b390dea9802c52b7db4",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 2,
+        "precision": 4
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Wash beans and rice; coordinate sequential simmering, tenderness checks, and water adjustment."
+    },
+    {
+      "item": 90,
+      "id": "wikibooks-0e5a5f30ebf16fab9f75b1cb",
+      "title": "Crème Saint-Honoré",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Cr%C3%A8me_Saint-Honor%C3%A9",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "02b3219fc6548046d2c6653f12bdc682376b9f7edbbd7510f78ff6ee149997f6",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 4,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 5,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Separate and whip egg whites through distinct peak stages, then fold them into hot prepared custard."
+    },
+    {
+      "item": 91,
+      "id": "wikibooks-e138b70175cb7e5428a37ddd",
+      "title": "Dalgona Coffee",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Dalgona_Coffee",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "6c3f98399db1c6f9c080306b7b470e6d24db83f31979fa841333d8f78514f75d",
+      "candidate_scores": {
+        "energy": 3,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 3,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "The manual option requires prolonged repeated whisking; judge foam before layering. A mixer reduces effort."
+    },
+    {
+      "item": 92,
+      "id": "wikibooks-ef343a157540c339d2002c5f",
+      "title": "Tiramisu Mousse",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Tiramisu_Mousse",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "3d49a364ca7ec20326c5272d8f99ab6c5be6f8b87cf966e07bf17ab1d578e582",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 4,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 3,
+        "dexterity": 4,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Beat yolks, whip cream to soft peaks, and fold gently before chilling."
+    },
+    {
+      "item": 93,
+      "id": "wikibooks-458ebd5ec4751a482a20c289",
+      "title": "Homemade Tahini",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Homemade_Tahini",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "6d4365323015a3b68390f7495d71ed13ee8c862567a289ffe50ccc5a8dcff1aa",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 5,
+        "dexterity": 4,
+        "precision": 6
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Toast small seeds without burning, then grind, scrape, and adjust consistency; manual grinding adds effort."
+    },
+    {
+      "item": 94,
+      "id": "wikibooks-f26af8e05dc15566d320bca0",
+      "title": "Brown Rice Breakfast Bowl",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Brown_Rice_Breakfast_Bowl",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "f0c07ee677ec388878210423d1a41e3cbf974bb8ad2550615f267a7c53a33d84",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": 1
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Chop four dates and combine them with cooked rice and other measured ingredients."
+    },
+    {
+      "item": 95,
+      "id": "wikibooks-66406b6d82ee24f5a1e73c8e",
+      "title": "Nigerian Barbecued Chicken Wings",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Nigerian_Barbecued_Chicken_Wings",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "a249c972ccf2f2da9647c3816304b03eb1d4fc58c9a63037e521fafbdf7f2704",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 4,
+        "dexterity": 4,
+        "precision": 5
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Coat individual wings and arrange them on tray or grill; monitor heat and cooking completion."
+    },
+    {
+      "item": 96,
+      "id": "wikibooks-c359b8ad07685407e5f96790",
+      "title": "Jal-jeera (Cumin Mango Lemonade)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Jal-jeera_(Cumin_Mango_Lemonade)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "6cd9beb6ea1479f3274273c98a47f75a948c8f6a6ba5c435a7e8ee80c01e9944",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 2,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "A small mix-and-serve drink with ground mint and small spice measures; no heat control."
+    },
+    {
+      "item": 97,
+      "id": "wikibooks-58673678a7562002b7470727",
+      "title": "Garlic and Tarragon Dressing",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Garlic_and_Tarragon_Dressing",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "fbacb9d449f12560d751c596a78c99f6be45a7e07bfd29a3c5a53210f1178c0b",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Measure and combine a small cold dressing; no knife work or timed cooking is stated."
+    },
+    {
+      "item": 98,
+      "id": "wikibooks-9f3926528a3c3ce1eb85549f",
+      "title": "Italian White Bean Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Italian_White_Bean_Soup",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "7551198ff27b76dee7adf9431036d0049861b49368e5001894635d1207c7638d",
+      "candidate_scores": {
+        "energy": 2,
+        "dexterity": 3,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 6,
+        "dexterity": 5,
+        "precision": 7
+      },
+      "low_cap_before": false,
+      "low_cap_after": false,
+      "review_status": "content_review_complete",
+      "rationale": "Drain and purée hot beans, transfer and reheat in stages, then incorporate egg yolks and cream."
+    },
+    {
+      "item": 99,
+      "id": "wikibooks-5708bf2833cf846371f62d04",
+      "title": "Sour Mix (Vegan)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sour_Mix_(Vegan)",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "9c30f17197850b43b12f34ae4ed39067a83e93aea0973fe10ad12b7d0354578d",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 2,
+        "dexterity": 2,
+        "precision": 3
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Combine four liquids using stated ratios; the instructions begin with prepared syrups and juices."
+    },
+    {
+      "item": 100,
+      "id": "wikibooks-618c517f898a1d72cba967e1",
+      "title": "Nesquik à la Café",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Nesquik_%C3%A0_la_Caf%C3%A9",
+      "original_stratum": "incomplete",
+      "source_text_sha256": "4df5e1bb1f9305aa8072eacfeb08c6f69cee21b8753cf2ead549da5a64747924",
+      "candidate_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": null
+      },
+      "reviewed_scores": {
+        "energy": 1,
+        "dexterity": 1,
+        "precision": 2
+      },
+      "low_cap_before": false,
+      "low_cap_after": true,
+      "review_status": "content_review_complete",
+      "rationale": "Measure powders and stir in hot water to a preferred consistency; the drink is a simple assembly."
+    }
+  ]
+}
