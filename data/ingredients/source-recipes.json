@@ -2372,33 +2372,6 @@
     "selected_scenario": null
   },
   {
-    "id": "22c5f420-d50d-45b4-980e-be94599169d3",
-    "steps": [
-      "Step 1",
-      "Step 2",
-      "Step 3"
-    ],
-    "title": "Recipe Two",
-    "ingredients": [
-      "Carrots",
-      "Peas",
-      "Potatoes",
-      "Another Ingredient",
-      "and this one too",
-      "and some very long complex and precise ingredient name too",
-      "and this",
-      "another",
-      "brown sugar",
-      "whole milk",
-      "oat milk",
-      "almond milk",
-      "cashews",
-      "whole grain wheat bread",
-      "80/20 ground beef"
-    ],
-    "selected_scenario": null
-  },
-  {
     "id": "dadb700b-58f4-5199-98e5-a1137d49f8d4",
     "steps": [
       "Add the first three ingredients to a large saucepan (large enough to later add the rice cereal) and melt over a medium heat",

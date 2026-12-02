@@ -12,6 +12,9 @@ import {
   selected,
   rawOnly,
 } from '../data/ingredients/curated-names.mjs';
+
+const placeholderRecipeTwoId = '22c5f420-d50d-45b4-980e-be94599169d3';
+
 export const keyOf = (text) =>
   text.replaceAll('\u00a0', ' ').trim().toLowerCase().replace(/\s+/g, ' ');
 export function requirementGroups(choice) {
@@ -67,6 +70,7 @@ export function buildIngredientMappings() {
   const reviews = source
     .filter(
       (r) =>
+        r.id !== placeholderRecipeTwoId &&
         Array.isArray(r.ingredients) &&
         Array.isArray(r.steps) &&
         r.ingredients.length > 0
