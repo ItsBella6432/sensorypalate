@@ -1,0 +1,135 @@
+{
+  "checked_on": "2026-12-01",
+  "scope": "Listed ingredient-name coverage; quantity and allergen safety are not established.",
+  "canonical_names": 137,
+  "aliases": 244,
+  "reviewed_occurrences": 221,
+  "unresolved_occurrences": 729,
+  "complete_recipes": 27,
+  "main_meals": [
+    {
+      "recipe_id": "91381131-8329-5fcd-a079-122aa64440a4",
+      "title": "20-Minute Chicken Creole",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "ea6912f6-6c5d-519a-a9a0-92d936603a4b",
+      "title": "Alaska Salmon Salad",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "be8f7c30-1c44-5fc2-a918-40477d0a8b76",
+      "title": "Asian-Style Steamed Salmon",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "62a4a807-5289-509c-a005-016346355a54",
+      "title": "Baked Fish",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "d8df7fe9-98d2-52f5-a057-0a9f67fdff04",
+      "title": "Baked Salmon Dijon",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "67c98f10-e4ff-5efe-a684-4159b1986bb2",
+      "title": "Baked Tilapia With Tomatoes",
+      "name_review_complete": false,
+      "unresolved_lines": [
+        "1½ tsp thyme"
+      ]
+    },
+    {
+      "recipe_id": "096132d4-35ec-50fd-ad73-83a8f04cecb4",
+      "title": "Chicken Chile Stew",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "9cb2b2a0-dd2d-5635-a86f-f621b1595b2c",
+      "title": "Chicken Madras",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "49e0c168-eab3-51b5-a841-1269ed6faf16",
+      "title": "Chicken Picadillo",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "15721932-8705-5b44-aed1-fbb197147b22",
+      "title": "Grilled Tuna With Chickpea and Spinach Salad",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "9520abbc-52b2-5bea-97c8-517848d299de",
+      "title": "Gyudon (Japanese Beef and Rice Bowl)",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "3c1b5c34-5c65-515d-b7c7-6bb05176c6ad",
+      "title": "Oven-Fried Chicken Breasts",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "e95ab209-4ee9-556c-bfc8-ff5d093dcf69",
+      "title": "Pasta with Vegetables",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "b3a69281-34fd-5dd3-88dc-7e74fcd665fb",
+      "title": "Pepper-Crusted Chicken",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "d4301f3d-0202-5437-a79e-10e1b0706f5d",
+      "title": "Steak Melts",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    }
+  ],
+  "source_follow_up": [
+    {
+      "recipe_id": "f7029a61-15fa-5444-9d2a-20c3cb5ff32d",
+      "title": "Barbecue Sauce (Sweet)",
+      "name_review_complete": false,
+      "unresolved_lines": [
+        "¼ teaspoon red pepper"
+      ]
+    },
+    {
+      "recipe_id": "1a9c1835-bea1-5451-ae15-1a7d5cc8e7e1",
+      "title": "Homemade Paneer",
+      "name_review_complete": true,
+      "unresolved_lines": []
+    },
+    {
+      "recipe_id": "fc235406-2318-5f99-bfea-ca7054f652bf",
+      "title": "Italian Dressing II",
+      "name_review_complete": false,
+      "unresolved_lines": [
+        "¼ tsp pepper"
+      ]
+    },
+    {
+      "recipe_id": "882c43ca-339d-5015-81b3-e1e247df7dee",
+      "title": "Oven Pancakes",
+      "name_review_complete": false,
+      "unresolved_lines": [
+        "2 teaspoons vanilla"
+      ]
+    }
+  ]
+}

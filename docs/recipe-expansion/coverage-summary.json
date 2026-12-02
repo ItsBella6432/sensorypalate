@@ -1,0 +1,129 @@
+{
+  "source": {
+    "name": "Wikibooks Cookbook",
+    "snapshot": "2024-07-31",
+    "publisher_url": "https://huggingface.co/datasets/gossminn/wikibooks-cookbook/tree/49fb73e",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "Section extraction, whitespace normalization, deduplication, and derived draft fields."
+  },
+  "source_sha256": "67fd704a6d9280742d2f217ad9f9e4f50921b84fcdefdff9bac749a518c4d46b",
+  "candidate_rubric_version": "1.0.0",
+  "matching_scope": "Offline effort coverage before allergy filtering. Complete scores required. Unreviewed candidates are excluded from the app.",
+  "input_rows": 3895,
+  "kept_rows": 3818,
+  "excluded_rows": 77,
+  "exclusions": {
+    "no_extracted_ingredients": 75,
+    "no_extracted_steps": 2
+  },
+  "possible_nhlbi_overlap_excluded_from_combined": 0,
+  "ingredient_rows": 33581,
+  "ingredient_rows_with_numeric_amount": 24379,
+  "ingredient_rows_with_standard_unit": 11115,
+  "ingredient_rows_with_canonical_id": 6479,
+  "rows_with_prose_extraction": 57,
+  "nhlbi_adopted_reference": {
+    "total": 25,
+    "complete": 25,
+    "profiles": [
+      {
+        "limit": 3,
+        "matches": 0,
+        "percent_of_all": 0,
+        "percent_of_complete": 0
+      },
+      {
+        "limit": 5,
+        "matches": 13,
+        "percent_of_all": 52,
+        "percent_of_complete": 52
+      },
+      {
+        "limit": 10,
+        "matches": 25,
+        "percent_of_all": 100,
+        "percent_of_complete": 100
+      }
+    ]
+  },
+  "nhlbi_same_heuristic": {
+    "total": 25,
+    "complete": 22,
+    "profiles": [
+      {
+        "limit": 3,
+        "matches": 2,
+        "percent_of_all": 8,
+        "percent_of_complete": 9.09
+      },
+      {
+        "limit": 5,
+        "matches": 7,
+        "percent_of_all": 28,
+        "percent_of_complete": 31.82
+      },
+      {
+        "limit": 10,
+        "matches": 22,
+        "percent_of_all": 88,
+        "percent_of_complete": 100
+      }
+    ]
+  },
+  "wikibooks_all_heuristic": {
+    "total": 3818,
+    "complete": 2724,
+    "profiles": [
+      {
+        "limit": 3,
+        "matches": 383,
+        "percent_of_all": 10.03,
+        "percent_of_complete": 14.06
+      },
+      {
+        "limit": 5,
+        "matches": 1397,
+        "percent_of_all": 36.59,
+        "percent_of_complete": 51.28
+      },
+      {
+        "limit": 10,
+        "matches": 2724,
+        "percent_of_all": 71.35,
+        "percent_of_complete": 100
+      }
+    ]
+  },
+  "combined_same_heuristic": {
+    "total": 3843,
+    "complete": 2746,
+    "profiles": [
+      {
+        "limit": 3,
+        "matches": 385,
+        "percent_of_all": 10.02,
+        "percent_of_complete": 14.02
+      },
+      {
+        "limit": 5,
+        "matches": 1404,
+        "percent_of_all": 36.53,
+        "percent_of_complete": 51.13
+      },
+      {
+        "limit": 10,
+        "matches": 2746,
+        "percent_of_all": 71.45,
+        "percent_of_complete": 100
+      }
+    ]
+  },
+  "audit_sample_prepared": 100,
+  "human_reviews_completed": 0,
+  "missing_scores_by_dimension": {
+    "energy": 14,
+    "dexterity": 28,
+    "precision": 1089
+  }
+}

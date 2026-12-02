@@ -1,0 +1,42 @@
+{
+  "checked_on": "2026-12-01",
+  "scope": "Source-name clarification only; not allergen, quantity, or user validation.",
+  "items": [
+    {
+      "title": "Homemade Paneer",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Homemade_Paneer",
+      "revision_id": 4600837,
+      "decision": "resolved_as_any_one_group",
+      "reason": "Both the ingredient list and milk-curdling step explicitly permit lemon juice or vinegar. Either named acid can satisfy one requirement; neither option is chosen for the user."
+    },
+    {
+      "title": "Barbecue Sauce (Sweet)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Barbecue_Sauce_(Sweet)",
+      "revision_id": 4613695,
+      "decision": "red_pepper_form_unresolved",
+      "reason": "The ingredient line still says red pepper without establishing cayenne, flakes, or another form. The ingredient link did not provide retrievable clarification. Keep unknown rather than match fresh bell pepper or cayenne by assumption."
+    },
+    {
+      "title": "Italian Dressing II",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Italian_Dressing_II",
+      "revision_id": 4516391,
+      "evidence": "Retained live-page cache fetched 2026-11-30T21:07:01.917Z links the ingredient pepper to Cookbook:Pepper. The recipe page was not retrievable through the current web lookup.",
+      "ingredient_reference": "https://en.wikibooks.org/wiki/Cookbook:Pepper",
+      "decision": "pepper_form_unresolved",
+      "reason": "The linked ingredient reference covers black, white, and green pepper berries. It distinguishes this family from chiles but does not establish the recipe's specific color/form. Do not promote it to ground black pepper."
+    },
+    {
+      "title": "Oven Pancakes",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Oven_Pancakes",
+      "revision_id": 4522414,
+      "ingredient_reference": "https://en.wikibooks.org/wiki/Cookbook:Vanilla",
+      "decision": "vanilla_form_unresolved",
+      "reason": "The recipe still specifies vanilla without a product form. Its general ingredient reference discusses extract, vanillin, vanilla sugar, and whole beans; its usual-use guidance does not definitively select a form for this recipe. Keep unknown."
+    },
+    {
+      "title": "Baked Tilapia With Tomatoes",
+      "decision": "thyme_form_unresolved",
+      "reason": "The retained recipe specifies thyme without fresh/dried form. Parsley and lemon garnish are represented as two required groups, but thyme remains unknown."
+    }
+  ]
+}
